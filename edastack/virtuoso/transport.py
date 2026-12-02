@@ -567,6 +567,23 @@ class NotConfigured(RuntimeError):
     """No existing, verifiable endpoint is available; no SKILL was sent."""
 
 
+VIRTUOSO_BRIDGE_REPO_URL = "https://github.com/Arcadia-1/virtuoso-bridge-lite"
+VIRTUOSO_BRIDGE_INSTALL_HINT = (
+    "Live Cadence Virtuoso operations require the optional open-source 'virtuoso-bridge' "
+    "backend (MIT License, not bundled in this repository). Install it with: "
+    'pip install -e ".[virtuoso]" (or pip install '
+    f'"git+{VIRTUOSO_BRIDGE_REPO_URL}.git", or set ANALOG_COPILOT_BRIDGE_SRC / '
+    'config.local.json "bridge_src" to an existing checkout).'
+)
+
+
+def is_missing_virtuoso_bridge(exc: BaseException) -> bool:
+    """Return True when exc is a ModuleNotFoundError for the optional virtuoso_bridge package."""
+    return isinstance(exc, ModuleNotFoundError) and (
+        exc.name == "virtuoso_bridge" or (exc.name or "").startswith("virtuoso_bridge.")
+    )
+
+
 def _quote(value: str) -> str:
     return '"' + value.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t") + '"'
 
@@ -1128,8 +1145,13 @@ def runner_for_client(client, settings=None):
 
 
 def _load_environment(profile: str | None) -> str | None:
-    from virtuoso_bridge.env import load_vb_env
-    from virtuoso_bridge.profile import resolve_profile
+    try:
+        from virtuoso_bridge.env import load_vb_env
+        from virtuoso_bridge.profile import resolve_profile
+    except ModuleNotFoundError as exc:
+        if is_missing_virtuoso_bridge(exc):
+            raise NotConfigured(VIRTUOSO_BRIDGE_INSTALL_HINT) from exc
+        raise
     load_vb_env()
     profile = resolve_profile(profile)
     # Only this child process is affected; the saved bridge configuration is unchanged.

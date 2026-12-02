@@ -147,3 +147,46 @@ def test_four_harness_attach_dry_run_and_parity_and_compliance(tmp_path):
 
     compliance = _cli("compliance-check", "--check")
     assert compliance.returncode == 0, compliance.stdout + compliance.stderr
+
+
+def test_missing_virtuoso_bridge_returns_actionable_install_hint(tmp_path, monkeypatch):
+    import pytest
+
+    from edastack import compliance_audit
+    from edastack.virtuoso import gui_attached, transport
+
+    for mod in list(sys.modules):
+        if mod == "virtuoso_bridge" or mod.startswith("virtuoso_bridge."):
+            monkeypatch.delitem(sys.modules, mod, raising=False)
+    monkeypatch.setitem(sys.modules, "virtuoso_bridge", None)
+    monkeypatch.setitem(sys.modules, "virtuoso_bridge.env", None)
+    monkeypatch.setitem(sys.modules, "virtuoso_bridge.profile", None)
+
+    with pytest.raises(transport.NotConfigured) as exc_info:
+        transport._load_environment(None)
+    assert "Arcadia-1/virtuoso-bridge-lite" in str(exc_info.value)
+    assert 'pip install -e ".[virtuoso]"' in str(exc_info.value)
+
+    result = gui_attached._perform(
+        {"operation": "query", "query": "version", "timeout_seconds": 5},
+        tmp_path,
+    )
+    assert result["execution_status"] == "not_run"
+    assert result["data"]["request_sent"] is False
+    assert "Arcadia-1/virtuoso-bridge-lite" in result["summary"]
+
+    # Official upstream attribution URL is allowed; bare local checkout paths stay blocked.
+    allowed = list(
+        compliance_audit._content_findings(
+            "README.md",
+            "See https://github.com/Arcadia-1/virtuoso-bridge-lite (MIT License).\n",
+        )
+    )
+    assert allowed == []
+    blocked = list(
+        compliance_audit._content_findings(
+            "notes.txt",
+            "local checkout at /opt/work/virtuoso-bridge-" + "lite/src\n",
+        )
+    )
+    assert any(rule == "public_residual_leak" for rule, _line in blocked)

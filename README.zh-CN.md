@@ -19,6 +19,8 @@ analog-copilot harness attach <client> --scope home --auth inline-loopback --tok
 ```
 
 > **需要 Linux 与 Python >= 3.11。** 在 RHEL/Rocky 等 EDA 服务器上，如果 `PATH` 默认的 `python3` 版本较旧，建议使用 `python3.12 -m venv .venv` 或 [`uv`](https://docs.astral.sh/uv/)（`uv venv --python 3.12 --seed .venv`）创建独立虚拟环境后再安装。
+>
+> **Cadence Virtuoso 底层桥接依赖：** 实机驱动 Virtuoso / Maestro / VXL 需要外部开源桥接库 [virtuoso-bridge](https://github.com/Arcadia-1/virtuoso-bridge-lite)（MIT 协议，本仓库不内嵌其源码）。可通过 `pip install -e ".[virtuoso]"`（或 `pip install "git+https://github.com/Arcadia-1/virtuoso-bridge-lite.git"`，或在环境变量 `ANALOG_COPILOT_BRIDGE_SRC` 中指向已有源码目录）进行安装。
 
 ## 核心优势
 
@@ -50,6 +52,8 @@ analog-copilot kb import ~/docs/my_pdk_rules.pdf --pdk my_process
 - [Agent 启动说明卡](docs/AGENT_STARTUP_CARD.md)
 - [参与贡献](CONTRIBUTING.md) · [安全策略](SECURITY.md)
 
-## 开源协议
+## 开源协议与致谢
 
 Apache-2.0（[LICENSE](LICENSE)）—— 不捆绑任何代工厂专有资产的开源模拟芯片工程底座。
+
+实机 Cadence Virtuoso 底层通信与 PSF 解析基于上游开源项目 [Arcadia-1/virtuoso-bridge-lite](https://github.com/Arcadia-1/virtuoso-bridge-lite)（MIT 协议），特此致谢。

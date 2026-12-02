@@ -139,6 +139,9 @@ _SITE_LEAK_RE = re.compile(
 _PUBLIC_REPO_URL_RE = re.compile(
     r"https://github\.com/" + "wsun" + r"skyr/analog-copilot(?:\.git|/issues)?(?![A-Za-z0-9_.-])"
 )
+_UPSTREAM_BRIDGE_URL_RE = re.compile(
+    r"(?:(?:git\+)?https://github\.com/)?Arcadia-1/" + "virtuoso-bridge-" + r"lite(?:\.git)?(?![A-Za-z0-9_.-])"
+)
 _HOME_USER_PATH_RE = re.compile(r"(?<![A-Za-z0-9_])/home/([A-Za-z][A-Za-z0-9._-]{1,31})/")
 _ALLOWED_HOME_PLACEHOLDERS = frozenset({
     "user", "copilot", "runner", "designer", "engineer", "eda", "app", "example", "ubuntu", "ci", "demo", "work", "sandbox", "your-user",
@@ -361,6 +364,7 @@ def _content_findings(path, text):
         text = text.replace("\r\n", "\n").replace("\r", "\n")
     private_text = _mask_python_guards(path, text)
     site_text = _PUBLIC_REPO_URL_RE.sub(lambda m: " " * len(m.group(0)), text)
+    residual_text = _UPSTREAM_BRIDGE_URL_RE.sub(lambda m: " " * len(m.group(0)), text)
     for rule, pattern, source in (("forbidden_skill_call", _PRIVATE_CALL, private_text),
                                   ("vendor_copyright", _VENDOR_NOTICE, text),
                                   ("protected_or_external_payload", _PROTECTED_BODY, text),
@@ -368,7 +372,7 @@ def _content_findings(path, text):
                                   ("site_or_personal_leak", _SITE_LEAK_RE, site_text),
                                   ("foundry_model_leak", _FOUNDRY_MODEL_LEAK_RE, text),
                                   ("lan_host_ip_leak", _LAN_HOST_IP_RE, text),
-                                  ("public_residual_leak", _PUBLIC_RESIDUAL_RE, text)):
+                                  ("public_residual_leak", _PUBLIC_RESIDUAL_RE, residual_text)):
         if rule == "vendor_skill_provenance" and not path.endswith("/SKILL.md"):
             continue
         previous, line_number = 0, 1

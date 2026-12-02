@@ -26,6 +26,20 @@ analog-copilot serve
 - 可通过 `ANALOG_COPILOT_PORT`、`ANALOG_COPILOT_DATA`、`ANALOG_COPILOT_CONFIG` 隔离多个独立实例；同一数据目录仅允许单个服务持有锁。
 - 也可直接运行 `scripts/start-service.sh` 启动服务。
 
+### 1.1 安装实机 Cadence Virtuoso 底层桥接（连真机必需）
+
+本仓库不内嵌第三方桥接源码。如需驱动实机 Cadence Virtuoso / Maestro / VXL 并解析原生 PSF 波形，请在同一个虚拟环境中安装上游开源桥接库 [Arcadia-1/virtuoso-bridge-lite](https://github.com/Arcadia-1/virtuoso-bridge-lite)（MIT 协议）：
+
+```bash
+# 方式 A：通过可选 extra 一键安装
+pip install -e ".[virtuoso]"
+
+# 方式 B：直接从上游 GitHub 安装
+pip install "git+https://github.com/Arcadia-1/virtuoso-bridge-lite.git"
+```
+
+如果工作站已有本地源码检出，也可以不走 `pip`，直接在环境变量 `ANALOG_COPILOT_BRIDGE_SRC` 或未追踪的 `config.local.json` 中配置 `"bridge_src"` 指向其 `src` 目录。未安装桥接库时，控制面 MCP、28 个原生 Skills、44 个电路拓扑骨架、本地知识库（KB/KG）与离线审计均照常运行；调用实机 `virtuoso_*` 工具时会返回明确的安装指引而非未捕获异常。
+
 ---
 
 ## 2. 接入 AI Harness（MCP）

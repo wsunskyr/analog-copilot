@@ -449,7 +449,12 @@ def _local_waveforms(source, request, ctx, timeout):
             cand = Path(ctx.settings.bridge_root) / "src"
             if cand.is_dir():
                 bridge_src = cand
-        if exc.name != "virtuoso_bridge" or bridge_src is None or not Path(bridge_src).is_dir():
+        if exc.name == "virtuoso_bridge" or (exc.name or "").startswith("virtuoso_bridge."):
+            if bridge_src is None or not Path(bridge_src).is_dir():
+                from .virtuoso.transport import VIRTUOSO_BRIDGE_INSTALL_HINT
+
+                raise ValueError(VIRTUOSO_BRIDGE_INSTALL_HINT) from exc
+        else:
             raise
         bridge_python = (
             ctx.settings.resolved_bridge_python()

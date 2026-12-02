@@ -19,6 +19,8 @@ analog-copilot harness attach <client> --scope home --auth inline-loopback --tok
 ```
 
 > **Linux and Python >= 3.11 required.** On RHEL/Rocky or EDA servers where default `python3` on `PATH` is older, create an isolated environment with `python3.12 -m venv .venv` or [`uv`](https://docs.astral.sh/uv/) (`uv venv --python 3.12 --seed .venv`) and install inside `.venv`.
+>
+> **Cadence Virtuoso bridge backend:** Live Virtuoso / Maestro / VXL execution communicates with Cadence through the optional open-source [virtuoso-bridge](https://github.com/Arcadia-1/virtuoso-bridge-lite) backend (MIT License, not bundled in this repository). Install it alongside Analog Copilot via `pip install -e ".[virtuoso]"` (or `pip install "git+https://github.com/Arcadia-1/virtuoso-bridge-lite.git"`, or point `ANALOG_COPILOT_BRIDGE_SRC` to an existing checkout).
 
 ## Why Analog Copilot
 
@@ -50,6 +52,8 @@ analog-copilot kb import ~/docs/my_pdk_rules.pdf --pdk my_process
 - [Agent Startup Card](docs/AGENT_STARTUP_CARD.md)
 - [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md)
 
-## License
+## License & Acknowledgements
 
 Apache-2.0 ([LICENSE](LICENSE)) — open-source analog IC engineering foundation with zero bundled foundry IP.
+
+Live Cadence Virtuoso transport and PSF parsing build on the upstream open-source [Arcadia-1/virtuoso-bridge-lite](https://github.com/Arcadia-1/virtuoso-bridge-lite) project (MIT License).

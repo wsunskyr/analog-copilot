@@ -39,6 +39,8 @@ Repository = "https://github.com/wsunskyr/analog-copilot"
 Issues = "https://github.com/wsunskyr/analog-copilot/issues"
 
 [project.optional-dependencies]
+# Optional upstream open-source Cadence Virtuoso SKILL bridge backend (MIT License).
+virtuoso = ["virtuoso-bridge @ git+https://github.com/Arcadia-1/virtuoso-bridge-lite.git"]
 test = ["pytest>=8,<10"]
 embeddings = ["fastembed>=0.7,<1"]
 rag = ["fastembed==0.9.1", "pypdf==6.21.4"]

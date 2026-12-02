@@ -1079,9 +1079,9 @@ def gui_handoff(*, runner=None, lib: str, cell: str, view: str = "schematic", wo
 
 def _existing_client(profile: str | None, timeout: float, *, instance: dict | None = None,
                      gui_session: dict | None = None):
+    profile = _load_environment((gui_session or {}).get("profile") or profile)
     from virtuoso_bridge.transport.tunnel import SSHClient
     from virtuoso_bridge.virtuoso.basic.bridge import VirtuosoClient
-    profile = _load_environment((gui_session or {}).get("profile") or profile)
     if gui_session is not None:
         endpoint = gui_session.get("bridge") or {}
         remote_port = endpoint.get("port") or gui_session.get("bridge_port") or gui_session.get("port")
@@ -1886,6 +1886,20 @@ def _perform(request: dict, directory: Path, client_factory=None, parser=None) -
                 "data": data}
     except NotConfigured as exc:
         return {"execution_status": "not_run", "summary": str(exc), "errors": [str(exc)], "data": {"request_sent": False}}
+    except ModuleNotFoundError as exc:
+        if not submitted and is_missing_virtuoso_bridge(exc):
+            return {
+                "execution_status": "not_run",
+                "summary": VIRTUOSO_BRIDGE_INSTALL_HINT,
+                "errors": [VIRTUOSO_BRIDGE_INSTALL_HINT],
+                "data": {"request_sent": False, "missing_dependency": "virtuoso-bridge"},
+            }
+        data = {"request_may_have_been_sent": submitted, "exception_type": type(exc).__name__, **submission_data}
+        if raw is not None:
+            data["bridge_result"] = raw
+        return {"execution_status": "unknown" if submitted else "not_run",
+                "summary": f"Bridge operation could not be confirmed: {exc}", "errors": [str(exc)],
+                "data": data}
     except Exception as exc:
         # A failed guard precedes submission. Unknown after submission must never
         # be converted into a safe-to-repeat operation, even if parsing failed.
