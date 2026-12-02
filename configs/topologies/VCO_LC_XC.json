@@ -1,0 +1,558 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "d62d87ed330bafa6cb51d1691fc5a52566774551ee150907e44abd88f7bbab4a",
+    "name": "VCO_LC_XC",
+    "family": "complementary_lc_vco",
+    "description": "Complementary cross-coupled pairs across a differential series-RL resonator. A transmission gate connects the bottom plates of a matched MIM tuning bank. Differential tank L = 4 nH and series R = 5 ohm (Q = 20.1 at 4 GHz).",
+    "tags": [
+      "finite_q",
+      "lc",
+      "oscillator",
+      "rf",
+      "switched_mim"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "VCTRL",
+        "direction": "input",
+        "role": "tuning_control",
+        "net": "VCTRL",
+        "binding": "connected"
+      },
+      {
+        "id": "TP",
+        "direction": "output",
+        "role": "tank_output",
+        "net": "TP",
+        "binding": "connected"
+      },
+      {
+        "id": "TN",
+        "direction": "output",
+        "role": "tank_output",
+        "net": "TN",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "BN",
+      "BP",
+      "CTRLB",
+      "LR",
+      "TN",
+      "TP",
+      "VCTRL",
+      "VDD",
+      "VSS"
+    ],
+    "devices": [
+      {
+        "id": "L_TANK",
+        "role": "differential_tank",
+        "device_kind": "inductor",
+        "terminals": {
+          "PLUS": "TP",
+          "MINUS": "LR"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_TANK",
+        "role": "series_tank_loss",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "LR",
+          "MINUS": "TN"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "M_XNP",
+        "role": "negative_conductance_n",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "TP",
+          "G": "TN",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_XPP",
+        "role": "negative_conductance_p",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "TP",
+          "G": "TN",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "C_FIXEDP",
+        "role": "fixed_tank_capacitance",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "TP",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_BANKP",
+        "role": "switched_tank_capacitance",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "TP",
+          "MINUS": "BP"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_DCP",
+        "role": "bottom_plate_dc_return",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "TP",
+          "MINUS": "BP"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "M_XNN",
+        "role": "negative_conductance_n",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "TN",
+          "G": "TP",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_XPN",
+        "role": "negative_conductance_p",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "TN",
+          "G": "TP",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "C_FIXEDN",
+        "role": "fixed_tank_capacitance",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "TN",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_BANKN",
+        "role": "switched_tank_capacitance",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "TN",
+          "MINUS": "BN"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_DCN",
+        "role": "bottom_plate_dc_return",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "TN",
+          "MINUS": "BN"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "M_CTRL_N",
+        "role": "inverter_pulldown",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "CTRLB",
+          "G": "VCTRL",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_CTRL_P",
+        "role": "inverter_pullup",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "CTRLB",
+          "G": "VCTRL",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_SWN",
+        "role": "bank_switch_n",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BP",
+          "G": "VCTRL",
+          "S": "BN",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_SWP",
+        "role": "bank_switch_p",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BP",
+          "G": "CTRLB",
+          "S": "BN",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M_XNP",
+          "M_XNN"
+        ],
+        "id": "matched_m_xn"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_XPP",
+          "M_XPN"
+        ],
+        "id": "matched_m_xp"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "C_FIXEDP",
+          "C_FIXEDN"
+        ],
+        "id": "matched_c_fixed"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "C_BANKP",
+          "C_BANKN"
+        ],
+        "id": "matched_c_bank"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "R_DCP",
+          "R_DCN"
+        ],
+        "id": "matched_r_dc"
+      }
+    ],
+    "normalized_sizes": {
+      "L_TANK": {
+        "inductance_h": 4e-09
+      },
+      "R_TANK": {
+        "resistance_ohm": 5.0
+      },
+      "M_XNP": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 30.0,
+        "fingers": 4,
+        "ratio_group": "matched_m_xn"
+      },
+      "M_XPP": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 60.0,
+        "fingers": 4,
+        "ratio_group": "matched_m_xp"
+      },
+      "C_FIXEDP": {
+        "capacitance_f": 3.38e-13,
+        "l_over_min_l": 4.3333333333,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "ratio_group": "matched_c_fixed"
+      },
+      "C_BANKP": {
+        "capacitance_f": 3.38e-13,
+        "l_over_min_l": 4.3333333333,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "ratio_group": "matched_c_bank"
+      },
+      "R_DCP": {
+        "resistance_ohm": 87694.444444,
+        "l_over_min_l": 97.2222222222,
+        "w_over_l": 0.0102857143,
+        "fingers": 1,
+        "ratio_group": "matched_r_dc"
+      },
+      "M_XNN": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 30.0,
+        "fingers": 4,
+        "ratio_group": "matched_m_xn"
+      },
+      "M_XPN": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 60.0,
+        "fingers": 4,
+        "ratio_group": "matched_m_xp"
+      },
+      "C_FIXEDN": {
+        "capacitance_f": 3.38e-13,
+        "l_over_min_l": 4.3333333333,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "ratio_group": "matched_c_fixed"
+      },
+      "C_BANKN": {
+        "capacitance_f": 3.38e-13,
+        "l_over_min_l": 4.3333333333,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "ratio_group": "matched_c_bank"
+      },
+      "R_DCN": {
+        "resistance_ohm": 87694.444444,
+        "l_over_min_l": 97.2222222222,
+        "w_over_l": 0.0102857143,
+        "fingers": 1,
+        "ratio_group": "matched_r_dc"
+      },
+      "M_CTRL_N": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M_CTRL_P": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_SWN": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 100.0,
+        "fingers": 4
+      },
+      "M_SWP": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 133.3333333333,
+        "fingers": 4
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "lc_tuning",
+          "tb_id": "lc_tuning",
+          "analysis": "Tran",
+          "required": true,
+          "stimuli": {
+            "vdd": {
+              "vdd_fraction": 1.0
+            },
+            "kick_start_s": 1e-10,
+            "kick_end_s": 1.4e-10,
+            "kick_a": 8e-06,
+            "steady_s": 1.2e-08,
+            "stop_s": 2e-08,
+            "max_step_s": 2e-12
+          },
+          "sweep": {
+            "cases": [
+              {
+                "vctrl_v": 0.0
+              },
+              {
+                "vctrl_v": 1.0
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "f_osc",
+              "unit": "Hz",
+              "selector": "f_osc",
+              "limits": {
+                "lower": 1200000000.0,
+                "upper": 14000000000.0,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "tank_vpp",
+              "unit": "V",
+              "selector": "tank_vpp",
+              "limits": {
+                "lower": 0.55,
+                "upper": 3.0,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "startup_time",
+              "unit": "s",
+              "selector": "startup_time",
+              "limits": {
+                "lower": 0,
+                "upper": 1e-08,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "startup_growth",
+              "unit": "1",
+              "selector": "startup_growth",
+              "limits": {
+                "lower": 2.0,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "period_spread",
+              "unit": "%",
+              "selector": "period_spread",
+              "limits": {
+                "lower": 0,
+                "upper": 3.0,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "dc_core_power",
+              "unit": "W",
+              "selector": "dc_core_power",
+              "limits": {
+                "lower": 1e-06,
+                "upper": 0.03,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "tuning_range_hz",
+              "unit": "Hz",
+              "selector": "tuning_range_hz",
+              "limits": {
+                "lower": 100000000.0,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

@@ -1,0 +1,520 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "6a37eadad48ec347eea44d8970647ac078cd59d4082417b54e81dd4c90c44977",
+    "name": "PWR_GATE_DRIVER",
+    "family": "power_gate_driver",
+    "description": "Non-overlapping dead-time half-bridge CMOS gate driver for capacitive high-side and low-side loads.",
+    "tags": [
+      "dead_time",
+      "gate_driver",
+      "half_bridge",
+      "power"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "IN_H",
+        "direction": "input",
+        "role": "high_side_command",
+        "net": "IN_H",
+        "binding": "connected"
+      },
+      {
+        "id": "IN_L",
+        "direction": "input",
+        "role": "low_side_command",
+        "net": "IN_L",
+        "binding": "connected"
+      },
+      {
+        "id": "GATE_H",
+        "direction": "output",
+        "role": "high_side_gate",
+        "net": "GATE_H",
+        "binding": "connected"
+      },
+      {
+        "id": "GATE_L",
+        "direction": "output",
+        "role": "low_side_gate",
+        "net": "GATE_L",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "DT_H",
+      "DT_L",
+      "GATE_H",
+      "GATE_L",
+      "IN_H",
+      "IN_L",
+      "PRE_H",
+      "PRE_L",
+      "VDD",
+      "VSS"
+    ],
+    "devices": [
+      {
+        "id": "M_PRE_H_P",
+        "role": "precharge_high",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "PRE_H",
+          "G": "IN_H",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PRE_H_N",
+        "role": "predischarge_high",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "PRE_H",
+          "G": "IN_L",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PRE_L_P",
+        "role": "precharge_low",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "PRE_L",
+          "G": "IN_L",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PRE_L_N",
+        "role": "predischarge_low",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "PRE_L",
+          "G": "IN_H",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_DRV_H_P",
+        "role": "high_side_pullup",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "GATE_H",
+          "G": "PRE_H",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_DRV_H_N",
+        "role": "high_side_pulldown",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "GATE_H",
+          "G": "PRE_H",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_DRV_L_P",
+        "role": "low_side_pullup",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "GATE_L",
+          "G": "PRE_L",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_DRV_L_N",
+        "role": "low_side_pulldown",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "GATE_L",
+          "G": "PRE_L",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_DT_H",
+        "role": "dead_time_high",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "PRE_H",
+          "G": "IN_L",
+          "S": "DT_H",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_DT_L",
+        "role": "dead_time_low",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "PRE_L",
+          "G": "IN_H",
+          "S": "DT_L",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "R_DT_H",
+        "role": "dead_time_high_bias",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "DT_H",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_DT_L",
+        "role": "dead_time_low_bias",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "DT_L",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_GATE_H",
+        "role": "high_side_gate_load",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "GATE_H",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_GATE_L",
+        "role": "low_side_gate_load",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "GATE_L",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M_PRE_H_P",
+          "M_PRE_L_P"
+        ],
+        "id": "precharge_p",
+        "ratios": {
+          "M_PRE_H_P": "1",
+          "M_PRE_L_P": "1"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_PRE_H_N",
+          "M_PRE_L_N"
+        ],
+        "id": "precharge_n",
+        "ratios": {
+          "M_PRE_H_N": "1",
+          "M_PRE_L_N": "1"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "C_GATE_H",
+          "C_GATE_L"
+        ],
+        "id": "gate_load",
+        "ratios": {
+          "C_GATE_H": "1",
+          "C_GATE_L": "1"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "M_PRE_H_P": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 12.0,
+        "fingers": 1
+      },
+      "M_PRE_H_N": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 8.0,
+        "fingers": 1
+      },
+      "M_PRE_L_P": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 12.0,
+        "fingers": 1
+      },
+      "M_PRE_L_N": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 8.0,
+        "fingers": 1
+      },
+      "M_DRV_H_P": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 12.0,
+        "fingers": 1
+      },
+      "M_DRV_H_N": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 8.0,
+        "fingers": 1
+      },
+      "M_DRV_L_P": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 12.0,
+        "fingers": 1
+      },
+      "M_DRV_L_N": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 8.0,
+        "fingers": 1
+      },
+      "M_DT_H": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 8.0,
+        "fingers": 1
+      },
+      "M_DT_L": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 8.0,
+        "fingers": 1
+      },
+      "R_DT_H": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "resistance_ohm": 5000.0
+      },
+      "R_DT_L": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "resistance_ohm": 5000.0
+      },
+      "C_GATE_H": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "capacitance_f": 5e-12,
+        "ratio_group": "gate_load"
+      },
+      "C_GATE_L": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "capacitance_f": 5e-12,
+        "ratio_group": "gate_load"
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "gate_transient",
+          "analysis": "Tran",
+          "required": true,
+          "tb_id": "gate_transient",
+          "stimuli": {
+            "vdd": 1.0,
+            "period_s": 2e-08,
+            "edge_s": 2e-10,
+            "dead_time_target_s": 8e-10,
+            "stop_s": 1e-07,
+            "max_step_s": 1e-11,
+            "c_gate_f": 5e-12
+          },
+          "sweep": {
+            "cases": [
+              {}
+            ]
+          },
+          "checks": [
+            {
+              "id": "t_dead_lh",
+              "selector": "t_dead_lh",
+              "unit": "s",
+              "limits": {
+                "lower": 0,
+                "upper": 1e-06,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "t_dead_hl",
+              "selector": "t_dead_hl",
+              "unit": "s",
+              "limits": {
+                "lower": 0,
+                "upper": 1e-06,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "shoot_through_overlap_s",
+              "selector": "shoot_through_overlap_s",
+              "unit": "s",
+              "limits": {
+                "lower": null,
+                "upper": 1e-06,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "rise_time_h",
+              "selector": "rise_time_h",
+              "unit": "s",
+              "limits": {
+                "lower": 0,
+                "upper": 1e-06,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "fall_time_h",
+              "selector": "fall_time_h",
+              "unit": "s",
+              "limits": {
+                "lower": 0,
+                "upper": 1e-06,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "rise_time_l",
+              "selector": "rise_time_l",
+              "unit": "s",
+              "limits": {
+                "lower": 0,
+                "upper": 1e-06,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "fall_time_l",
+              "selector": "fall_time_l",
+              "unit": "s",
+              "limits": {
+                "lower": 0,
+                "upper": 1e-06,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

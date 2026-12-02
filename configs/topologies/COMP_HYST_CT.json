@@ -1,0 +1,485 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "26a7ec5b0f71fed8c05154d0ed5207b4bf3c0145a7c6160cc4fcbc26e26f28f1",
+    "name": "COMP_HYST_CT",
+    "family": "hysteresis_comparator",
+    "description": "Continuously biased differential comparator with a noninverting output buffer and resistive positive feedback into its input summing node.",
+    "tags": [
+      "comparator",
+      "continuous_time",
+      "hysteresis",
+      "positive_feedback"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "VINP",
+        "direction": "input",
+        "role": "signal_input",
+        "net": "VINP",
+        "binding": "connected"
+      },
+      {
+        "id": "VINN",
+        "direction": "input",
+        "role": "reference",
+        "net": "VINN",
+        "binding": "connected"
+      },
+      {
+        "id": "OUT",
+        "direction": "output",
+        "role": "logic_output",
+        "net": "OUT",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "MIR",
+      "NB",
+      "OB",
+      "OUT",
+      "SENSE",
+      "TAIL",
+      "VDD",
+      "VINN",
+      "VINP",
+      "VSS",
+      "X"
+    ],
+    "devices": [
+      {
+        "id": "R_BIAS",
+        "role": "bias_reference",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "VDD",
+          "MINUS": "NB"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "M_BREF",
+        "role": "tail_reference",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NB",
+          "G": "NB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_TAIL",
+        "role": "tail_sink",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "TAIL",
+          "G": "NB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_INP",
+        "role": "differential_pair",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "MIR",
+          "G": "SENSE",
+          "S": "TAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_INN",
+        "role": "differential_pair",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "X",
+          "G": "VINN",
+          "S": "TAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOADP",
+        "role": "mirror_reference",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "MIR",
+          "G": "MIR",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOADN",
+        "role": "mirror_output",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "X",
+          "G": "MIR",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BUF1_N",
+        "role": "inverter_pulldown",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OB",
+          "G": "X",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BUF1_P",
+        "role": "inverter_pullup",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "OB",
+          "G": "X",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BUF2_N",
+        "role": "inverter_pulldown",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "OB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BUF2_P",
+        "role": "inverter_pullup",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "OB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "R_IN",
+        "role": "input_summing",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "VINP",
+          "MINUS": "SENSE"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_FB",
+        "role": "positive_feedback",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "OUT",
+          "MINUS": "SENSE"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M_INP",
+          "M_INN"
+        ],
+        "id": "input_pair"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_LOADP",
+          "M_LOADN"
+        ],
+        "id": "load_mirror"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_BREF",
+          "M_TAIL"
+        ],
+        "id": "tail_mirror"
+      }
+    ],
+    "normalized_sizes": {
+      "R_BIAS": {
+        "resistance_ohm": 15033.333333,
+        "l_over_min_l": 16.6666666667,
+        "w_over_l": 0.06,
+        "fingers": 1
+      },
+      "M_BREF": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 5.0,
+        "fingers": 1,
+        "ratio_group": "tail_mirror"
+      },
+      "M_TAIL": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 5.0,
+        "fingers": 1,
+        "ratio_group": "tail_mirror"
+      },
+      "M_INP": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 20.0,
+        "fingers": 1,
+        "ratio_group": "input_pair"
+      },
+      "M_INN": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 20.0,
+        "fingers": 1,
+        "ratio_group": "input_pair"
+      },
+      "M_LOADP": {
+        "l_over_min_l": 3.0,
+        "w_over_l": 13.3333333333,
+        "fingers": 1,
+        "ratio_group": "load_mirror"
+      },
+      "M_LOADN": {
+        "l_over_min_l": 3.0,
+        "w_over_l": 13.3333333333,
+        "fingers": 1,
+        "ratio_group": "load_mirror"
+      },
+      "M_BUF1_N": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M_BUF1_P": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BUF2_N": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BUF2_P": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 40.0,
+        "fingers": 1
+      },
+      "R_IN": {
+        "resistance_ohm": 3457.666667,
+        "l_over_min_l": 6.3888888889,
+        "w_over_l": 0.2608695652,
+        "fingers": 1
+      },
+      "R_FB": {
+        "resistance_ohm": 52616.666667,
+        "l_over_min_l": 97.2222222222,
+        "w_over_l": 0.0171428571,
+        "fingers": 1
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "hysteresis_ramp",
+          "tb_id": "hysteresis_ramp",
+          "analysis": "Tran",
+          "required": true,
+          "stimuli": {
+            "vdd": {
+              "vdd_fraction": 1.0
+            },
+            "reference_v": 0.6,
+            "span_v": 0.16,
+            "load_f": 1.2e-14,
+            "start_s": 1e-08,
+            "ramp_s": 1.8e-07,
+            "hold_s": 1e-08,
+            "max_step_s": 1.5e-10
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "v_trp_plus",
+              "unit": "V",
+              "selector": "v_trp_plus",
+              "limits": {
+                "lower": 0.57,
+                "upper": 0.73,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "v_trp_minus",
+              "unit": "V",
+              "selector": "v_trp_minus",
+              "limits": {
+                "lower": 0.47,
+                "upper": 0.63,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "v_hyst",
+              "unit": "V",
+              "selector": "v_hyst",
+              "limits": {
+                "lower": 0.02,
+                "upper": 0.12,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "hysteresis_step",
+          "tb_id": "hysteresis_step",
+          "analysis": "Tran",
+          "required": true,
+          "stimuli": {
+            "vdd": {
+              "vdd_fraction": 1.0
+            },
+            "reference_v": 0.6,
+            "span_v": 0.16,
+            "load_f": 1.2e-14,
+            "start_s": 5e-09,
+            "interval_s": 7e-09,
+            "edge_s": 8e-11,
+            "max_step_s": 8e-12
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "delay_rise",
+              "unit": "s",
+              "selector": "delay_rise",
+              "limits": {
+                "lower": 0,
+                "upper": 3e-09,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "delay_fall",
+              "unit": "s",
+              "selector": "delay_fall",
+              "limits": {
+                "lower": 0,
+                "upper": 3e-09,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

@@ -1,0 +1,630 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "86db5da821b9bdfe9a652a9b32e12255aee63547823eada4ad3fd79e4151c7a3",
+    "name": "R2R_IN_STAGE",
+    "family": "rail_to_rail_input",
+    "description": "Complementary current-output differential pairs. Auxiliary input transistors steer unused tail current into 1:3 complementary mirrors. At either rail the active pair receives up to four times its crossover bias to compensate the lost pair transconductance. Four drain pins feed a following current-summing stage.",
+    "tags": [
+      "analog",
+      "constant_gm",
+      "current_steering",
+      "rail_to_rail"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "VIP",
+        "direction": "input",
+        "role": "positive_input",
+        "net": "VIP",
+        "binding": "connected"
+      },
+      {
+        "id": "VIM",
+        "direction": "input",
+        "role": "negative_input",
+        "net": "VIM",
+        "binding": "connected"
+      },
+      {
+        "id": "NP",
+        "direction": "output",
+        "role": "current_output",
+        "net": "NP",
+        "binding": "connected"
+      },
+      {
+        "id": "NN",
+        "direction": "output",
+        "role": "current_output",
+        "net": "NN",
+        "binding": "connected"
+      },
+      {
+        "id": "PP",
+        "direction": "output",
+        "role": "current_output",
+        "net": "PP",
+        "binding": "connected"
+      },
+      {
+        "id": "PN",
+        "direction": "output",
+        "role": "current_output",
+        "net": "PN",
+        "binding": "connected"
+      },
+      {
+        "id": "VCN",
+        "direction": "input",
+        "role": "crossover_bias",
+        "net": "VCN",
+        "binding": "connected"
+      },
+      {
+        "id": "VCP",
+        "direction": "input",
+        "role": "crossover_bias",
+        "net": "VCP",
+        "binding": "connected"
+      },
+      {
+        "id": "BN",
+        "direction": "inout",
+        "role": "bias_current",
+        "net": "BN",
+        "binding": "connected"
+      },
+      {
+        "id": "BP",
+        "direction": "inout",
+        "role": "bias_current",
+        "net": "BP",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "VDD",
+      "VSS",
+      "VIP",
+      "VIM",
+      "NP",
+      "NN",
+      "PP",
+      "PN",
+      "VCN",
+      "VCP",
+      "BN",
+      "BP",
+      "NT",
+      "PT",
+      "BOOSTP",
+      "BOOSTN"
+    ],
+    "devices": [
+      {
+        "id": "M_NREF",
+        "role": "diode_reference",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BN",
+          "G": "BN",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_TAILN",
+        "role": "n_tail_bias",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NT",
+          "G": "BN",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PREF",
+        "role": "diode_reference",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BP",
+          "G": "BP",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_TAILP",
+        "role": "p_tail_bias",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "PT",
+          "G": "BP",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_NINP",
+        "role": "differential_input",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NP",
+          "G": "VIP",
+          "S": "NT",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_NINN",
+        "role": "differential_input",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NN",
+          "G": "VIM",
+          "S": "NT",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_NSTEER",
+        "role": "tail_current_switch",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BOOSTP",
+          "G": "VCN",
+          "S": "NT",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_NBOOSTREF",
+        "role": "tail_boost_mirror",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BOOSTN",
+          "G": "BOOSTN",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_NBOOSTTAIL",
+        "role": "tail_boost_mirror",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NT",
+          "G": "BOOSTN",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PINP",
+        "role": "differential_input",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "PP",
+          "G": "VIP",
+          "S": "PT",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PINN",
+        "role": "differential_input",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "PN",
+          "G": "VIM",
+          "S": "PT",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PSTEER",
+        "role": "tail_current_switch",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BOOSTN",
+          "G": "VCP",
+          "S": "PT",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PBOOSTREF",
+        "role": "tail_boost_mirror",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BOOSTP",
+          "G": "BOOSTP",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PBOOSTTAIL",
+        "role": "tail_boost_mirror",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "PT",
+          "G": "BOOSTP",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "current_mirror",
+        "members": [
+          "M_NREF",
+          "M_TAILN"
+        ],
+        "id": "n_bias_mirror",
+        "ratios": {
+          "M_NREF": "1",
+          "M_TAILN": "1"
+        }
+      },
+      {
+        "kind": "current_mirror",
+        "members": [
+          "M_PREF",
+          "M_TAILP"
+        ],
+        "id": "p_bias_mirror",
+        "ratios": {
+          "M_PREF": "1",
+          "M_TAILP": "1"
+        }
+      },
+      {
+        "kind": "differential_pair",
+        "members": [
+          "M_NINP",
+          "M_NINN"
+        ],
+        "id": "n_input_pair",
+        "ratios": {
+          "M_NINP": "1",
+          "M_NINN": "1"
+        }
+      },
+      {
+        "kind": "current_mirror",
+        "members": [
+          "M_NBOOSTREF",
+          "M_NBOOSTTAIL"
+        ],
+        "id": "n_boost_mirror",
+        "ratios": {
+          "M_NBOOSTREF": "1",
+          "M_NBOOSTTAIL": "3"
+        }
+      },
+      {
+        "kind": "differential_pair",
+        "members": [
+          "M_PINP",
+          "M_PINN"
+        ],
+        "id": "p_input_pair",
+        "ratios": {
+          "M_PINP": "1",
+          "M_PINN": "1"
+        }
+      },
+      {
+        "kind": "current_mirror",
+        "members": [
+          "M_PBOOSTREF",
+          "M_PBOOSTTAIL"
+        ],
+        "id": "p_boost_mirror",
+        "ratios": {
+          "M_PBOOSTREF": "1",
+          "M_PBOOSTTAIL": "3"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "M_NREF": {
+        "l_over_min_l": 8.0,
+        "w_over_l": 5.0,
+        "fingers": 4,
+        "ratio_group": "n_bias_mirror"
+      },
+      "M_TAILN": {
+        "l_over_min_l": 8.0,
+        "w_over_l": 5.0,
+        "fingers": 4,
+        "ratio_group": "n_bias_mirror"
+      },
+      "M_PREF": {
+        "l_over_min_l": 8.0,
+        "w_over_l": 6.25,
+        "fingers": 6,
+        "ratio_group": "p_bias_mirror"
+      },
+      "M_TAILP": {
+        "l_over_min_l": 8.0,
+        "w_over_l": 6.25,
+        "fingers": 6,
+        "ratio_group": "p_bias_mirror"
+      },
+      "M_NINP": {
+        "l_over_min_l": 5.0,
+        "w_over_l": 6.666666666667,
+        "fingers": 6,
+        "ratio_group": "n_input_pair"
+      },
+      "M_NINN": {
+        "l_over_min_l": 5.0,
+        "w_over_l": 6.666666666667,
+        "fingers": 6,
+        "ratio_group": "n_input_pair"
+      },
+      "M_NSTEER": {
+        "l_over_min_l": 5.0,
+        "w_over_l": 6.666666666667,
+        "fingers": 12
+      },
+      "M_NBOOSTREF": {
+        "l_over_min_l": 6.0,
+        "w_over_l": 5.555555555556,
+        "fingers": 6,
+        "ratio_group": "n_boost_mirror"
+      },
+      "M_NBOOSTTAIL": {
+        "l_over_min_l": 6.0,
+        "w_over_l": 5.555555555556,
+        "fingers": 18,
+        "ratio_group": "n_boost_mirror"
+      },
+      "M_PINP": {
+        "l_over_min_l": 5.0,
+        "w_over_l": 8.0,
+        "fingers": 12,
+        "ratio_group": "p_input_pair"
+      },
+      "M_PINN": {
+        "l_over_min_l": 5.0,
+        "w_over_l": 8.0,
+        "fingers": 12,
+        "ratio_group": "p_input_pair"
+      },
+      "M_PSTEER": {
+        "l_over_min_l": 5.0,
+        "w_over_l": 8.0,
+        "fingers": 24
+      },
+      "M_PBOOSTREF": {
+        "l_over_min_l": 6.0,
+        "w_over_l": 6.666666666667,
+        "fingers": 12,
+        "ratio_group": "p_boost_mirror"
+      },
+      "M_PBOOSTTAIL": {
+        "l_over_min_l": 6.0,
+        "w_over_l": 6.666666666667,
+        "fingers": 36,
+        "ratio_group": "p_boost_mirror"
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        },
+        "VSS": {
+          "absolute_v": 0.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "r2r_gm",
+          "tb_id": "r2r_gm",
+          "analysis": "DC",
+          "required": true,
+          "stimuli": {
+            "ibn_a": 1.8e-05,
+            "ibp_a": 1.8e-05,
+            "vcn_v": 0.52,
+            "vcp_v": 0.68,
+            "n_drain_v": 1.05,
+            "p_drain_v": 0.15,
+            "diff_v": 0.001
+          },
+          "sweep": {
+            "axis": "VICM",
+            "values": [
+              0.05,
+              0.075,
+              0.1,
+              0.125,
+              0.15,
+              0.175,
+              0.2,
+              0.225,
+              0.25,
+              0.275,
+              0.3,
+              0.325,
+              0.35,
+              0.375,
+              0.4,
+              0.425,
+              0.45,
+              0.475,
+              0.5,
+              0.525,
+              0.55,
+              0.575,
+              0.6,
+              0.625,
+              0.65,
+              0.675,
+              0.7,
+              0.725,
+              0.75,
+              0.775,
+              0.8,
+              0.825,
+              0.85,
+              0.875,
+              0.9,
+              0.925,
+              0.95,
+              0.975,
+              1.0,
+              1.025,
+              1.05,
+              1.075,
+              1.1,
+              1.125,
+              1.15
+            ]
+          },
+          "checks": [
+            {
+              "id": "gm_min_s",
+              "selector": "gm_min_s",
+              "unit": "S",
+              "limits": {
+                "lower": 0.00012,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "gm_max_s",
+              "selector": "gm_max_s",
+              "unit": "S",
+              "limits": {
+                "lower": 0.00012,
+                "upper": 0.01,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "gm_ripple_ratio",
+              "selector": "gm_ripple_ratio",
+              "unit": "1",
+              "limits": {
+                "lower": 1,
+                "upper": 1.7,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

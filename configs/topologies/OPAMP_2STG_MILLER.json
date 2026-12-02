@@ -1,0 +1,551 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "120f86ff164b97d2b0f921cc94b850d7ae8c557aacecf44d50a7ee31fc9f277e",
+    "name": "OPAMP_2STG_MILLER",
+    "family": "miller_compensated_opamp",
+    "description": "Two-stage CMOS operational amplifier with Miller capacitor Cc, nulling resistor Rz, active-load bias mirror and second-stage common-source gain.",
+    "tags": [
+      "amplifier",
+      "analog",
+      "miller",
+      "opamp",
+      "two_stage"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "VIP",
+        "direction": "input",
+        "role": "positive_input",
+        "net": "VIP",
+        "binding": "connected"
+      },
+      {
+        "id": "VIM",
+        "direction": "input",
+        "role": "negative_input",
+        "net": "VIM",
+        "binding": "connected"
+      },
+      {
+        "id": "OUT",
+        "direction": "output",
+        "role": "amplified_output",
+        "net": "OUT",
+        "binding": "connected"
+      },
+      {
+        "id": "IBIAS",
+        "direction": "input",
+        "role": "tail_bias",
+        "net": "IBIAS",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "VDD",
+      "VSS",
+      "VIP",
+      "VIM",
+      "OUT",
+      "IBIAS",
+      "NTAIL",
+      "N1",
+      "N2",
+      "VB1",
+      "VB2",
+      "NZ"
+    ],
+    "devices": [
+      {
+        "id": "M_TAIL",
+        "role": "tail_current_source",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NTAIL",
+          "G": "IBIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_INP",
+        "role": "input_differential_pair",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "N1",
+          "G": "VIP",
+          "S": "NTAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_INN",
+        "role": "input_differential_pair",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "N2",
+          "G": "VIM",
+          "S": "NTAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOADP",
+        "role": "active_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "N1",
+          "G": "VB1",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOADN",
+        "role": "active_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "N2",
+          "G": "VB1",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_MIR_REF",
+        "role": "bias_mirror_reference",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "VB1",
+          "G": "VB1",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_MIR_OUT",
+        "role": "bias_mirror_output",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "VB1",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_STAGE2",
+        "role": "second_stage_transconductor",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "N2",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_STAGE2_LOAD",
+        "role": "second_stage_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "VB2",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BIAS2",
+        "role": "second_stage_bias",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "VB2",
+          "G": "IBIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "RZ",
+        "role": "nulling_resistor",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "N2",
+          "MINUS": "NZ"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "CC",
+        "role": "miller_compensation",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "NZ",
+          "MINUS": "OUT"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M_INP",
+          "M_INN"
+        ],
+        "id": "input_pair",
+        "ratios": {
+          "M_INP": "1",
+          "M_INN": "1"
+        }
+      },
+      {
+        "kind": "current_mirror",
+        "members": [
+          "M_LOADP",
+          "M_LOADN"
+        ],
+        "id": "load_mirror",
+        "ratios": {
+          "M_LOADP": "1",
+          "M_LOADN": "1"
+        }
+      },
+      {
+        "kind": "current_mirror",
+        "members": [
+          "M_MIR_REF",
+          "M_MIR_OUT"
+        ],
+        "id": "bias_mirror",
+        "ratios": {
+          "M_MIR_REF": "1",
+          "M_MIR_OUT": "2"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_STAGE2",
+          "M_STAGE2_LOAD"
+        ],
+        "id": "second_stage_bias",
+        "ratios": {
+          "M_STAGE2": "1",
+          "M_STAGE2_LOAD": "1"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "M_TAIL": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 5.0,
+        "fingers": 4
+      },
+      "M_INP": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 8.0,
+        "fingers": 4,
+        "ratio_group": "input_pair"
+      },
+      "M_INN": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 8.0,
+        "fingers": 4,
+        "ratio_group": "input_pair"
+      },
+      "M_LOADP": {
+        "l_over_min_l": 5.0,
+        "w_over_l": 6.0,
+        "fingers": 4,
+        "ratio_group": "load_mirror"
+      },
+      "M_LOADN": {
+        "l_over_min_l": 5.0,
+        "w_over_l": 6.0,
+        "fingers": 4,
+        "ratio_group": "load_mirror"
+      },
+      "M_MIR_REF": {
+        "l_over_min_l": 5.0,
+        "w_over_l": 6.0,
+        "fingers": 4,
+        "ratio_group": "bias_mirror"
+      },
+      "M_MIR_OUT": {
+        "l_over_min_l": 5.0,
+        "w_over_l": 6.0,
+        "fingers": 8,
+        "ratio_group": "bias_mirror"
+      },
+      "M_STAGE2": {
+        "l_over_min_l": 5.0,
+        "w_over_l": 10.0,
+        "fingers": 8,
+        "ratio_group": "second_stage_bias"
+      },
+      "M_STAGE2_LOAD": {
+        "l_over_min_l": 5.0,
+        "w_over_l": 6.0,
+        "fingers": 8,
+        "ratio_group": "second_stage_bias"
+      },
+      "M_BIAS2": {
+        "l_over_min_l": 5.0,
+        "w_over_l": 4.0,
+        "fingers": 2
+      },
+      "RZ": {
+        "resistance_ohm": 1000.0
+      },
+      "CC": {
+        "capacitance_f": 1e-12
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        },
+        "VSS": {
+          "absolute_v": 0.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "opamp_dc",
+          "tb_id": "opamp_dc",
+          "analysis": "DC",
+          "required": true,
+          "stimuli": {
+            "vcm_v": 0.5,
+            "bias_a": 5e-05,
+            "load_f": 1e-12,
+            "vout_v": 0.5
+          },
+          "sweep": {
+            "axis": "VOS",
+            "values": [
+              -0.002,
+              -0.001,
+              0,
+              0.001,
+              0.002
+            ]
+          },
+          "checks": [
+            {
+              "id": "idd_a",
+              "selector": "idd_a",
+              "unit": "A",
+              "limits": {
+                "lower": 1e-06,
+                "upper": 0.002,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "offset_v",
+              "selector": "offset_v",
+              "unit": "V",
+              "limits": {
+                "lower": null,
+                "upper": 0.6,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "opamp_stb",
+          "tb_id": "opamp_stb",
+          "analysis": "STB",
+          "required": true,
+          "stimuli": {
+            "vcm_v": 0.5,
+            "bias_a": 5e-05,
+            "load_f": 1e-12,
+            "start_hz": 10.0,
+            "stop_hz": 10000000000.0,
+            "points_per_decade": 20
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "dc_gain_db",
+              "selector": "dc_gain_db",
+              "unit": "dB",
+              "limits": {
+                "lower": -200,
+                "upper": 100,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "ugbw_hz",
+              "selector": "ugbw_hz",
+              "unit": "Hz",
+              "limits": {
+                "lower": 1,
+                "upper": 10000000000.0,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "phase_margin_deg",
+              "selector": "phase_margin_deg",
+              "unit": "deg",
+              "limits": {
+                "lower": 0,
+                "upper": 180,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "opamp_tran",
+          "tb_id": "opamp_tran",
+          "analysis": "Tran",
+          "required": true,
+          "stimuli": {
+            "vcm_v": 0.5,
+            "bias_a": 5e-05,
+            "load_f": 1e-12,
+            "low_v": 0.0,
+            "high_v": 0.1,
+            "delay_s": 5e-07,
+            "edge_s": 1e-08,
+            "stop_s": 5e-06,
+            "max_step_s": 5e-09,
+            "settle_fraction": 0.01
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "slew_rise_v_s",
+              "selector": "slew_rise_v_s",
+              "unit": "V/s",
+              "limits": {
+                "lower": 0,
+                "upper": 10000000.0,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "settling_s",
+              "selector": "settling_s",
+              "unit": "s",
+              "limits": {
+                "lower": null,
+                "upper": 5e-06,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "swing_v",
+              "selector": "swing_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0,
+                "upper": 1,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

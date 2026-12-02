@@ -1,0 +1,4504 @@
+{
+  "tools": [
+    {
+      "name": "eda_state_card",
+      "description": "Read the lossless SQLite Engineering State Card, optionally scoped to a run_id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interaction_mode": {
+            "type": "string",
+            "enum": [
+              "interactive",
+              "autonomous"
+            ],
+            "description": "Interaction policy for this call or run: 'interactive' or 'autonomous'."
+          },
+          "set_interaction_mode": {
+            "type": "string",
+            "enum": [
+              "interactive",
+              "autonomous"
+            ],
+            "description": "Interaction policy for this call or run: 'interactive' or 'autonomous'."
+          }
+        },
+        "additionalProperties": true
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "_meta": {
+        "edastack": {
+          "owner": "v15-ams-pvt",
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": true
+        }
+      }
+    },
+    {
+      "name": "eda_prompt_status",
+      "description": "Read pending non-blocking human decision cards.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prompt_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": true
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "_meta": {
+        "edastack": {
+          "owner": "v15-ams-pvt",
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": true
+        }
+      }
+    },
+    {
+      "name": "eda_architecture_select",
+      "description": "Choose among candidate analog topologies with a drift-safe native action card.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "candidate_topologies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "goal": {
+            "type": "string"
+          },
+          "pdk": {
+            "type": "string",
+            "minLength": 1
+          },
+          "prompt_id": {
+            "type": "string"
+          },
+          "decision": {
+            "type": "string"
+          },
+          "context_snapshot_sha256": {
+            "type": "string"
+          },
+          "harness": {
+            "type": "string"
+          },
+          "run_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interaction_mode": {
+            "type": "string",
+            "enum": [
+              "interactive",
+              "autonomous"
+            ],
+            "description": "Interaction policy for this call or run: 'interactive' or 'autonomous'."
+          }
+        },
+        "additionalProperties": true
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "_meta": {
+        "edastack": {
+          "owner": "v15-ams-pvt",
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": true
+        }
+      }
+    },
+    {
+      "name": "verification_pvt",
+      "description": "Plan and aggregate an offline PVT corner matrix.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "execute_live": {
+            "type": "boolean",
+            "description": "Opt into an explicitly configured live execution backend."
+          },
+          "remote_host": {
+            "type": "string",
+            "minLength": 1
+          },
+          "run_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pdk": {
+            "type": "string",
+            "description": "Target PDK profile name (e.g., 'foundry_example', 'generic')."
+          },
+          "process_corners": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Process corners to include (case-insensitive: 'TT', 'SS', 'FF', 'SF', 'FS')."
+          },
+          "temperatures": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "Junction temperatures in degrees Celsius (default: [-40, 27, 125])."
+          },
+          "supply_scales": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "Supply voltage scale factors applied to nominal vdd (default: [0.9, 1.0, 1.1])."
+          },
+          "supply_voltages": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minItems": 1,
+            "description": "Absolute supply voltages in Volts (e.g. [1.08, 1.2, 1.32]); converted to supply_scales relative to nominal vdd when supply_scales is omitted."
+          },
+          "vdd": {
+            "type": "number",
+            "description": "Nominal supply voltage in Volts (default: 1.2)."
+          },
+          "smart_prune": {
+            "type": "boolean",
+            "description": "Keep supply/temperature extremes per process corner plus the nominal TT/27C anchor."
+          },
+          "corners": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": [
+                "string",
+                "object"
+              ]
+            },
+            "description": "Optional explicit list of planned PVT corners (engineer corner names such as 'FF_125C_0p81V' or {name, process, supply_v, temperature} dicts) to evaluate instead of expanding the full Cartesian grid."
+          },
+          "corner_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": [
+                "string",
+                "object"
+              ]
+            },
+            "description": "Alias for corners: explicit list of planned PVT corner IDs."
+          },
+          "specs": {
+            "type": "object",
+            "description": "Metric specification bounds mapping metric name to {min, max, target} constraints. Plain numbers and SI-unit strings (e.g. '40M', '72MHz', '165uA', '810mV', '-40C', '60dB') are accepted."
+          },
+          "corner_results": {
+            "description": "Observed per-corner metrics keyed by corner_id or case-insensitive process corner (alias for results). Metric values accept plain numbers or SI-unit strings (e.g. '165u', '165uA', '72MHz')."
+          },
+          "results": {
+            "description": "Observed per-corner metrics keyed by corner_id or case-insensitive process corner. Metric values accept plain numbers or SI-unit strings (e.g. '165u', '165uA', '72MHz')."
+          },
+          "spectre_timeout": {
+            "type": "number",
+            "description": "Per-corner Spectre execution timeout in seconds when execute_live is true (default: 180)."
+          },
+          "timeout_seconds": {
+            "type": "number",
+            "description": "Alias for spectre_timeout (per-corner Spectre execution timeout in seconds)."
+          },
+          "netlist": {
+            "description": "Optional custom Spectre netlist body or path for live PVT execution."
+          },
+          "lib": {
+            "type": "string",
+            "description": "Optional informational library name."
+          },
+          "cell": {
+            "type": "string",
+            "description": "Optional informational cell name."
+          },
+          "interaction_mode": {
+            "type": "string",
+            "enum": [
+              "interactive",
+              "autonomous"
+            ],
+            "description": "Interaction policy for this call or run: 'interactive' or 'autonomous'."
+          }
+        },
+        "additionalProperties": true
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "_meta": {
+        "edastack": {
+          "owner": "v15-ams-pvt",
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": true
+        }
+      }
+    },
+    {
+      "name": "verification_mc",
+      "description": "Analyze offline Monte Carlo Cpk and yield statistics.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "execute_live": {
+            "type": "boolean",
+            "description": "Opt into an explicitly configured live execution backend."
+          },
+          "remote_host": {
+            "type": "string",
+            "minLength": 1
+          },
+          "run_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "samples": {
+            "type": "array",
+            "description": "Observed Monte Carlo sample array for offline capability/yield analysis."
+          },
+          "values": {
+            "type": "array",
+            "description": "Alias for samples."
+          },
+          "metric": {
+            "type": "string",
+            "description": "Metric name being evaluated (e.g. 'Voff', 'dc_gain_db')."
+          },
+          "min_samples": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 30,
+            "description": "Minimum valid samples required before computing Cp/Cpk/yield (default: 30; lower explicitly, e.g. min_samples=10, for quick smoke runs; <min_samples returns not_evaluated)."
+          },
+          "max_samples": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1000,
+            "description": "Maximum samples accepted in one analysis call (default: 1000)."
+          },
+          "lower_spec": {
+            "type": "number",
+            "description": "Lower specification limit (alias: lsl, min)."
+          },
+          "upper_spec": {
+            "type": "number",
+            "description": "Upper specification limit (alias: usl, max)."
+          },
+          "lsl": {
+            "type": "number",
+            "description": "Lower specification limit (alias for lower_spec)."
+          },
+          "usl": {
+            "type": "number",
+            "description": "Upper specification limit (alias for upper_spec)."
+          },
+          "min": {
+            "type": "number",
+            "description": "Alias for lower_spec / lsl."
+          },
+          "max": {
+            "type": "number",
+            "description": "Alias for upper_spec / usl."
+          },
+          "target_cpk": {
+            "type": "number",
+            "description": "Capability pass threshold (defaults to 1.33 when spec limits are supplied and no explicit target is set)."
+          },
+          "target_yield": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Minimum required yield fraction in [0, 1]."
+          },
+          "target_sigma": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Minimum required sigma margin (mapped to target_cpk = target_sigma / 3)."
+          },
+          "outlier_sigma": {
+            "type": "number",
+            "default": 3.0,
+            "description": "Z-score threshold for flagging outliers (default: 3.0)."
+          },
+          "allow_zero_variance": {
+            "type": "boolean",
+            "default": false,
+            "description": "Explicit opt-in (default: false) allowing zero-variance (std=0.0 across >=2 samples) constant arrays to pass; disabled by default to catch inactive PDK mismatch models."
+          },
+          "pdk": {
+            "type": "string",
+            "description": "Target PDK profile name when execute_live is true (e.g., 'foundry_example')."
+          },
+          "model_section": {
+            "type": "string",
+            "description": "Optional Spectre statistical model section override when execute_live is true (e.g. 'mos_mc', 'mismatch_lib')."
+          },
+          "num_runs": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 50,
+            "default": 8,
+            "description": "Live Spectre Monte Carlo sample count when execute_live is true (3..50; aliases: num_samples, runs, numruns)."
+          },
+          "num_samples": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 50,
+            "description": "Alias for num_runs when execute_live is true."
+          },
+          "runs": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 50,
+            "description": "Alias for num_runs when execute_live is true."
+          },
+          "netlist": {
+            "description": "Optional custom Spectre netlist body or file path when execute_live is true."
+          },
+          "spectre_timeout": {
+            "type": "number",
+            "description": "Live Spectre execution timeout in seconds (default: 180)."
+          },
+          "timeout_seconds": {
+            "type": "number",
+            "description": "Alias for spectre_timeout."
+          },
+          "interaction_mode": {
+            "type": "string",
+            "enum": [
+              "interactive",
+              "autonomous"
+            ],
+            "description": "Interaction policy for this call or run: 'interactive' or 'autonomous'."
+          }
+        },
+        "additionalProperties": true
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "_meta": {
+        "edastack": {
+          "owner": "v15-ams-pvt",
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": true
+        }
+      }
+    },
+    {
+      "name": "verification_dcop",
+      "description": "Classify transistor DC operating points and headroom health.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "execute_live": {
+            "type": "boolean",
+            "description": "Opt into an explicitly configured live execution backend."
+          },
+          "remote_host": {
+            "type": "string",
+            "minLength": 1
+          },
+          "run_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "devices": {},
+          "data": {},
+          "spectre_timeout": {
+            "type": "number"
+          },
+          "timeout_seconds": {
+            "type": "number"
+          },
+          "interaction_mode": {
+            "type": "string",
+            "enum": [
+              "interactive",
+              "autonomous"
+            ],
+            "description": "Interaction policy for this call or run: 'interactive' or 'autonomous'."
+          }
+        },
+        "additionalProperties": true
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "_meta": {
+        "edastack": {
+          "owner": "v15-ams-pvt",
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": true
+        }
+      }
+    },
+    {
+      "name": "ams_bind",
+      "description": "Validate and bind hierarchical Verilog-A, AMS and digital views.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contract": {
+            "type": "object",
+            "description": "BlockContract dict ({name, ports: [{name, direction, domain/discipline, width}], parameters})."
+          },
+          "views": {
+            "description": "Mapping of view type ('veriloga', 'verilog-ams', 'verilog', 'schematic', 'extracted') to inline source or file path."
+          },
+          "preferred_view": {
+            "type": "string",
+            "description": "Preferred view name to select when multiple views are bound."
+          },
+          "block_name": {
+            "type": "string",
+            "description": "Ergonomic flat alias for contract.name when passing ports/source directly."
+          },
+          "lib": {
+            "type": "string",
+            "description": "Optional Cadence/OA library name recorded in returned binding metadata."
+          },
+          "cell": {
+            "type": "string",
+            "description": "Optional Cadence/OA cell name (also used as fallback block/module name when block_name/contract.name is omitted)."
+          },
+          "module_name": {
+            "type": "string",
+            "description": "Optional module name alias when block_name/cell is omitted."
+          },
+          "ports": {
+            "type": "array",
+            "description": "Port list for flat invocation, e.g. [{'name': 'in', 'direction': 'input', 'domain': 'electrical'}]; optional 'discipline' is accepted as an alias for 'domain'.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "input",
+                    "output",
+                    "inout"
+                  ]
+                },
+                "domain": {
+                  "type": "string",
+                  "enum": [
+                    "electrical",
+                    "logic",
+                    "wreal"
+                  ]
+                },
+                "discipline": {
+                  "type": "string",
+                  "description": "Optional alias for domain (e.g. 'electrical')."
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "optional": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "view_type": {
+            "type": "string",
+            "description": "View type for flat invocation ('veriloga', 'verilog-ams', 'verilog', 'schematic', 'extracted')."
+          },
+          "source_code": {
+            "type": "string",
+            "description": "Inline Verilog-A / Verilog-AMS / Verilog source text for flat invocation."
+          },
+          "va_source": {
+            "type": "string",
+            "description": "Alias for source_code (inline Verilog-A text or path)."
+          },
+          "verilog_a_code": {
+            "type": "string",
+            "description": "Alias for source_code (inline Verilog-A source text)."
+          },
+          "source_path": {
+            "type": "string",
+            "description": "File path to Verilog-A / Verilog-AMS / Verilog view for flat invocation."
+          },
+          "workspace_root": {
+            "type": "string",
+            "description": "Optional workspace boundary root for validating include paths."
+          },
+          "run_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interaction_mode": {
+            "type": "string",
+            "enum": [
+              "interactive",
+              "autonomous"
+            ],
+            "description": "Interaction policy for this call or run: 'interactive' or 'autonomous'."
+          }
+        },
+        "additionalProperties": true
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "_meta": {
+        "edastack": {
+          "owner": "v15-ams-pvt",
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": true
+        }
+      }
+    },
+    {
+      "name": "eda_preflight",
+      "description": "Read target paths/resources without EDA or license checkout",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "smoke",
+              "physical"
+            ]
+          },
+          "domain": {
+            "type": "string",
+            "enum": [
+              "analog",
+              "spectre"
+            ],
+            "default": "analog"
+          },
+          "probe_virtuoso": {
+            "type": "boolean",
+            "default": false,
+            "description": "Inspect symbols in an authenticated attached session. Managed profiles report generation status."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "_meta": {
+        "edastack": {
+          "owner": null,
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": null
+        }
+      }
+    },
+    {
+      "name": "analog_optimize",
+      "description": "Bounded coordinate search using a new real Spectre run at every evaluated point. Specify measurements targeting the exact output node name in your netlist (e.g. 'VOUT', 'OUT', or 'v(out)'); full evaluation ledger is persisted to optimization.json.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "netlist": {
+            "type": "string",
+            "description": "Spectre syntax; parameters use {{NAME}} placeholders; custom netlists require explicit measurements/specs"
+          },
+          "parameters": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "include_files": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "measurements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "signal": {
+                  "type": "string"
+                },
+                "kind": {
+                  "enum": [
+                    "final",
+                    "min",
+                    "max",
+                    "mean",
+                    "peak_to_peak",
+                    "crossing_time",
+                    "delay"
+                  ]
+                },
+                "level": {
+                  "type": "number"
+                },
+                "after": {
+                  "type": "number"
+                },
+                "reference_signal": {
+                  "type": "string"
+                },
+                "reference_level": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "name",
+                "signal",
+                "kind"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "specs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                },
+                "target": {
+                  "type": "number"
+                },
+                "rtol": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "atol": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "unit": {
+                  "type": "string"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7200
+          },
+          "threads": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "spectre",
+              "aps",
+              "ax",
+              "cx"
+            ]
+          },
+          "bounds": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "max_evaluations": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false
+      },
+      "_meta": {
+        "edastack": {
+          "owner": null,
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": null
+        }
+      }
+    },
+    {
+      "name": "virtuoso_session_ensure",
+      "description": "Ensure the isolated managed Virtuoso generation is running (default action='ensure' idempotently starts a session if idle or reuses a healthy session in one call \u2014 call action='ensure' directly instead of polling action='status' first). Optionally ensure a private OA library and verify its PDK technology binding. Use action='reconcile' (with optional job_id) to settle an unconfirmed managed startup or pending request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "enum": [
+              "ensure",
+              "status",
+              "stop",
+              "reconcile"
+            ],
+            "default": "ensure",
+            "description": "Lifecycle action: 'ensure' (default) idempotently starts a session if idle or reuses a running healthy session in one call; 'status' inspects without starting; 'stop' shuts down; 'reconcile' settles an unconfirmed startup or pending request."
+          },
+          "lib": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,79}$"
+          },
+          "pdk": {
+            "type": "string",
+            "description": "Target PDK identifier (e.g., 'foundry_example'). Omit to inherit the active managed profile's configured PDK."
+          },
+          "job_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "cancel_remote": {
+            "type": "boolean",
+            "default": false
+          },
+          "profile": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false
+      },
+      "_meta": {
+        "edastack": {
+          "owner": null,
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": null
+        }
+      }
+    },
+    {
+      "name": "virtuoso_gui_handoff",
+      "description": "Lazily discover the active GNOME desktop and hand a saved OA cellview to a native GUI Virtuoso. Batch operations remain headless. Before a mutation, a live .cdslck or unsaved cellview returns a non-blocking three-choice action_required card with save_and_continue, create_side_by_side_draft and abort in interactive mode, or automatically isolates work into a side-by-side draft in autonomous mode. A resolve call re-probes the lock and modified state before applying the decision.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "profile": {
+            "type": "string"
+          },
+          "timeout_seconds": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 300,
+            "default": 30
+          },
+          "action": {
+            "enum": [
+              "handoff",
+              "preflight",
+              "resolve",
+              "resume"
+            ],
+            "default": "handoff"
+          },
+          "lib": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cell": {
+            "type": "string",
+            "minLength": 1
+          },
+          "view": {
+            "type": "string",
+            "default": "schematic"
+          },
+          "pdk": {
+            "type": "string"
+          },
+          "workspace": {
+            "type": "string",
+            "description": "Optional absolute OA workspace to inspect for .cdslck files."
+          },
+          "decision": {
+            "enum": [
+              "save_and_continue",
+              "create_side_by_side_draft",
+              "abort"
+            ]
+          },
+          "prompt_id": {
+            "type": "string",
+            "pattern": "^prm_[0-9a-f]{24}$"
+          },
+          "context_snapshot_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "side_by_side_path": {
+            "type": "string"
+          },
+          "cds_lib": {
+            "type": "string"
+          },
+          "interaction_mode": {
+            "enum": [
+              "interactive",
+              "autonomous"
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "lib",
+          "cell"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false
+      },
+      "_meta": {
+        "edastack": {
+          "owner": null,
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": null
+        }
+      }
+    },
+    {
+      "name": "virtuoso_schematic_draw",
+      "description": "Create a readable transistor-level schematic and optional symbol. Give each device its name, master (lib/cell), CDF params, and a terminal-to-net connections map (nets is also accepted). Omit row and col for automatic placement and wiring. For per-finger MOS PDKs, use per-finger w, l, fingers and wf = w x fingers. For wide PMOS, start with a conservative channel length and honor the native CDF minimum. For explicit placement, row 0 is the top (PMOS loads and supply side), larger rows go down to the tail and ground; col counts from the left in steps of 0.5. Put matched pairs on one row, symmetric about the middle, the right one with orient MY. Stack series devices (load, cascode, input, tail) in one column so their drains and sources meet in straight lines. The tool draws short orthogonal wires, VDD and VSS rails, input pins left and output pins right, and net labels where a wire would be long or cross a device; it checks, saves, and verifies every terminal's net. symbol: shape comparator or amplifier (triangle, + and - inputs, clock wedge) or box, with no side lists: inputs go left, outputs right, supplies top and bottom, clocks and bias at the bottom; pass left/right/top/bottom only when the user asked for a pin placement. Use open_window to display the saved views in an attached GUI. Pass replace true when the user requests a redraw.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "profile": {
+            "type": "string"
+          },
+          "timeout_seconds": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 300,
+            "default": 30
+          },
+          "lib": {
+            "type": "string"
+          },
+          "cell": {
+            "type": "string"
+          },
+          "replace": {
+            "type": "boolean",
+            "default": false
+          },
+          "pdk": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "open_window": {
+            "type": "boolean",
+            "default": false
+          },
+          "placement_groups": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "kind": {
+                      "const": "differential_pair"
+                    },
+                    "members": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "uniqueItems": true,
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "pattern": {
+                      "const": "ABBA"
+                    },
+                    "axis": {
+                      "const": "vertical"
+                    },
+                    "shared_net": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "members"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "kind": {
+                      "const": "current_mirror"
+                    },
+                    "members": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "uniqueItems": true,
+                      "minItems": 2,
+                      "maxItems": 120
+                    },
+                    "ratios": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "minItems": 2
+                    },
+                    "reference": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "members"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "kind": {
+                      "const": "compensation_network"
+                    },
+                    "members": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "uniqueItems": true,
+                      "minItems": 1
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "members"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "kind": {
+                      "enum": [
+                        "matching",
+                        "common_centroid",
+                        "interdigitated"
+                      ]
+                    },
+                    "members": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "uniqueItems": true,
+                      "minItems": 2,
+                      "maxItems": 120
+                    },
+                    "axis": {
+                      "enum": [
+                        "vertical",
+                        "horizontal"
+                      ]
+                    },
+                    "pattern": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "shared_net": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "members"
+                  ]
+                }
+              ]
+            },
+            "maxItems": 120,
+            "description": "Matching and compensation groups by instance name."
+          },
+          "wire_policy": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "mode": {
+                "enum": [
+                  "trunks",
+                  "local"
+                ]
+              },
+              "supply_nets": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "uniqueItems": true
+              },
+              "ground_nets": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "uniqueItems": true
+              },
+              "symmetric_nets": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "uniqueItems": true,
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "sensitive_nets": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "uniqueItems": true
+              },
+              "local_label_nets": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": []
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Use testbench to declare a simulation testbench."
+          },
+          "allow_floating_ground": {
+            "type": "boolean",
+            "default": false
+          },
+          "devices": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 120,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "master"
+              ],
+              "anyOf": [
+                {
+                  "required": [
+                    "nets"
+                  ]
+                },
+                {
+                  "required": [
+                    "connections"
+                  ]
+                }
+              ],
+              "dependentRequired": {
+                "row": [
+                  "col"
+                ],
+                "col": [
+                  "row"
+                ]
+              },
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "master": {
+                  "type": "string",
+                  "description": "lib/cell, e.g. my_pdk/nmos_core"
+                },
+                "row": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 40
+                },
+                "col": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 60,
+                  "multipleOf": 0.5
+                },
+                "orient": {
+                  "enum": [
+                    "R0",
+                    "R90",
+                    "R180",
+                    "R270",
+                    "MX",
+                    "MY",
+                    "MXR90",
+                    "MYR90"
+                  ],
+                  "default": "R0"
+                },
+                "rotation": {
+                  "enum": [
+                    "R0",
+                    "R90",
+                    "R180",
+                    "R270",
+                    "MX",
+                    "MY",
+                    "MXR90",
+                    "MYR90"
+                  ],
+                  "description": "Optional alias for orient (R0, R90, R180, R270, MX, MY, MXR90, MYR90)."
+                },
+                "params": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                },
+                "connections": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "nets": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "description": "terminal -> net, e.g. {\"D\": \"X\", \"G\": \"VINP\", \"S\": \"TAIL\", \"B\": \"VSS\"}"
+                }
+              }
+            }
+          },
+          "pins": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "direction": {
+                  "enum": [
+                    "input",
+                    "output",
+                    "inputOutput"
+                  ]
+                }
+              }
+            }
+          },
+          "symbol": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "shape": {
+                "enum": [
+                  "comparator",
+                  "amplifier",
+                  "box"
+                ]
+              },
+              "left": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "right": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "top": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "bottom": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "lib",
+          "cell",
+          "devices",
+          "pins"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false
+      },
+      "_meta": {
+        "edastack": {
+          "owner": null,
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": null
+        }
+      }
+    },
+    {
+      "name": "virtuoso_maestro",
+      "description": "Set up, update, run and read the Maestro simulation of one testbench, one call each; use it instead of mae*/axl* SKILL calls. action setup builds lib/cell/maestro: tests (usually one) with analyses, e.g. {\"tran\": {\"stop\": \"20n\"}}, outputs (name and a calculator expression written plainly, e.g. ymax(VT(\"/OUTP\")); quoting is done here, optional output_type and spec) and oppoint_devices/oppoint_params; global vars serve as defaults and tests[].vars override the same names at setup. Corners (name, model section such as ss_lib, temperature, vars); sweeps, run_mode and mc_options. action update incrementally updates variables, outputs, specs, corners, sweeps or run_mode without deleting the maestro cellview. Use a registered pdk preset for setup or update. Put process corners and stimulus variants in corners of one test. Action run uses the saved Maestro setup. Redundant view and pdk arguments are checked against that setup. Set allow_floating_ground only for an intentionally floating testbench. When Spectre is still running, pass history and marker to results or status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "profile": {
+            "type": "string"
+          },
+          "timeout_seconds": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 300,
+            "default": 30
+          },
+          "action": {
+            "enum": [
+              "setup",
+              "update",
+              "run",
+              "results",
+              "status"
+            ]
+          },
+          "lib": {
+            "type": "string"
+          },
+          "cell": {
+            "type": "string",
+            "description": "the testbench cell"
+          },
+          "view": {
+            "type": "string",
+            "default": "schematic"
+          },
+          "pdk": {
+            "type": "string"
+          },
+          "tests": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "description": "Test definitions for setup/update. For run/results, strings or objects with name supply additional expected tests.",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "name"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "analyses": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object"
+                      },
+                      "description": "analysis -> options, e.g. {\"tran\": {\"stop\": \"20n\"}, \"ac\": {\"start\": \"1\", \"stop\": \"10G\"}}"
+                    },
+                    "outputs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "name",
+                          "expr"
+                        ],
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "expr": {
+                            "type": "string"
+                          },
+                          "output_type": {
+                            "enum": [
+                              "point",
+                              "wave"
+                            ],
+                            "default": "point"
+                          },
+                          "spec": {
+                            "type": "object"
+                          }
+                        }
+                      }
+                    },
+                    "oppoint_devices": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "oppoint_params": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "vars": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": [
+                          "string",
+                          "number"
+                        ]
+                      }
+                    },
+                    "variables": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": [
+                          "string",
+                          "number"
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "vars": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "description": "global design variables"
+          },
+          "variables": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "description": "Alias for vars"
+          },
+          "corners": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "name"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "section": {
+                      "type": "string"
+                    },
+                    "temperature": {
+                      "type": [
+                        "string",
+                        "number"
+                      ]
+                    },
+                    "vars": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": [
+                          "string",
+                          "number"
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "model_file": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string",
+            "description": "nominal model section"
+          },
+          "nominal": {
+            "type": "boolean"
+          },
+          "replace": {
+            "type": "boolean",
+            "default": false
+          },
+          "sweeps": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "run_mode": {
+            "type": "string"
+          },
+          "mc_options": {
+            "type": "object"
+          },
+          "waitSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 240
+          },
+          "allow_floating_ground": {
+            "type": "boolean"
+          },
+          "history": {
+            "type": "string"
+          },
+          "marker": {
+            "type": "string"
+          },
+          "prior_job_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Prior backend job ID for lineage. Reconcile interrupted or unknown jobs before continuing."
+          }
+        },
+        "required": [
+          "action",
+          "lib",
+          "cell"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "enum": [
+                    "run"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [],
+              "properties": {
+                "vars": false,
+                "variables": false,
+                "corners": false,
+                "model_file": false,
+                "section": false,
+                "nominal": false,
+                "replace": false,
+                "sweeps": false,
+                "run_mode": false,
+                "mc_options": false,
+                "history": false,
+                "marker": false
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "enum": [
+                    "results"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [],
+              "properties": {
+                "vars": false,
+                "variables": false,
+                "corners": false,
+                "model_file": false,
+                "section": false,
+                "nominal": false,
+                "replace": false,
+                "sweeps": false,
+                "run_mode": false,
+                "mc_options": false,
+                "allow_floating_ground": false
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "enum": [
+                    "status"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "history"
+              ],
+              "properties": {
+                "vars": false,
+                "variables": false,
+                "corners": false,
+                "model_file": false,
+                "section": false,
+                "nominal": false,
+                "replace": false,
+                "sweeps": false,
+                "run_mode": false,
+                "mc_options": false,
+                "allow_floating_ground": false
+              }
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false
+      },
+      "_meta": {
+        "edastack": {
+          "owner": null,
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": null
+        }
+      }
+    },
+    {
+      "name": "virtuoso_vxl",
+      "description": "Generate a bound placement, place and read back grid-aligned PDK pins, or check saved binding. Action route uses a bounded lower-metal maze with standard via drops to upper-metal terminals, then checks geometric connectivity on the saved OA revision. Action export_gds runs headless strmout. Close the target layout before editing. A partial route lists unresolved nets. Physical signoff uses virtuoso_pv.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "profile": {
+            "type": "string"
+          },
+          "timeout_seconds": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 300,
+            "default": 30
+          },
+          "action": {
+            "enum": [
+              "promote_pulsic",
+              "gen_from_source",
+              "check_binding",
+              "place_pins",
+              "route",
+              "export_gds"
+            ]
+          },
+          "lib": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cell": {
+            "type": "string",
+            "minLength": 1
+          },
+          "layout_view": {
+            "type": "string",
+            "default": "layout"
+          },
+          "sch_view": {
+            "type": "string",
+            "default": "schematic"
+          },
+          "source_view": {
+            "type": "string",
+            "default": "layout_pulsic"
+          },
+          "expected_endpoint": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "promote_pulsic: endpoint SHA-256 from the Animate save receipt"
+          },
+          "source_revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "promote_pulsic: saved source OA revision SHA-256 from the Animate save receipt"
+          },
+          "replace": {
+            "type": "boolean",
+            "default": false
+          },
+          "pdk": {
+            "type": "string",
+            "description": "Optional registered PDK assertion for the layout technology.",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "channel_spacing_um": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 50,
+            "description": "Generation spacing between devices and rows. Defaults to 1.5 \u00b5m."
+          },
+          "nets": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "uniqueItems": true,
+            "minItems": 1,
+            "maxItems": 128,
+            "description": "Exact schematic net names for route. Omit to route all multi-terminal nets."
+          },
+          "pin_layer": {
+            "type": "string",
+            "description": "Defaults to the first registered routing pin layer."
+          },
+          "pin_size": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 50,
+            "default": 0.2
+          },
+          "pins": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "x",
+                "y"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "layer": {
+                  "type": "string"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "height": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "direction": {
+                  "enum": [
+                    "input",
+                    "output",
+                    "inputOutput"
+                  ]
+                }
+              }
+            }
+          },
+          "prior_job_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Prior backend job ID for lineage. Reconcile interrupted or unknown jobs before continuing."
+          }
+        },
+        "required": [
+          "action",
+          "lib",
+          "cell"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false
+      },
+      "_meta": {
+        "edastack": {
+          "owner": null,
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": null
+        }
+      }
+    },
+    {
+      "name": "virtuoso_pv",
+      "description": "Run automated GDS (strmout) + CDL (si -batch auCdl) export and Calibre DRC/LVS/PEX for a registered PDK under <remote_root>/pv/<lib>__<cell>__<timestamp>/. Checks free -m >= 3072 MB, caps turbo <= 2, stages deck aux files, and supports block_mode and deck-specific virtual connect settings. virtuoso_pv provides report-level Calibre xRC evidence. Use eda_pex_dspf for a validated signoff .pex.dspf netlist for post-layout simulation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "profile": {
+            "type": "string"
+          },
+          "timeout_seconds": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 300,
+            "default": 30
+          },
+          "action": {
+            "enum": [
+              "drc",
+              "lvs",
+              "pex",
+              "all"
+            ]
+          },
+          "pdk": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9_-]*$"
+          },
+          "lib": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cell": {
+            "type": "string",
+            "minLength": 1
+          },
+          "view": {
+            "type": "string",
+            "default": "layout"
+          },
+          "sch_view": {
+            "type": "string",
+            "default": "schematic"
+          },
+          "turbo": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2,
+            "default": 2
+          },
+          "block_mode": {
+            "type": "boolean",
+            "default": true
+          },
+          "extract_type": {
+            "enum": [
+              "rcc",
+              "rc",
+              "c"
+            ],
+            "default": "rcc"
+          },
+          "open_rve": {
+            "type": "boolean",
+            "default": false,
+            "description": "After completed DRC/LVS results, launch direct calibre -rve on the native desktop."
+          },
+          "results_db": {
+            "type": "string",
+            "description": "Optional existing remote Calibre DRC/LVS results DB (.db) to open directly in native Calibre RVE when open_rve is true."
+          },
+          "rve_title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "layout_server_port": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535,
+            "description": "Optional active Virtuoso layout server port, e.g. 9189."
+          },
+          "deck_path": {
+            "type": "string"
+          },
+          "gds_path": {
+            "type": "string"
+          },
+          "cdl_path": {
+            "type": "string"
+          },
+          "prior_job_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Prior backend job ID for lineage. Reconcile interrupted or unknown jobs before continuing."
+          }
+        },
+        "required": [
+          "action",
+          "pdk",
+          "lib",
+          "cell"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false
+      },
+      "_meta": {
+        "edastack": {
+          "owner": null,
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": null
+        }
+      }
+    },
+    {
+      "name": "eda_kb_search",
+      "description": "Unified search across project/user local KB (PDF/Markdown/text docs and structured knowledge-graph entities/relations/rules), optional local vendor KB/assets, and built-in guides/rules/PDK docs.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "all",
+              "user",
+              "vendor",
+              "graph",
+              "rules",
+              "pdk"
+            ],
+            "default": "all"
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "pdk": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "entity": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 8
+          },
+          "neighbors_depth": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2,
+            "default": 1
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "_meta": {
+        "edastack": {
+          "owner": null,
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": null
+        }
+      }
+    },
+    {
+      "name": "eda_kb_read",
+      "description": "Read bounded text or structured knowledge-graph subgraph (with 1-2 hop relations and design rules) for any KB item by id/source_id/uri (doc:..., kg:entity:..., kg:rule:..., vendor:..., asset:..., analog-copilot://...).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "uri": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "max_chars": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16000,
+            "default": 4000
+          },
+          "neighbors_depth": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2,
+            "default": 1
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "_meta": {
+        "edastack": {
+          "owner": null,
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": null
+        }
+      }
+    },
+    {
+      "name": "workflow_stage",
+      "description": "Compose or control a seven-stage analog plan. Reuse the original run_id and session_id. Keep compose under 500 bytes with scope_id, pdk, stages and external.schematic_intent.value {lib,cell,pins}. Put devices with terminal connections and optional symbol in prepare.stage_options.arguments. For Pre-Sim use stage_options.tb_plan with schematic, dut_connections and maestro, and stage_options.test_plan for native capture. Successive prepare calls merge options before approval or dispatch. Keep each call under 1.5 KB. Use the latest pre-stage card. Advance without stage_options once ready. Upfront compose.options remains supported for existing API clients. Copy published_outputs refs into later plans or pass them directly to artifact_read. Optional compose limits include layout-fix rounds, corner selection and run budget. Use op=bundle to archive verified stage evidence and signed decisions.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {
+          "Id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,99}$"
+          },
+          "Sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "Name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,200}$"
+          },
+          "Rel": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "^[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*$"
+          },
+          "Pdk": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*$"
+          },
+          "ArtifactRef": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "artifact_id",
+              "kind",
+              "host_id",
+              "run_id",
+              "job_id",
+              "path",
+              "sha256",
+              "bytes"
+            ],
+            "properties": {
+              "artifact_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "kind": {
+                "$ref": "#/$defs/Id"
+              },
+              "host_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "run_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "job_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "path": {
+                "$ref": "#/$defs/Rel"
+              },
+              "sha256": {
+                "$ref": "#/$defs/Sha"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "DesignRev": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "lib",
+              "cell",
+              "view",
+              "pdk",
+              "stack",
+              "revision_sha256",
+              "interface_sha256"
+            ],
+            "properties": {
+              "lib": {
+                "$ref": "#/$defs/Name"
+              },
+              "cell": {
+                "$ref": "#/$defs/Name"
+              },
+              "view": {
+                "$ref": "#/$defs/Name"
+              },
+              "pdk": {
+                "$ref": "#/$defs/Pdk"
+              },
+              "stack": {
+                "$ref": "#/$defs/Name"
+              },
+              "revision_sha256": {
+                "$ref": "#/$defs/Sha"
+              },
+              "interface_sha256": {
+                "$ref": "#/$defs/Sha"
+              }
+            }
+          },
+          "ExecRef": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "backend",
+              "host_id",
+              "run_id",
+              "job_id",
+              "operation_id",
+              "request_sha256",
+              "native_id"
+            ],
+            "properties": {
+              "backend": {
+                "enum": [
+                  "local_ssh",
+                  "bridge"
+                ]
+              },
+              "host_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "run_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "job_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "operation_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "request_sha256": {
+                "$ref": "#/$defs/Sha"
+              },
+              "native_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 240
+              }
+            }
+          },
+          "Gate": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "required",
+              "evaluated",
+              "failed",
+              "reason_codes",
+              "evidence"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "passed",
+                  "failed",
+                  "partial",
+                  "not_evaluated",
+                  "not_applicable"
+                ]
+              },
+              "required": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "evaluated": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "failed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reason_codes": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/Id"
+                }
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/ArtifactRef"
+                }
+              }
+            }
+          },
+          "S": {
+            "$ref": "#/$defs/Sha"
+          },
+          "A": {
+            "$ref": "#/$defs/ArtifactRef"
+          },
+          "G": {
+            "$ref": "#/$defs/Gate"
+          },
+          "StageId": {
+            "enum": [
+              "schematic",
+              "pre_sim",
+              "layout",
+              "drc",
+              "lvs",
+              "pex",
+              "post_sim"
+            ]
+          },
+          "ArtifactRole": {
+            "enum": [
+              "schematic_intent",
+              "schematic_rev",
+              "pin_contract",
+              "cdl",
+              "tb_snapshot",
+              "test_plan",
+              "pre_baseline",
+              "layout_intent",
+              "layout_rev",
+              "gds",
+              "drc_policy",
+              "drc_receipt",
+              "lvs_policy",
+              "lvs_receipt",
+              "pex_policy",
+              "pex_manifest",
+              "post_policy",
+              "post_report",
+              "design_matching_contract"
+            ]
+          },
+          "DesignMatchingContract": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "const": 1
+              },
+              "lib": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "cell": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "pdk": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "schematic_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "rails": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "supply": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "uniqueItems": true
+                  },
+                  "ground": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "supply",
+                  "ground"
+                ]
+              },
+              "groups": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "kind": {
+                          "const": "differential_pair"
+                        },
+                        "members": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          },
+                          "uniqueItems": true,
+                          "minItems": 2,
+                          "maxItems": 2
+                        },
+                        "pattern": {
+                          "const": "ABBA"
+                        },
+                        "axis": {
+                          "const": "vertical"
+                        },
+                        "shared_net": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "kind",
+                        "members",
+                        "pattern",
+                        "axis",
+                        "shared_net"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "kind": {
+                          "const": "current_mirror"
+                        },
+                        "members": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          },
+                          "uniqueItems": true,
+                          "minItems": 2,
+                          "maxItems": 120
+                        },
+                        "ratios": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "minItems": 2
+                        },
+                        "reference": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "kind",
+                        "members",
+                        "ratios",
+                        "reference"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "capacitor_arrays": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "device": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "master": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "ary_x": {
+                      "const": 2
+                    },
+                    "ary_y": {
+                      "const": 2
+                    },
+                    "unit_lt_um": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "unit_wt_um": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "device",
+                    "master",
+                    "ary_x",
+                    "ary_y",
+                    "unit_lt_um",
+                    "unit_wt_um"
+                  ]
+                }
+              },
+              "symmetric_nets": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "uniqueItems": true,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "uniqueItems": true
+              },
+              "sensitive_nets": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "uniqueItems": true
+              },
+              "source": {
+                "const": "declared_or_inferred"
+              }
+            },
+            "required": [
+              "schema_version",
+              "lib",
+              "cell",
+              "pdk",
+              "schematic_sha256",
+              "rails",
+              "groups",
+              "capacitor_arrays",
+              "symmetric_nets",
+              "sensitive_nets",
+              "source"
+            ]
+          },
+          "RoleMap": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/$defs/ArtifactRole"
+            },
+            "additionalProperties": {
+              "$ref": "#/$defs/A"
+            }
+          },
+          "InlineIntent": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "value": {
+                "type": "object"
+              }
+            }
+          },
+          "TestbenchPlan": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "schematic": {
+                "type": "object"
+              },
+              "maestro": {
+                "type": "object"
+              },
+              "dut_connections": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "StageMeasurements": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "signal": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "StageMaestroCapture": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "points": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 20,
+                "items": {
+                  "type": "object"
+                }
+              },
+              "measurements": {
+                "$ref": "#/$defs/StageMeasurements",
+                "maxProperties": 32
+              },
+              "site_models": {
+                "$ref": "#/$defs/ArtifactRef"
+              }
+            }
+          },
+          "StageTestPlan": {
+            "type": "object",
+            "properties": {
+              "tb_plan": {
+                "$ref": "#/$defs/TestbenchPlan"
+              },
+              "expected_points": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "minProperties": 1
+                }
+              },
+              "maestro_capture": {
+                "$ref": "#/$defs/StageMaestroCapture"
+              },
+              "specs": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "site_models": {
+                "$ref": "#/$defs/ArtifactRef"
+              },
+              "measurements": {
+                "$ref": "#/$defs/StageMeasurements"
+              }
+            }
+          },
+          "IncrementalStageTestPlan": {
+            "$ref": "#/$defs/StageTestPlan",
+            "properties": {
+              "measurements": {
+                "maxProperties": 32
+              }
+            }
+          },
+          "StagePolicy": {
+            "type": "object",
+            "properties": {
+              "pdk": {
+                "$ref": "#/$defs/Pdk"
+              },
+              "stack": {
+                "$ref": "#/$defs/Name"
+              },
+              "config_sha256": {
+                "$ref": "#/$defs/Sha"
+              },
+              "block_mode": {
+                "type": "boolean"
+              },
+              "compare": {
+                "type": "boolean"
+              },
+              "turbo": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "mode": {
+                "enum": [
+                  "rc",
+                  "rcc"
+                ]
+              },
+              "rc_corner": {
+                "$ref": "#/$defs/Name"
+              },
+              "arguments": {
+                "type": "object"
+              },
+              "extract_type": {
+                "enum": [
+                  "rc",
+                  "rcc",
+                  "c"
+                ]
+              },
+              "deck_path": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "ComposeInputs": {
+            "type": "object",
+            "propertyNames": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ArtifactRole"
+                },
+                {
+                  "const": "post_sim_policy"
+                }
+              ]
+            },
+            "properties": {
+              "schematic_intent": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/A"
+                  },
+                  {
+                    "$ref": "#/$defs/InlineIntent"
+                  }
+                ]
+              },
+              "layout_intent": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/A"
+                  },
+                  {
+                    "$ref": "#/$defs/InlineIntent"
+                  }
+                ]
+              },
+              "test_plan": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/A"
+                  },
+                  {
+                    "$ref": "#/$defs/InlineIntent"
+                  }
+                ]
+              },
+              "drc_policy": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/A"
+                  },
+                  {
+                    "$ref": "#/$defs/InlineIntent"
+                  }
+                ]
+              },
+              "lvs_policy": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/A"
+                  },
+                  {
+                    "$ref": "#/$defs/InlineIntent"
+                  }
+                ]
+              },
+              "pex_policy": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/A"
+                  },
+                  {
+                    "$ref": "#/$defs/InlineIntent"
+                  }
+                ]
+              },
+              "post_policy": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/A"
+                  },
+                  {
+                    "$ref": "#/$defs/InlineIntent"
+                  }
+                ]
+              },
+              "post_sim_policy": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/A"
+                  },
+                  {
+                    "$ref": "#/$defs/InlineIntent"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": {
+              "$ref": "#/$defs/A"
+            }
+          },
+          "LayoutCompletionTarget": {
+            "enum": [
+              "placement",
+              "routed"
+            ],
+            "default": "routed"
+          },
+          "StageSpec": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label",
+              "required_roles",
+              "emitted_roles",
+              "actions"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/StageId"
+              },
+              "label": {
+                "enum": [
+                  "Schematic",
+                  "Pre-Sim",
+                  "Layout",
+                  "DRC",
+                  "LVS",
+                  "PEX",
+                  "Post-Sim"
+                ]
+              },
+              "required_roles": {
+                "type": "array",
+                "uniqueItems": true,
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/ArtifactRole"
+                }
+              },
+              "emitted_roles": {
+                "type": "array",
+                "uniqueItems": true,
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/ArtifactRole"
+                }
+              },
+              "optional_inputs": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/ArtifactRole"
+                }
+              },
+              "completion_target": {
+                "const": "routed"
+              },
+              "actions": {
+                "type": "array",
+                "uniqueItems": true,
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z_]+(:[a-z_]+)?$"
+                }
+              }
+            }
+          },
+          "ExportStageArgs": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "target",
+              "want"
+            ],
+            "properties": {
+              "target": {
+                "$ref": "#/$defs/DesignRev"
+              },
+              "want": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "schematic_rev",
+                    "pin_contract",
+                    "cdl",
+                    "layout_rev",
+                    "gds"
+                  ]
+                }
+              }
+            }
+          },
+          "WorkspacePublishOption": {
+            "type": "boolean",
+            "description": "Set false to disable primary workspace publishing for this run."
+          },
+          "StageBounds": {
+            "type": "object",
+            "properties": {
+              "start_stage": {
+                "$ref": "#/$defs/StageId"
+              },
+              "stop_stage": {
+                "$ref": "#/$defs/StageId"
+              }
+            },
+            "additionalProperties": false
+          },
+          "ComposeArgs": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "schema_version",
+              "session_id",
+              "scope_id"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "stages"
+                ]
+              },
+              {
+                "required": [
+                  "start_stage"
+                ]
+              },
+              {
+                "required": [
+                  "stop_stage"
+                ]
+              }
+            ],
+            "dependentRequired": {
+              "lib": [
+                "cell"
+              ],
+              "cell": [
+                "lib"
+              ]
+            },
+            "properties": {
+              "op": {
+                "const": "compose"
+              },
+              "schema_version": {
+                "const": 1
+              },
+              "session_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "scope_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "start_stage": {
+                "$ref": "#/$defs/StageId"
+              },
+              "stop_stage": {
+                "$ref": "#/$defs/StageId"
+              },
+              "lib": {
+                "$ref": "#/$defs/Name"
+              },
+              "cell": {
+                "$ref": "#/$defs/Name"
+              },
+              "sch_view": {
+                "$ref": "#/$defs/Name",
+                "default": "schematic"
+              },
+              "layout_view": {
+                "$ref": "#/$defs/Name",
+                "default": "layout"
+              },
+              "tb_cell": {
+                "$ref": "#/$defs/Name"
+              },
+              "workspace": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "profile": {
+                "$ref": "#/$defs/Name"
+              },
+              "auto_probe_existing_oa": {
+                "type": "boolean",
+                "default": true
+              },
+              "spec_optional": {
+                "type": "boolean",
+                "default": true
+              },
+              "interaction": {
+                "enum": [
+                  "interactive",
+                  "autopilot"
+                ]
+              },
+              "pdk": {
+                "$ref": "#/$defs/Pdk"
+              },
+              "stages": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 7,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/StageId"
+                }
+              },
+              "external": {
+                "$ref": "#/$defs/ComposeInputs"
+              },
+              "options": {
+                "type": "object",
+                "propertyNames": {
+                  "$ref": "#/$defs/StageId"
+                },
+                "properties": {
+                  "layout": {
+                    "type": "object",
+                    "properties": {
+                      "completion_target": {
+                        "description": "placement or routed (default)"
+                      }
+                    }
+                  }
+                },
+                "additionalProperties": {
+                  "type": "object"
+                }
+              },
+              "corner_policy": {
+                "enum": [
+                  "tt_only",
+                  "prompt_before_signoff"
+                ]
+              },
+              "signoff": {
+                "type": "boolean"
+              },
+              "publish_to_workspace": {
+                "$ref": "#/$defs/WorkspacePublishOption"
+              },
+              "max_layout_fix_iterations": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "max_stage_dispatches": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "run_budget": {
+                "type": "object",
+                "additionalProperties": false,
+                "minProperties": 1,
+                "properties": {
+                  "max_stage_dispatches": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "max_wall_s": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                }
+              }
+            }
+          },
+          "StatusArgs": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "schema_version",
+              "session_id"
+            ],
+            "properties": {
+              "op": {
+                "const": "status"
+              },
+              "schema_version": {
+                "const": 1
+              },
+              "session_id": {
+                "$ref": "#/$defs/Id"
+              }
+            }
+          },
+          "CursorArgs": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "schema_version",
+              "session_id",
+              "expected_version"
+            ],
+            "properties": {
+              "op": {
+                "enum": [
+                  "prepare",
+                  "advance",
+                  "reconcile",
+                  "retry",
+                  "cancel"
+                ]
+              },
+              "schema_version": {
+                "const": 1
+              },
+              "session_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "expected_version": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "start_stage": {
+                "$ref": "#/$defs/StageId"
+              },
+              "stop_stage": {
+                "$ref": "#/$defs/StageId"
+              },
+              "publish_to_workspace": {
+                "$ref": "#/$defs/WorkspacePublishOption"
+              },
+              "stage_options": {
+                "type": "object",
+                "properties": {
+                  "publish_to_workspace": {
+                    "$ref": "#/$defs/WorkspacePublishOption"
+                  }
+                },
+                "description": "Current draft only. Successive prepare calls merge objects and replace arrays. Use {} to reset the draft to its compose defaults. Empty arguments or run_arguments reset those fields. Submit Pre-Sim tb_plan and test_plan together or in separate calls. Advance with options from entry_pending or blocked prepares the attempt. Use the latest card and advance without options after approval."
+              }
+            },
+            "if": {
+              "required": [
+                "stage_options"
+              ]
+            },
+            "then": {
+              "properties": {
+                "op": {
+                  "enum": [
+                    "prepare",
+                    "advance"
+                  ]
+                }
+              }
+            }
+          },
+          "BundleArgs": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "schema_version",
+              "session_id"
+            ],
+            "properties": {
+              "op": {
+                "const": "bundle"
+              },
+              "schema_version": {
+                "const": 1
+              },
+              "session_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "publish_to_workspace": {
+                "$ref": "#/$defs/WorkspacePublishOption"
+              },
+              "expected_version": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "WorkflowStageArgs": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ComposeArgs"
+              },
+              {
+                "$ref": "#/$defs/StatusArgs"
+              },
+              {
+                "$ref": "#/$defs/CursorArgs"
+              },
+              {
+                "$ref": "#/$defs/BundleArgs"
+              }
+            ]
+          },
+          "Choice": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label",
+              "description"
+            ],
+            "properties": {
+              "id": {
+                "enum": [
+                  "proceed",
+                  "revise_inputs",
+                  "stop_keep_evidence",
+                  "continue_reserved",
+                  "revise_specs",
+                  "accept_best_so_far",
+                  "retry_layout_bounded",
+                  "reopen_schematic_sizing",
+                  "tt_only",
+                  "pvt_3corner",
+                  "custom",
+                  "extend_budget",
+                  "stop_and_bundle"
+                ]
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 90
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            }
+          },
+          "StepCardDetails": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "effective_profile_sha256",
+              "input_roles",
+              "operations",
+              "write_targets",
+              "gate1_checks",
+              "gate2_checks",
+              "budget_s",
+              "on_failure"
+            ],
+            "properties": {
+              "effective_profile_sha256": {
+                "$ref": "#/$defs/S"
+              },
+              "input_roles": {
+                "$ref": "#/$defs/RoleMap"
+              },
+              "operations": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "write_targets": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/DesignRev"
+                }
+              },
+              "gate1_checks": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/Id"
+                }
+              },
+              "gate2_checks": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/Id"
+                }
+              },
+              "budget_s": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "on_failure": {
+                "enum": [
+                  "pause",
+                  "bounded_repair"
+                ]
+              }
+            }
+          },
+          "DecisionCard": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "card_id",
+              "kind",
+              "question_id",
+              "run_id",
+              "session_id",
+              "stage",
+              "attempt",
+              "cursor_version",
+              "input_sha256",
+              "card_sha256",
+              "question",
+              "header",
+              "choices",
+              "details"
+            ],
+            "properties": {
+              "card_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "kind": {
+                "enum": [
+                  "pre_stage",
+                  "sizing_tradeoff",
+                  "post_sim_tradeoff",
+                  "corner_selection",
+                  "budget_extension"
+                ]
+              },
+              "question_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "run_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "session_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "stage": {
+                "$ref": "#/$defs/StageId"
+              },
+              "attempt": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "cursor_version": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "input_sha256": {
+                "$ref": "#/$defs/S"
+              },
+              "card_sha256": {
+                "$ref": "#/$defs/S"
+              },
+              "question": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 450
+              },
+              "header": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 24
+              },
+              "choices": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 3,
+                "items": {
+                  "$ref": "#/$defs/Choice"
+                }
+              },
+              "details": {
+                "$ref": "#/$defs/A"
+              }
+            }
+          },
+          "QuestionBinding": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "run_id",
+              "session_id",
+              "card_id",
+              "card_sha256",
+              "cursor_version",
+              "question_id",
+              "call_id"
+            ],
+            "properties": {
+              "run_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "session_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "card_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "card_sha256": {
+                "$ref": "#/$defs/S"
+              },
+              "cursor_version": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "question_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "call_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            }
+          },
+          "QuestionAnswer": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "binding",
+              "selected",
+              "custom"
+            ],
+            "properties": {
+              "binding": {
+                "$ref": "#/$defs/QuestionBinding"
+              },
+              "selected": {
+                "type": "array",
+                "maxItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 90
+                }
+              },
+              "custom": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 2000
+              }
+            }
+          },
+          "NativeStageReceipt": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "stage",
+              "input_sha256",
+              "execution_phase",
+              "job_ids",
+              "evidence",
+              "outputs"
+            ],
+            "properties": {
+              "stage": {
+                "$ref": "#/$defs/StageId"
+              },
+              "input_sha256": {
+                "$ref": "#/$defs/S"
+              },
+              "execution_phase": {
+                "enum": [
+                  "running",
+                  "completed",
+                  "failed",
+                  "cancelled",
+                  "unknown"
+                ]
+              },
+              "job_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/Id"
+                }
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/A"
+                }
+              },
+              "outputs": {
+                "$ref": "#/$defs/RoleMap"
+              }
+            }
+          },
+          "StagePublication": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schema_version",
+              "run_id",
+              "stage",
+              "attempt",
+              "plan_sha256",
+              "input_sha256",
+              "producer",
+              "gate1",
+              "gate2",
+              "outputs"
+            ],
+            "properties": {
+              "schema_version": {
+                "const": 1
+              },
+              "run_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "stage": {
+                "$ref": "#/$defs/StageId"
+              },
+              "attempt": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "plan_sha256": {
+                "$ref": "#/$defs/S"
+              },
+              "input_sha256": {
+                "$ref": "#/$defs/S"
+              },
+              "producer": {
+                "$ref": "#/$defs/NativeStageReceipt"
+              },
+              "gate1": {
+                "$ref": "#/$defs/G"
+              },
+              "gate2": {
+                "$ref": "#/$defs/G"
+              },
+              "outputs": {
+                "$ref": "#/$defs/RoleMap"
+              }
+            }
+          },
+          "StageControl": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schema_version",
+              "run_id",
+              "session_id",
+              "plan_sha256",
+              "cursor_version",
+              "stage",
+              "attempt",
+              "status",
+              "stage_execution_status",
+              "card",
+              "reasons",
+              "active_job_id",
+              "publication"
+            ],
+            "properties": {
+              "schema_version": {
+                "const": 1
+              },
+              "run_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "session_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "plan_sha256": {
+                "$ref": "#/$defs/S"
+              },
+              "cursor_version": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "stage": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/StageId"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "attempt": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "status": {
+                "enum": [
+                  "entry_pending",
+                  "blocked",
+                  "awaiting_card",
+                  "ready",
+                  "running",
+                  "awaiting_tradeoff",
+                  "reconcile_required",
+                  "stage_failed",
+                  "completed",
+                  "plan_completed",
+                  "cancelled",
+                  "stopped"
+                ]
+              },
+              "stage_execution_status": {
+                "enum": [
+                  "not_run",
+                  "running",
+                  "unknown",
+                  "succeeded",
+                  "failed",
+                  "cancelled"
+                ]
+              },
+              "card": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/DecisionCard"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reasons": {
+                "type": "array",
+                "maxItems": 12,
+                "items": {
+                  "$ref": "#/$defs/Id"
+                }
+              },
+              "active_job_id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "publication": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/A"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "interaction": {
+                "enum": [
+                  "interactive",
+                  "autopilot"
+                ]
+              },
+              "published_outputs": {
+                "$ref": "#/$defs/RoleMap"
+              },
+              "scope": {
+                "enum": [
+                  "full_flow",
+                  "selected_stages"
+                ]
+              },
+              "requested_stages": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/StageId"
+                }
+              },
+              "completed_stages": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/StageId"
+                }
+              },
+              "missing_stages": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/StageId"
+                }
+              },
+              "recovery": {
+                "type": "object"
+              },
+              "reason_detail": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "corners": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/Name"
+                }
+              },
+              "run_budget": {
+                "type": "object"
+              },
+              "best_so_far": {
+                "type": "object"
+              },
+              "post_sim_feedback": {
+                "type": "object"
+              },
+              "signoff_bundle": {
+                "type": "object"
+              },
+              "workspace_publish": {
+                "type": "object"
+              },
+              "layout_acceptance": {
+                "type": "object"
+              },
+              "original_sch_sha256": {
+                "$ref": "#/$defs/S"
+              },
+              "after_sch_sha256": {
+                "$ref": "#/$defs/S"
+              }
+            }
+          }
+        },
+        "type": "object",
+        "properties": {
+          "op": {
+            "enum": [
+              "compose",
+              "status",
+              "prepare",
+              "advance",
+              "reconcile",
+              "retry",
+              "cancel",
+              "bundle"
+            ]
+          },
+          "schema_version": {
+            "const": 1
+          },
+          "session_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "scope_id": {
+            "$ref": "#/$defs/Id"
+          },
+          "start_stage": {
+            "$ref": "#/$defs/StageId"
+          },
+          "stop_stage": {
+            "$ref": "#/$defs/StageId"
+          },
+          "lib": {
+            "$ref": "#/$defs/Name"
+          },
+          "cell": {
+            "$ref": "#/$defs/Name"
+          },
+          "sch_view": {
+            "$ref": "#/$defs/Name",
+            "default": "schematic"
+          },
+          "layout_view": {
+            "$ref": "#/$defs/Name",
+            "default": "layout"
+          },
+          "tb_cell": {
+            "$ref": "#/$defs/Name"
+          },
+          "workspace": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "profile": {
+            "$ref": "#/$defs/Name"
+          },
+          "auto_probe_existing_oa": {
+            "type": "boolean",
+            "default": true
+          },
+          "spec_optional": {
+            "type": "boolean",
+            "default": true
+          },
+          "interaction": {
+            "enum": [
+              "interactive",
+              "autopilot"
+            ]
+          },
+          "pdk": {
+            "$ref": "#/$defs/Pdk"
+          },
+          "stages": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 7,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/StageId"
+            }
+          },
+          "external": {
+            "$ref": "#/$defs/ComposeInputs"
+          },
+          "options": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/$defs/StageId"
+            },
+            "properties": {
+              "layout": {
+                "type": "object",
+                "properties": {
+                  "completion_target": {
+                    "description": "placement or routed (default)"
+                  }
+                }
+              }
+            },
+            "additionalProperties": {
+              "type": "object"
+            }
+          },
+          "corner_policy": {
+            "enum": [
+              "tt_only",
+              "prompt_before_signoff"
+            ]
+          },
+          "signoff": {
+            "type": "boolean"
+          },
+          "publish_to_workspace": {
+            "$ref": "#/$defs/WorkspacePublishOption"
+          },
+          "max_layout_fix_iterations": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "max_stage_dispatches": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "run_budget": {
+            "type": "object",
+            "additionalProperties": false,
+            "minProperties": 1,
+            "properties": {
+              "max_stage_dispatches": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "max_wall_s": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              }
+            }
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "stage_options": {
+            "type": "object",
+            "properties": {
+              "publish_to_workspace": {
+                "$ref": "#/$defs/WorkspacePublishOption"
+              }
+            },
+            "description": "Current draft only. Successive prepare calls merge objects and replace arrays. Use {} to reset the draft to its compose defaults. Empty arguments or run_arguments reset those fields. Submit Pre-Sim tb_plan and test_plan together or in separate calls. Advance with options from entry_pending or blocked prepares the attempt. Use the latest card and advance without options after approval."
+          }
+        },
+        "additionalProperties": false,
+        "examples": [
+          {
+            "op": "compose",
+            "schema_version": 1,
+            "session_id": "eda-session",
+            "scope_id": "inverter",
+            "stages": [
+              "schematic",
+              "layout"
+            ],
+            "pdk": "foundry_example",
+            "external": {
+              "schematic_intent": {
+                "value": {
+                  "lib": "EDA_AGENT_SANDBOX",
+                  "cell": "inverter",
+                  "pins": [
+                    {
+                      "name": "VIN",
+                      "direction": "input"
+                    },
+                    {
+                      "name": "VOUT",
+                      "direction": "output"
+                    },
+                    {
+                      "name": "VDD",
+                      "direction": "inputOutput"
+                    },
+                    {
+                      "name": "VSS",
+                      "direction": "inputOutput"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "op",
+              "schema_version",
+              "session_id",
+              "scope_id"
+            ],
+            "dependentRequired": {
+              "lib": [
+                "cell"
+              ],
+              "cell": [
+                "lib"
+              ]
+            },
+            "properties": {
+              "op": {
+                "const": "compose"
+              },
+              "expected_version": false,
+              "stage_options": false
+            }
+          },
+          {
+            "required": [
+              "op",
+              "schema_version",
+              "session_id"
+            ],
+            "properties": {
+              "op": {
+                "const": "status"
+              },
+              "scope_id": false,
+              "start_stage": false,
+              "stop_stage": false,
+              "lib": false,
+              "cell": false,
+              "sch_view": false,
+              "layout_view": false,
+              "tb_cell": false,
+              "workspace": false,
+              "profile": false,
+              "auto_probe_existing_oa": false,
+              "spec_optional": false,
+              "interaction": false,
+              "pdk": false,
+              "stages": false,
+              "external": false,
+              "options": false,
+              "corner_policy": false,
+              "signoff": false,
+              "publish_to_workspace": false,
+              "max_layout_fix_iterations": false,
+              "max_stage_dispatches": false,
+              "run_budget": false,
+              "expected_version": false,
+              "stage_options": false
+            }
+          },
+          {
+            "required": [
+              "op",
+              "schema_version",
+              "session_id",
+              "expected_version"
+            ],
+            "if": {
+              "required": [
+                "stage_options"
+              ]
+            },
+            "then": {
+              "properties": {
+                "op": {
+                  "enum": [
+                    "prepare",
+                    "advance"
+                  ]
+                }
+              }
+            },
+            "properties": {
+              "op": {
+                "enum": [
+                  "prepare",
+                  "advance",
+                  "reconcile",
+                  "retry",
+                  "cancel"
+                ]
+              },
+              "scope_id": false,
+              "lib": false,
+              "cell": false,
+              "sch_view": false,
+              "layout_view": false,
+              "tb_cell": false,
+              "workspace": false,
+              "profile": false,
+              "auto_probe_existing_oa": false,
+              "spec_optional": false,
+              "interaction": false,
+              "pdk": false,
+              "stages": false,
+              "external": false,
+              "options": false,
+              "corner_policy": false,
+              "signoff": false,
+              "max_layout_fix_iterations": false,
+              "max_stage_dispatches": false,
+              "run_budget": false
+            }
+          },
+          {
+            "required": [
+              "op",
+              "schema_version",
+              "session_id"
+            ],
+            "properties": {
+              "op": {
+                "const": "bundle"
+              },
+              "scope_id": false,
+              "start_stage": false,
+              "stop_stage": false,
+              "lib": false,
+              "cell": false,
+              "sch_view": false,
+              "layout_view": false,
+              "tb_cell": false,
+              "workspace": false,
+              "profile": false,
+              "auto_probe_existing_oa": false,
+              "spec_optional": false,
+              "interaction": false,
+              "pdk": false,
+              "stages": false,
+              "external": false,
+              "options": false,
+              "corner_policy": false,
+              "signoff": false,
+              "max_layout_fix_iterations": false,
+              "max_stage_dispatches": false,
+              "run_budget": false,
+              "stage_options": false
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false
+      },
+      "_meta": {
+        "edastack": {
+          "owner": null,
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": null
+        }
+      }
+    },
+    {
+      "name": "topology_search",
+      "description": "Find circuit skeletons, verified process snapshots and measured metric ranges.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "family": {
+            "type": "string"
+          },
+          "pdk": {
+            "type": "string"
+          },
+          "verified_only": {
+            "type": "boolean",
+            "default": false
+          },
+          "include_devices": {
+            "type": "boolean",
+            "default": false,
+            "description": "Include verbose per-device terminal/master summaries (default false)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 10
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "_meta": {
+        "edastack": {
+          "owner": null,
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": null
+        }
+      }
+    },
+    {
+      "name": "topology_resolve",
+      "description": "Read pins, terminal nets, matched devices, sizing and testbench contracts. When requires_resizing is true, snapshot measurements apply only to their recorded process.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "topology_id"
+        ],
+        "properties": {
+          "topology_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pdk": {
+            "type": "string",
+            "description": "Target PDK profile name (e.g., 'foundry_example'). Omit to use configured default_pdk."
+          },
+          "stack": {
+            "type": "string"
+          },
+          "vdd_v": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "snapshot_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "_meta": {
+        "edastack": {
+          "owner": null,
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": null
+        }
+      }
+    },
+    {
+      "name": "eda_job_list",
+      "description": "List recent EDA job IDs before recovering a task; optionally filter exact run_id",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "_meta": {
+        "edastack": {
+          "owner": null,
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": null
+        }
+      }
+    },
+    {
+      "name": "job_status",
+      "description": "Read a full job result after a compact tool reply",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "_meta": {
+        "edastack": {
+          "owner": null,
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": null
+        }
+      }
+    },
+    {
+      "name": "skill_search",
+      "description": "Route a Chinese, English, or mixed analog IC request to native skills using zero-vector lexical BM25 and stage filtering. Pass stage='<stage_id>' or an empty/broad query ('', 'all', 'catalog') to browse the stage-grouped skill catalog. Load the chosen skill with skill_read.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2000
+          },
+          "stage": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "_meta": {
+        "edastack": {
+          "owner": null,
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": null
+        }
+      }
+    },
+    {
+      "name": "skill_read",
+      "description": "Read a named skill's full Markdown body in a single call by default (up to 32,000 chars, truncated=false for all installed skills), with dependencies and resource paths, or pass resource='<relative path>' to read a skill's bundled reference/workflow file. No pagination loop is needed unless truncated=true (optional offset/max_chars remain available for huge reference tables or explicit slicing).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "max_chars": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32000,
+            "default": 32000
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "_meta": {
+        "edastack": {
+          "owner": null,
+          "version": null,
+          "generation": null,
+          "config_hash": null,
+          "source_hash": null,
+          "permissions": [],
+          "replay_safe": null
+        }
+      }
+    }
+  ]
+}

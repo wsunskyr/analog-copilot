@@ -1,0 +1,449 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "a81b2051c11218e39e0ce5cd2d5744dfdeb1ccba39849e31680cd5d01b603ffc",
+    "name": "AMP_CHOPPER",
+    "family": "chopper_stabilized_amplifier",
+    "description": "Chopper-stabilized amplifier core with clocked input modulation, transconductor, output demodulator and on-chip RC ripple filter.",
+    "tags": [
+      "amplifier",
+      "analog",
+      "auto_zero",
+      "chopper",
+      "ripple_filter"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "VIP",
+        "direction": "input",
+        "role": "positive_input",
+        "net": "VIP",
+        "binding": "connected"
+      },
+      {
+        "id": "VIM",
+        "direction": "input",
+        "role": "negative_input",
+        "net": "VIM",
+        "binding": "connected"
+      },
+      {
+        "id": "CLK",
+        "direction": "input",
+        "role": "chopper_clock",
+        "net": "CLK",
+        "binding": "connected"
+      },
+      {
+        "id": "CLKB",
+        "direction": "input",
+        "role": "chopper_clock_complement",
+        "net": "CLKB",
+        "binding": "connected"
+      },
+      {
+        "id": "OUT",
+        "direction": "output",
+        "role": "filtered_output",
+        "net": "OUT",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "VDD",
+      "VSS",
+      "VIP",
+      "VIM",
+      "CLK",
+      "CLKB",
+      "OUT",
+      "CHP",
+      "CHN",
+      "TAIL",
+      "RAW_OUT",
+      "LP_OUT"
+    ],
+    "devices": [
+      {
+        "id": "M_CHOP_P",
+        "role": "input_clock_modulator",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "CHP",
+          "G": "CLK",
+          "S": "VIP",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_CHOP_N",
+        "role": "input_clock_modulator",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "CHN",
+          "G": "CLKB",
+          "S": "VIM",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_GM_P",
+        "role": "transconductor_pair",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "RAW_OUT",
+          "G": "CHP",
+          "S": "TAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_GM_N",
+        "role": "transconductor_pair",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "RAW_OUT",
+          "G": "CHN",
+          "S": "TAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_TAIL",
+        "role": "ota_tail",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "TAIL",
+          "G": "VDD",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOAD_REF",
+        "role": "ota_load_mirror",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "LP_OUT",
+          "G": "LP_OUT",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOAD",
+        "role": "ota_load_mirror",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "RAW_OUT",
+          "G": "LP_OUT",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_DEMOD_P",
+        "role": "output_clock_demodulator",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "LP_OUT",
+          "G": "CLK",
+          "S": "RAW_OUT",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_DEMOD_N",
+        "role": "output_clock_demodulator",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "CLKB",
+          "S": "LP_OUT",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "R_LPF",
+        "role": "on_chip_ripple_filter",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "RAW_OUT",
+          "MINUS": "LP_OUT"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_RIPPLE",
+        "role": "on_chip_ripple_filter",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "LP_OUT",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M_CHOP_P",
+          "M_CHOP_N"
+        ],
+        "id": "chopper_input_pair",
+        "ratios": {
+          "M_CHOP_P": "1",
+          "M_CHOP_N": "1"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_GM_P",
+          "M_GM_N"
+        ],
+        "id": "gm_pair",
+        "ratios": {
+          "M_GM_P": "1",
+          "M_GM_N": "1"
+        }
+      },
+      {
+        "kind": "current_mirror",
+        "members": [
+          "M_LOAD_REF",
+          "M_LOAD"
+        ],
+        "id": "load_mirror",
+        "ratios": {
+          "M_LOAD_REF": "1",
+          "M_LOAD": "1"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "M_CHOP_P": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 8.0,
+        "fingers": 2,
+        "ratio_group": "chopper_input_pair"
+      },
+      "M_CHOP_N": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 8.0,
+        "fingers": 2,
+        "ratio_group": "chopper_input_pair"
+      },
+      "M_GM_P": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 8.0,
+        "fingers": 2,
+        "ratio_group": "gm_pair"
+      },
+      "M_GM_N": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 8.0,
+        "fingers": 2,
+        "ratio_group": "gm_pair"
+      },
+      "M_TAIL": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 2
+      },
+      "M_LOAD_REF": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 15.0,
+        "fingers": 2,
+        "ratio_group": "load_mirror"
+      },
+      "M_LOAD": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 15.0,
+        "fingers": 2,
+        "ratio_group": "load_mirror"
+      },
+      "M_DEMOD_P": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 2
+      },
+      "M_DEMOD_N": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 2
+      },
+      "R_LPF": {
+        "resistance_ohm": 10000.0
+      },
+      "C_RIPPLE": {
+        "capacitance_f": 1e-11
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        },
+        "VSS": {
+          "absolute_v": 0.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "chopper_tran",
+          "tb_id": "chopper_tran",
+          "analysis": "Tran",
+          "required": true,
+          "stimuli": {
+            "vcm_v": 0.5,
+            "bias_a": 4e-05,
+            "f_chop_hz": 100000.0,
+            "signal_hz": 1000.0,
+            "input_offset_v": 0.02,
+            "signal_amplitude_v": 0.005,
+            "gain_v_v": 20.0,
+            "delay_s": 0.0,
+            "stop_s": 0.002,
+            "max_step_s": 1e-06,
+            "settle_fraction": 0.02
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "f_chop_hz",
+              "selector": "f_chop_hz",
+              "unit": "Hz",
+              "limits": {
+                "lower": 90000.0,
+                "upper": 110000.0,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "baseband_gain_db",
+              "selector": "baseband_gain_db",
+              "unit": "dB",
+              "limits": {
+                "lower": -100,
+                "upper": 100,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "offset_upmodulation_db",
+              "selector": "offset_upmodulation_db",
+              "unit": "dB",
+              "limits": {
+                "lower": -100,
+                "upper": 100,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "offset_after_lpf_v",
+              "selector": "offset_after_lpf_v",
+              "unit": "V",
+              "limits": {
+                "lower": null,
+                "upper": 0.1,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "ripple_v",
+              "selector": "ripple_v",
+              "unit": "V",
+              "limits": {
+                "lower": null,
+                "upper": 0.1,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

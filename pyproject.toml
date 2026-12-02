@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "analog-copilot"
+version = "1.0.0"
+description = "Open-source analog IC Harness foundation (MCP) for Cadence Virtuoso — deterministic EDA workflows so AI focuses on circuit design"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.11"
+keywords = [
+    "analog-ic",
+    "eda",
+    "mcp",
+    "virtuoso",
+    "spectre",
+    "ngspice",
+    "calibre",
+    "circuit-design",
+    "ai-agent",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+]
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "httpx>=0.27,<1", "pydantic>=2.8,<3", "jsonschema>=4.22,<5", "PyYAML>=6,<7", "mcp>=1.20,<2", "packaging>=24,<27", "pyslang==12.1.0", "Jinja2==3.1.6", "Pillow>=10"]
+
+[project.urls]
+Homepage = "https://github.com/wsunskyr/analog-copilot"
+Repository = "https://github.com/wsunskyr/analog-copilot"
+Issues = "https://github.com/wsunskyr/analog-copilot/issues"
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+embeddings = ["fastembed>=0.7,<1"]
+rag = ["fastembed==0.9.1", "pypdf==6.21.4"]
+# Optional OCR dependency for modal GUI dialog inspection when a compatible bridge worker is enabled.
+ocr = ["rapidocr_onnxruntime==1.4.4"]
+
+[project.scripts]
+analog-copilot = "edastack.cli:main"
+edastack = "edastack.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["edastack*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

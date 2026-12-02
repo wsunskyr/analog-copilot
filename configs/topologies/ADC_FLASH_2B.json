@@ -1,0 +1,430 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "e3f57cacff1d6d54ffe10e0406b569d1479eac52c262136e1803d2808575f36b",
+    "name": "ADC_FLASH_2B",
+    "family": "data_converter_flash",
+    "description": "2-bit resistive-ladder flash ADC front-end and thermometer comparator bank.",
+    "tags": [
+      "adc",
+      "data_converter",
+      "flash",
+      "thermometer"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "INP",
+        "direction": "input",
+        "role": "analog_input",
+        "net": "INP",
+        "binding": "connected"
+      },
+      {
+        "id": "INN",
+        "direction": "input",
+        "role": "analog_reference",
+        "net": "INN",
+        "binding": "connected"
+      },
+      {
+        "id": "BIT0",
+        "direction": "output",
+        "role": "thermometer_lsb",
+        "net": "BIT0",
+        "binding": "connected"
+      },
+      {
+        "id": "BIT1",
+        "direction": "output",
+        "role": "thermometer_mid",
+        "net": "BIT1",
+        "binding": "connected"
+      },
+      {
+        "id": "BIT2",
+        "direction": "output",
+        "role": "thermometer_msb",
+        "net": "BIT2",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "VDD",
+      "VSS",
+      "INP",
+      "INN",
+      "BIT0",
+      "BIT1",
+      "BIT2",
+      "T0",
+      "T1",
+      "T2",
+      "T3"
+    ],
+    "devices": [
+      {
+        "id": "R_L0",
+        "role": "ladder_segment_0",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "VDD",
+          "MINUS": "T0"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_L1",
+        "role": "ladder_segment_1",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "T0",
+          "MINUS": "T1"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_L2",
+        "role": "ladder_segment_2",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "T1",
+          "MINUS": "T2"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_L3",
+        "role": "ladder_segment_3",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "T2",
+          "MINUS": "T3"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_L4",
+        "role": "ladder_segment_4",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "T3",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "M_CMP0",
+        "role": "comparator_bit0",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BIT0",
+          "G": "INP",
+          "S": "T0",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_CMP1",
+        "role": "comparator_bit1",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BIT1",
+          "G": "INP",
+          "S": "T1",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_CMP2",
+        "role": "comparator_bit2",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BIT2",
+          "G": "INP",
+          "S": "T2",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_REF0",
+        "role": "comparator_load0",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BIT0",
+          "G": "INN",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_REF1",
+        "role": "comparator_load1",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BIT1",
+          "G": "INN",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_REF2",
+        "role": "comparator_load2",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BIT2",
+          "G": "INN",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "R_L0",
+          "R_L1",
+          "R_L2",
+          "R_L3",
+          "R_L4"
+        ],
+        "id": "adc_ladder",
+        "ratios": {
+          "R_L0": "1",
+          "R_L1": "1",
+          "R_L2": "1",
+          "R_L3": "1",
+          "R_L4": "1"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_CMP0",
+          "M_CMP1",
+          "M_CMP2"
+        ],
+        "id": "adc_cmp"
+      }
+    ],
+    "normalized_sizes": {
+      "R_L0": {
+        "resistance_ohm": 1000.0,
+        "fingers": 1,
+        "ratio_group": "adc_ladder"
+      },
+      "R_L1": {
+        "resistance_ohm": 1000.0,
+        "fingers": 1,
+        "ratio_group": "adc_ladder"
+      },
+      "R_L2": {
+        "resistance_ohm": 1000.0,
+        "fingers": 1,
+        "ratio_group": "adc_ladder"
+      },
+      "R_L3": {
+        "resistance_ohm": 1000.0,
+        "fingers": 1,
+        "ratio_group": "adc_ladder"
+      },
+      "R_L4": {
+        "resistance_ohm": 1000.0,
+        "fingers": 1,
+        "ratio_group": "adc_ladder"
+      },
+      "M_CMP0": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1,
+        "ratio_group": "adc_cmp"
+      },
+      "M_CMP1": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1,
+        "ratio_group": "adc_cmp"
+      },
+      "M_CMP2": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1,
+        "ratio_group": "adc_cmp"
+      },
+      "M_REF0": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M_REF1": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M_REF2": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "adc_ramp",
+          "analysis": "Tran",
+          "required": true,
+          "tb_id": "adc_ramp",
+          "stimuli": {
+            "vfs_v": 1.0
+          },
+          "sweep": {
+            "axis": "VIN",
+            "values": [
+              0.0,
+              0.25,
+              0.5,
+              0.75,
+              1.0
+            ],
+            "stop_s": 5e-06,
+            "max_step_s": 2e-09
+          },
+          "checks": [
+            {
+              "id": "thermometer_monotonic",
+              "selector": "thermometer_monotonic",
+              "unit": "bool",
+              "limits": {
+                "lower": 1.0,
+                "upper": 1.0,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "transition_count",
+              "selector": "transition_count",
+              "unit": "count",
+              "limits": {
+                "lower": 3.0,
+                "upper": 3.0,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "adc_trip_points",
+          "analysis": "DC",
+          "required": true,
+          "tb_id": "adc_trip_points",
+          "stimuli": {
+            "vfs_v": 1.0
+          },
+          "sweep": {
+            "axis": "VIN",
+            "values": [
+              0.0,
+              0.25,
+              0.5,
+              0.75,
+              1.0
+            ]
+          },
+          "checks": [
+            {
+              "id": "trip_point_dnl",
+              "selector": "trip_point_dnl",
+              "unit": "LSB",
+              "limits": {
+                "lower": null,
+                "upper": 0.5,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "trip_point_inl",
+              "selector": "trip_point_inl",
+              "unit": "LSB",
+              "limits": {
+                "lower": null,
+                "upper": 0.5,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

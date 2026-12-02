@@ -1,0 +1,673 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "0835044ddddbde5bbd2b0fd465d476c5ac6f9280c872d40d29ecccb9731d5c30",
+    "name": "LDO_NMOS_CAPLESS",
+    "family": "ldo",
+    "description": "Unity-feedback NMOS source-follower LDO with a PMOS mirror-loaded error amplifier, AC-assisted shunt sink and a 20 pF on-chip MIM load. The bench adds on-chip MIM units to qualify 50 pF.",
+    "tags": [
+      "capless",
+      "nmos_pass",
+      "on_chip_mim",
+      "source_follower"
+    ],
+    "pins": [
+      {
+        "id": "VIN",
+        "direction": "inout",
+        "role": "power",
+        "net": "VIN",
+        "binding": "connected"
+      },
+      {
+        "id": "VREF",
+        "direction": "input",
+        "role": "reference",
+        "net": "VREF",
+        "binding": "connected"
+      },
+      {
+        "id": "VOUT",
+        "direction": "output",
+        "role": "regulated_output",
+        "net": "VOUT",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "GATE",
+      "MIR",
+      "NB",
+      "SENSE",
+      "TAIL",
+      "VIN",
+      "VOUT",
+      "VREF",
+      "VSS"
+    ],
+    "devices": [
+      {
+        "id": "M_PASS",
+        "role": "power_source_follower",
+        "device_kind": "nmos",
+        "terminals": {
+          "B": "VSS",
+          "D": "VIN",
+          "G": "GATE",
+          "S": "VOUT"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_REF",
+        "role": "error_reference",
+        "device_kind": "nmos",
+        "terminals": {
+          "B": "VSS",
+          "D": "MIR",
+          "G": "VREF",
+          "S": "TAIL"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_FB",
+        "role": "error_feedback",
+        "device_kind": "nmos",
+        "terminals": {
+          "B": "VSS",
+          "D": "GATE",
+          "G": "VOUT",
+          "S": "TAIL"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_DIODE",
+        "role": "diode_mirror_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "B": "VIN",
+          "D": "MIR",
+          "G": "MIR",
+          "S": "VIN"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_MIRROR",
+        "role": "output_mirror_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "B": "VIN",
+          "D": "GATE",
+          "G": "MIR",
+          "S": "VIN"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BIAS",
+        "role": "bias_reference",
+        "device_kind": "nmos",
+        "terminals": {
+          "B": "VSS",
+          "D": "NB",
+          "G": "NB",
+          "S": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_TAIL",
+        "role": "tail_sink",
+        "device_kind": "nmos",
+        "terminals": {
+          "B": "VSS",
+          "D": "TAIL",
+          "G": "NB",
+          "S": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_SHUNT",
+        "role": "transient_shunt_sink",
+        "device_kind": "nmos",
+        "terminals": {
+          "B": "VSS",
+          "D": "VOUT",
+          "G": "SENSE",
+          "S": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "R_BIAS",
+        "role": "bias_feed",
+        "device_kind": "resistor",
+        "terminals": {
+          "MINUS": "NB",
+          "PLUS": "VIN"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_SENSE",
+        "role": "shunt_dc_bias",
+        "device_kind": "resistor",
+        "terminals": {
+          "MINUS": "SENSE",
+          "PLUS": "NB"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_FF",
+        "role": "shunt_edge_feedforward",
+        "device_kind": "capacitor",
+        "terminals": {
+          "MINUS": "SENSE",
+          "PLUS": "VOUT"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_DOM",
+        "role": "gate_compensation",
+        "device_kind": "capacitor",
+        "terminals": {
+          "MINUS": "VSS",
+          "PLUS": "GATE"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_LOCAL",
+        "role": "on_chip_output_load",
+        "device_kind": "capacitor",
+        "terminals": {
+          "MINUS": "VSS",
+          "PLUS": "VOUT"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M_REF",
+          "M_FB"
+        ],
+        "id": "error_pair"
+      },
+      {
+        "kind": "mirror",
+        "members": [
+          "M_DIODE",
+          "M_MIRROR"
+        ],
+        "id": "active_load",
+        "ratios": {
+          "M_DIODE": "1",
+          "M_MIRROR": "1"
+        }
+      },
+      {
+        "kind": "mirror",
+        "members": [
+          "M_BIAS",
+          "M_TAIL"
+        ],
+        "id": "tail_bias",
+        "ratios": {
+          "M_BIAS": "1",
+          "M_TAIL": "1"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "C_DOM": {
+        "capacitance_f": 2.88e-11,
+        "fingers": 1,
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0
+      },
+      "C_FF": {
+        "capacitance_f": 3.38e-13,
+        "fingers": 1,
+        "l_over_min_l": 4.333333333333,
+        "w_over_l": 1.0
+      },
+      "C_LOCAL": {
+        "capacitance_f": 2e-11,
+        "fingers": 1,
+        "l_over_min_l": 16.666666666667,
+        "w_over_l": 1.0
+      },
+      "M_BIAS": {
+        "fingers": 1,
+        "l_over_min_l": 6.0,
+        "ratio_group": "tail_bias",
+        "w_over_l": 3.333333333333
+      },
+      "M_DIODE": {
+        "fingers": 2,
+        "l_over_min_l": 6.0,
+        "ratio_group": "active_load",
+        "w_over_l": 6.666666666667
+      },
+      "M_FB": {
+        "fingers": 4,
+        "l_over_min_l": 4.0,
+        "ratio_group": "error_pair",
+        "w_over_l": 12.5
+      },
+      "M_MIRROR": {
+        "fingers": 2,
+        "l_over_min_l": 6.0,
+        "ratio_group": "active_load",
+        "w_over_l": 6.666666666667
+      },
+      "M_PASS": {
+        "fingers": 40,
+        "l_over_min_l": 1.333333333333,
+        "w_over_l": 37.5
+      },
+      "M_REF": {
+        "fingers": 4,
+        "l_over_min_l": 4.0,
+        "ratio_group": "error_pair",
+        "w_over_l": 12.5
+      },
+      "M_SHUNT": {
+        "fingers": 1,
+        "l_over_min_l": 8.0,
+        "w_over_l": 0.9375
+      },
+      "M_TAIL": {
+        "fingers": 1,
+        "l_over_min_l": 6.0,
+        "ratio_group": "tail_bias",
+        "w_over_l": 3.333333333333
+      },
+      "R_BIAS": {
+        "fingers": 1,
+        "l_over_min_l": 102.777777777778,
+        "resistance_ohm": 92676.777778,
+        "w_over_l": 0.00972972973
+      },
+      "R_SENSE": {
+        "fingers": 1,
+        "l_over_min_l": 88.888888888889,
+        "resistance_ohm": 80152.888889,
+        "w_over_l": 0.01125
+      },
+      "voltages": {
+        "VREF": {
+          "absolute_v": 0.5
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "analysis": "DC",
+          "checks": [
+            {
+              "id": "vout_min",
+              "limits": {
+                "lower": 0.475,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "vout_min",
+              "unit": "V"
+            },
+            {
+              "id": "vout_max",
+              "limits": {
+                "lower": null,
+                "upper": 0.525,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "vout_max",
+              "unit": "V"
+            },
+            {
+              "id": "line_regulation",
+              "limits": {
+                "lower": 0,
+                "upper": 50,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "line_regulation",
+              "unit": "mV/V"
+            }
+          ],
+          "id": "ldo_line",
+          "required": true,
+          "stimuli": {
+            "cout_f": 2e-11,
+            "load_a": 0.0001,
+            "vin_v": 1.2,
+            "vref": {
+              "absolute_v": 0.5
+            }
+          },
+          "sweep": {
+            "axis": "VIN",
+            "values": [
+              1.15,
+              1.175,
+              1.2,
+              1.225,
+              1.25,
+              1.275,
+              1.3
+            ]
+          },
+          "tb_id": "ldo_line"
+        },
+        {
+          "analysis": "DC",
+          "checks": [
+            {
+              "id": "vout_min",
+              "limits": {
+                "lower": 0.475,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "vout_min",
+              "unit": "V"
+            },
+            {
+              "id": "vout_max",
+              "limits": {
+                "lower": null,
+                "upper": 0.525,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "vout_max",
+              "unit": "V"
+            },
+            {
+              "id": "load_regulation",
+              "limits": {
+                "lower": 0,
+                "upper": 100,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "load_regulation",
+              "unit": "mV/mA"
+            }
+          ],
+          "id": "ldo_load",
+          "required": true,
+          "stimuli": {
+            "cout_f": 2e-11,
+            "load_a": 0.0001,
+            "vin_v": 1.2,
+            "vref": {
+              "absolute_v": 0.5
+            }
+          },
+          "sweep": {
+            "axis": "ILOAD",
+            "cases": [
+              {
+                "vin_v": 1.15
+              },
+              {
+                "vin_v": 1.3
+              }
+            ],
+            "values": [
+              2e-05,
+              5e-05,
+              8e-05,
+              0.00011,
+              0.00014,
+              0.00017,
+              0.0002
+            ]
+          },
+          "tb_id": "ldo_load"
+        },
+        {
+          "analysis": "STB",
+          "checks": [
+            {
+              "id": "phase_margin_deg",
+              "limits": {
+                "lower": 45,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "phase_margin_deg",
+              "unit": "deg"
+            },
+            {
+              "id": "unity_crossing",
+              "limits": {
+                "lower": 1000.0,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "unity_crossing",
+              "unit": "Hz"
+            }
+          ],
+          "id": "ldo_stability",
+          "required": true,
+          "stimuli": {
+            "cout_f": 2e-11,
+            "load_a": 0.0001,
+            "points_per_decade": 20,
+            "start_hz": 10,
+            "stop_hz": 10000000000.0,
+            "vin_v": 1.2,
+            "vref": {
+              "absolute_v": 0.5
+            }
+          },
+          "sweep": {
+            "cases": [
+              {
+                "cout_f": 2e-11,
+                "load_a": 2e-05
+              },
+              {
+                "cout_f": 2e-11,
+                "load_a": 0.0002
+              },
+              {
+                "cout_f": 5e-11,
+                "load_a": 2e-05
+              },
+              {
+                "cout_f": 5e-11,
+                "load_a": 0.0002
+              }
+            ]
+          },
+          "tb_id": "ldo_stability"
+        },
+        {
+          "analysis": "Tran",
+          "checks": [
+            {
+              "id": "undershoot",
+              "limits": {
+                "lower": 0,
+                "upper": 0.1,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "undershoot",
+              "unit": "V"
+            },
+            {
+              "id": "overshoot",
+              "limits": {
+                "lower": 0,
+                "upper": 0.1,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "overshoot",
+              "unit": "V"
+            },
+            {
+              "id": "rise_settling",
+              "limits": {
+                "lower": 0,
+                "upper": 2e-06,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "rise_settling",
+              "unit": "s"
+            },
+            {
+              "id": "fall_settling",
+              "limits": {
+                "lower": 0,
+                "upper": 2e-06,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "fall_settling",
+              "unit": "s"
+            },
+            {
+              "id": "rise_final_vout",
+              "limits": {
+                "lower": 0.475,
+                "upper": 0.525,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "rise_final_vout",
+              "unit": "V"
+            },
+            {
+              "id": "fall_final_vout",
+              "limits": {
+                "lower": 0.475,
+                "upper": 0.525,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "fall_final_vout",
+              "unit": "V"
+            }
+          ],
+          "id": "ldo_load_step",
+          "required": true,
+          "stimuli": {
+            "cout_f": 2e-11,
+            "edge_s": 1e-09,
+            "fall_at_s": 4e-06,
+            "final_window_s": 4e-07,
+            "load_a": 0.0001,
+            "load_high_a": 0.0002,
+            "load_low_a": 2e-05,
+            "max_step_s": 1e-09,
+            "rise_at_s": 1e-06,
+            "settle_fraction": 0.01,
+            "stop_s": 7e-06,
+            "vin_v": 1.2,
+            "vref": {
+              "absolute_v": 0.5
+            }
+          },
+          "sweep": {
+            "cases": [
+              {
+                "cout_f": 2e-11
+              },
+              {
+                "cout_f": 5e-11
+              }
+            ]
+          },
+          "tb_id": "ldo_load_step"
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

@@ -1,0 +1,682 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "67be75a05622581c1762e8c3740371ef8a0c7c5fe4009f7263285694bcd095fd",
+    "name": "OTA_GAIN_BOOSTED",
+    "family": "gain_boosted_ota",
+    "description": "Regulated-cascode differential OTA with auxiliary gain-boost loops that raise the output resistance and DC gain.",
+    "tags": [
+      "amplifier",
+      "analog",
+      "gain_boosted",
+      "ota",
+      "regulated_cascode"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "VIP",
+        "direction": "input",
+        "role": "positive_input",
+        "net": "VIP",
+        "binding": "connected"
+      },
+      {
+        "id": "VIM",
+        "direction": "input",
+        "role": "negative_input",
+        "net": "VIM",
+        "binding": "connected"
+      },
+      {
+        "id": "OUT",
+        "direction": "output",
+        "role": "amplified_output",
+        "net": "OUT",
+        "binding": "connected"
+      },
+      {
+        "id": "IBIAS",
+        "direction": "input",
+        "role": "tail_bias",
+        "net": "IBIAS",
+        "binding": "connected"
+      },
+      {
+        "id": "VBN",
+        "direction": "input",
+        "role": "nmos_bias",
+        "net": "VBN",
+        "binding": "connected"
+      },
+      {
+        "id": "VBP",
+        "direction": "input",
+        "role": "pmos_bias",
+        "net": "VBP",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "VDD",
+      "VSS",
+      "VIP",
+      "VIM",
+      "OUT",
+      "IBIAS",
+      "VBN",
+      "VBP",
+      "TAIL",
+      "XP",
+      "XN",
+      "AUX_TAIL",
+      "AUXP",
+      "AUXN",
+      "AUX_OUTP",
+      "AUX_OUTN",
+      "AUX_BIAS"
+    ],
+    "devices": [
+      {
+        "id": "M_TAIL",
+        "role": "main_tail",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "TAIL",
+          "G": "IBIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_INP",
+        "role": "main_differential_pair",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "XP",
+          "G": "VIP",
+          "S": "TAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_INN",
+        "role": "main_differential_pair",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "XN",
+          "G": "VIM",
+          "S": "TAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOADP",
+        "role": "main_active_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "XP",
+          "G": "VBP",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOADN",
+        "role": "main_active_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "XN",
+          "G": "VBP",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_CAS_P",
+        "role": "regulated_cascode_p",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "AUX_OUTP",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_CAS_N",
+        "role": "regulated_cascode_n",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "AUX_OUTN",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_SINK",
+        "role": "output_sink",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "VBN",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AUX_TAIL",
+        "role": "gain_boost_auxiliary_tail",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "AUX_TAIL",
+          "G": "IBIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AUX_INP",
+        "role": "gain_boost_auxiliary_pair",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "AUXP",
+          "G": "XP",
+          "S": "AUX_TAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AUX_INN",
+        "role": "gain_boost_auxiliary_pair",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "AUXN",
+          "G": "XN",
+          "S": "AUX_TAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AUX_LOADP",
+        "role": "gain_boost_auxiliary_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "AUXP",
+          "G": "AUX_BIAS",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AUX_LOADN",
+        "role": "gain_boost_auxiliary_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "AUXN",
+          "G": "AUX_BIAS",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AUX_REF",
+        "role": "gain_boost_bias_mirror",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "AUX_BIAS",
+          "G": "AUX_BIAS",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AUX_OUTP",
+        "role": "gain_boost_auxiliary_output",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "AUX_OUTP",
+          "G": "AUXP",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AUX_OUTN",
+        "role": "gain_boost_auxiliary_output",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "AUX_OUTN",
+          "G": "AUXN",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M_INP",
+          "M_INN"
+        ],
+        "id": "main_input_pair",
+        "ratios": {
+          "M_INP": "1",
+          "M_INN": "1"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_AUX_INP",
+          "M_AUX_INN"
+        ],
+        "id": "aux_input_pair",
+        "ratios": {
+          "M_AUX_INP": "1",
+          "M_AUX_INN": "1"
+        }
+      },
+      {
+        "kind": "current_mirror",
+        "members": [
+          "M_AUX_LOADP",
+          "M_AUX_LOADN"
+        ],
+        "id": "aux_load_mirror",
+        "ratios": {
+          "M_AUX_LOADP": "1",
+          "M_AUX_LOADN": "1"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_CAS_P",
+          "M_CAS_N"
+        ],
+        "id": "regulated_cascode_pair",
+        "ratios": {
+          "M_CAS_P": "1",
+          "M_CAS_N": "1"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_AUX_OUTP",
+          "M_AUX_OUTN"
+        ],
+        "id": "aux_output_pair",
+        "ratios": {
+          "M_AUX_OUTP": "1",
+          "M_AUX_OUTN": "1"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "M_TAIL": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 2
+      },
+      "M_INP": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 8.0,
+        "fingers": 4,
+        "ratio_group": "main_input_pair"
+      },
+      "M_INN": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 8.0,
+        "fingers": 4,
+        "ratio_group": "main_input_pair"
+      },
+      "M_LOADP": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 15.0,
+        "fingers": 2
+      },
+      "M_LOADN": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 15.0,
+        "fingers": 2
+      },
+      "M_CAS_P": {
+        "l_over_min_l": 12.0,
+        "w_over_l": 5.0,
+        "fingers": 4,
+        "ratio_group": "regulated_cascode_pair"
+      },
+      "M_CAS_N": {
+        "l_over_min_l": 12.0,
+        "w_over_l": 5.0,
+        "fingers": 4,
+        "ratio_group": "regulated_cascode_pair"
+      },
+      "M_SINK": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 2
+      },
+      "M_AUX_TAIL": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 2
+      },
+      "M_AUX_INP": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 8.0,
+        "fingers": 4,
+        "ratio_group": "aux_input_pair"
+      },
+      "M_AUX_INN": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 8.0,
+        "fingers": 4,
+        "ratio_group": "aux_input_pair"
+      },
+      "M_AUX_LOADP": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 15.0,
+        "fingers": 2,
+        "ratio_group": "aux_load_mirror"
+      },
+      "M_AUX_LOADN": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 15.0,
+        "fingers": 2,
+        "ratio_group": "aux_load_mirror"
+      },
+      "M_AUX_REF": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 15.0,
+        "fingers": 2
+      },
+      "M_AUX_OUTP": {
+        "l_over_min_l": 12.0,
+        "w_over_l": 5.0,
+        "fingers": 4,
+        "ratio_group": "aux_output_pair"
+      },
+      "M_AUX_OUTN": {
+        "l_over_min_l": 12.0,
+        "w_over_l": 5.0,
+        "fingers": 4,
+        "ratio_group": "aux_output_pair"
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        },
+        "VSS": {
+          "absolute_v": 0.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "ota_gb_dc",
+          "tb_id": "ota_gb_dc",
+          "analysis": "DC",
+          "required": true,
+          "stimuli": {
+            "vcm_v": 0.5,
+            "bias_a": 8e-05,
+            "load_f": 1e-12,
+            "vout_v": 0.5
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "idd_a",
+              "selector": "idd_a",
+              "unit": "A",
+              "limits": {
+                "lower": 1e-06,
+                "upper": 0.004,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "saturation_margin_v",
+              "selector": "saturation_margin_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0,
+                "upper": 1,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "aux_saturation_margin_v",
+              "selector": "aux_saturation_margin_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0,
+                "upper": 1,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "ota_gb_ac",
+          "tb_id": "ota_gb_ac",
+          "analysis": "AC",
+          "required": true,
+          "stimuli": {
+            "vcm_v": 0.5,
+            "bias_a": 8e-05,
+            "load_f": 1e-12,
+            "start_hz": 10.0,
+            "stop_hz": 10000000000.0,
+            "points_per_decade": 20
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "dc_gain_db",
+              "selector": "dc_gain_db",
+              "unit": "dB",
+              "limits": {
+                "lower": -350,
+                "upper": 100,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "ugbw_hz",
+              "selector": "ugbw_hz",
+              "unit": "Hz",
+              "limits": {
+                "lower": 1,
+                "upper": 10000000000.0,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "aux_loop_gain_db",
+              "selector": "aux_loop_gain_db",
+              "unit": "dB",
+              "limits": {
+                "lower": -300,
+                "upper": 100,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "ota_gb_stb",
+          "tb_id": "ota_gb_stb",
+          "analysis": "STB",
+          "required": true,
+          "stimuli": {
+            "vcm_v": 0.5,
+            "bias_a": 8e-05,
+            "load_f": 1e-12,
+            "start_hz": 10.0,
+            "stop_hz": 10000000000.0,
+            "points_per_decade": 20
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "dc_gain_db",
+              "selector": "dc_gain_db",
+              "unit": "dB",
+              "limits": {
+                "lower": -350,
+                "upper": 100,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "phase_margin_deg",
+              "selector": "phase_margin_deg",
+              "unit": "deg",
+              "limits": {
+                "lower": 0,
+                "upper": 180,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "aux_loop_gain_db",
+              "selector": "aux_loop_gain_db",
+              "unit": "dB",
+              "limits": {
+                "lower": -300,
+                "upper": 100,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

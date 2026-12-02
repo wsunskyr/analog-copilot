@@ -1,0 +1,439 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "dc4bdc807c4ddbcae3e668a7df1683b71714fab5ec7eec1bdf303c3f55c29790",
+    "name": "PWR_POR_RESET",
+    "family": "power_supervision",
+    "description": "Supply brownout and power-on reset generator with hysteresis.",
+    "tags": [
+      "brownout",
+      "hysteresis",
+      "por",
+      "power",
+      "reset"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "RSTN",
+        "direction": "output",
+        "role": "active_low_reset",
+        "net": "RSTN",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "HYST",
+      "RSTN",
+      "RST_INT",
+      "SENSE",
+      "VDD",
+      "VSS"
+    ],
+    "devices": [
+      {
+        "id": "R_TRIP_HI",
+        "role": "trip_divider_upper",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "VDD",
+          "MINUS": "SENSE"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_TRIP_LO",
+        "role": "trip_divider_lower",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "SENSE",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_HYST",
+        "role": "hysteresis_feedback",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "HYST",
+          "MINUS": "SENSE"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_SENSE",
+        "role": "sense_filter",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "SENSE",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "M_SENSE_N",
+        "role": "sense_nmos",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "RST_INT",
+          "G": "SENSE",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_SENSE_P",
+        "role": "sense_pmos",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "RST_INT",
+          "G": "SENSE",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_HYST_N",
+        "role": "hysteresis_nmos",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "HYST",
+          "G": "RST_INT",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_HYST_P",
+        "role": "hysteresis_pmos",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "HYST",
+          "G": "RST_INT",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_RST_P",
+        "role": "reset_pullup",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "RSTN",
+          "G": "RST_INT",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_RST_N",
+        "role": "reset_pulldown",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "RSTN",
+          "G": "RST_INT",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "C_RST",
+        "role": "reset_filter",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "RSTN",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "R_TRIP_HI",
+          "R_TRIP_LO"
+        ],
+        "id": "trip_divider",
+        "ratios": {
+          "R_TRIP_HI": "1",
+          "R_TRIP_LO": "1"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_SENSE_N",
+          "M_RST_N"
+        ],
+        "id": "n_reset",
+        "ratios": {
+          "M_SENSE_N": "1",
+          "M_RST_N": "1"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_SENSE_P",
+          "M_RST_P"
+        ],
+        "id": "p_reset",
+        "ratios": {
+          "M_SENSE_P": "1",
+          "M_RST_P": "1"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "M_SENSE_N": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 8.0,
+        "fingers": 1
+      },
+      "M_RST_N": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1,
+        "ratio_group": "n_reset"
+      },
+      "M_HYST_N": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 6.0,
+        "fingers": 1
+      },
+      "M_SENSE_P": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M_RST_P": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 12.0,
+        "fingers": 1,
+        "ratio_group": "p_reset"
+      },
+      "M_HYST_P": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 8.0,
+        "fingers": 1
+      },
+      "R_TRIP_HI": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "resistance_ohm": 100000.0,
+        "ratio_group": "trip_divider"
+      },
+      "R_TRIP_LO": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "resistance_ohm": 100000.0,
+        "ratio_group": "trip_divider"
+      },
+      "R_HYST": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "resistance_ohm": 100000.0
+      },
+      "C_SENSE": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "capacitance_f": 2e-12
+      },
+      "C_RST": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "capacitance_f": 2e-12
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "por_transient",
+          "analysis": "Tran",
+          "required": true,
+          "tb_id": "por_transient",
+          "stimuli": {
+            "vdd_nominal_v": 1.0,
+            "vdd_rise_s": 1e-06,
+            "brownout_start_s": 4e-06,
+            "brownout_dip_s": 2e-06,
+            "recovery_s": 2e-06,
+            "stop_s": 1e-05,
+            "max_step_s": 1e-08,
+            "v_trip_rise_target_v": 0.72,
+            "v_trip_fall_target_v": 0.68,
+            "iq_max_a": 0.0001
+          },
+          "sweep": {
+            "cases": [
+              {
+                "ramp_label": "slow",
+                "rise_scale": 1000.0
+              },
+              {
+                "ramp_label": "fast",
+                "rise_scale": 1.0
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "rst_asserted_low_v",
+              "selector": "rst_asserted_low_v",
+              "unit": "V",
+              "limits": {
+                "lower": null,
+                "upper": 0.2,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "rst_released_high_v",
+              "selector": "rst_released_high_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.8,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "v_trip_rise",
+              "selector": "v_trip_rise",
+              "unit": "V",
+              "limits": {
+                "lower": 0,
+                "upper": 1,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "v_trip_fall",
+              "selector": "v_trip_fall",
+              "unit": "V",
+              "limits": {
+                "lower": 0,
+                "upper": 1,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "v_hyst",
+              "selector": "v_hyst",
+              "unit": "V",
+              "limits": {
+                "lower": -1,
+                "upper": 1,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "brownout_reasserted",
+              "selector": "brownout_reasserted",
+              "unit": "1",
+              "limits": {
+                "lower": 0,
+                "upper": 1,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "iq_a",
+              "selector": "iq_a",
+              "unit": "A",
+              "limits": {
+                "lower": null,
+                "upper": 0.001,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

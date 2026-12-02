@@ -1,0 +1,319 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "b6ba1b9398efe366252fcf6657404663a7b9731305aab120dc705c1cb4276988",
+    "name": "SC_INTEGRATOR_CDS",
+    "family": "data_conversion",
+    "description": "Correlated-double-sampling stray-insensitive switched-capacitor integrator.",
+    "tags": [
+      "analog",
+      "family6",
+      "precision"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "VIN",
+        "direction": "input",
+        "role": "signal",
+        "net": "VIN",
+        "binding": "connected"
+      },
+      {
+        "id": "PHI1",
+        "direction": "input",
+        "role": "clock",
+        "net": "PHI1",
+        "binding": "connected"
+      },
+      {
+        "id": "PHI2",
+        "direction": "input",
+        "role": "clock",
+        "net": "PHI2",
+        "binding": "connected"
+      },
+      {
+        "id": "VOUT",
+        "direction": "output",
+        "role": "output",
+        "net": "VOUT",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "VDD",
+      "VSS",
+      "VIN",
+      "PHI1",
+      "PHI2",
+      "VOUT",
+      "NINT"
+    ],
+    "devices": [
+      {
+        "id": "M_SAMP",
+        "role": "sampling_switch",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NINT",
+          "G": "PHI1",
+          "S": "VIN",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_FEED",
+        "role": "feedback_switch",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NINT",
+          "G": "PHI2",
+          "S": "VOUT",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_RST",
+        "role": "reset_switch",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "VOUT",
+          "G": "PHI1",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BUF_N",
+        "role": "buffer_nmos",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "VOUT",
+          "G": "NINT",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BUF_P",
+        "role": "buffer_pmos",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "VOUT",
+          "G": "NINT",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "C_S",
+        "role": "sampling_cap",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "NINT",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_F",
+        "role": "feedback_cap",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "VOUT",
+          "MINUS": "NINT"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M_BUF_N",
+          "M_BUF_P"
+        ],
+        "id": "BUF",
+        "ratios": {
+          "M_BUF_N": "1",
+          "M_BUF_P": "1"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "C_S",
+          "C_F"
+        ],
+        "id": "CAPS",
+        "ratios": {
+          "C_S": "1",
+          "C_F": "4"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "M_SAMP": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 4.0,
+        "fingers": 1
+      },
+      "M_FEED": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 4.0,
+        "fingers": 1
+      },
+      "M_RST": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 3.0,
+        "fingers": 1
+      },
+      "M_BUF_N": {
+        "l_over_min_l": 3.0,
+        "w_over_l": 8.0,
+        "fingers": 1,
+        "ratio_group": "BUF"
+      },
+      "M_BUF_P": {
+        "l_over_min_l": 3.0,
+        "w_over_l": 8.0,
+        "fingers": 1,
+        "ratio_group": "BUF"
+      },
+      "C_S": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "capacitance_f": 5e-13,
+        "ratio_group": "CAPS"
+      },
+      "C_F": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "capacitance_f": 2e-12,
+        "ratio_group": "CAPS"
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "sc_integration",
+          "analysis": "Tran",
+          "required": true,
+          "tb_id": "sc_integration",
+          "stimuli": {
+            "vdd_v": 1.0,
+            "vin_v": 0.2,
+            "cs_f": 5e-13,
+            "cf_f": 2e-12,
+            "offset_v": 0.02,
+            "period_s": 1e-06,
+            "cycles": 8,
+            "sample_start_s": 1e-06,
+            "phi1_delay_s": 0,
+            "phi1_width_s": 3.5e-07,
+            "phi2_delay_s": 5e-07,
+            "phi2_width_s": 3.5e-07,
+            "edge_s": 1e-08,
+            "stop_s": 9e-06,
+            "max_step_s": 1e-08,
+            "settling_s": 2.5e-07
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "step_error_v",
+              "selector": "step_error_v",
+              "unit": "V",
+              "limits": {
+                "lower": null,
+                "upper": 0.005,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "cds_residual_v",
+              "selector": "cds_residual_v",
+              "unit": "V",
+              "limits": {
+                "lower": null,
+                "upper": 0.005,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "settling_s",
+              "selector": "settling_s",
+              "unit": "s",
+              "limits": {
+                "lower": null,
+                "upper": 5e-07,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

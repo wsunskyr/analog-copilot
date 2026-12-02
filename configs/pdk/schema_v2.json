@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eda-agentstack.local/schema/pdk-profile-v2.json",
+  "title": "Unified PDK Profile v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "pdk_id", "oa_library", "oa_library_path", "supply_rails", "cdf", "spectre", "pin_strategy", "calibre"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "profile_version": {"const": 2},
+    "pdk_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*$"},
+    "display_name": {"type": "string", "minLength": 1},
+    "oa_tech_lib": {"type": "string", "minLength": 1},
+    "oa": {"type": "object"},
+    "oa_library": {"type": "string", "minLength": 1},
+    "oa_library_path": {"type": "string", "pattern": "^/[^\\\"]+$"},
+    "cds_lib_path": {"type": "string", "pattern": "^/[^\\\"]+$"},
+    "cds_lib_requires_explicit_define": {"type": "boolean"},
+    "cds_lib_extra_defines": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "default_metal_stack": {"type": "string", "minLength": 1},
+    "supported_stacks": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true},
+    "device_targets": {"type": "object"},
+    "pv": {"type": "object"},
+    "drc_waivers": {"type": "object"},
+    "dspf": {"type": ["object", "null"]},
+    "supply_rails": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["nominal_v", "min_v", "max_v"],
+        "additionalProperties": false,
+        "properties": {
+          "nominal_v": {"type": "number", "exclusiveMinimum": 0},
+          "min_v": {"type": "number", "exclusiveMinimum": 0},
+          "max_v": {"type": "number", "exclusiveMinimum": 0},
+          "net": {"type": "string", "minLength": 1},
+          "domains": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true}
+        }
+      }
+    },
+    "device_catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mos": {"type": "object", "additionalProperties": {"$ref": "#/$defs/device"}},
+        "capacitors": {"type": "object", "additionalProperties": {"$ref": "#/$defs/device"}},
+        "resistors": {"type": "object", "additionalProperties": {"$ref": "#/$defs/device"}},
+        "bjts": {"type": "object", "additionalProperties": {"$ref": "#/$defs/device"}},
+        "diodes": {"type": "object", "additionalProperties": {"$ref": "#/$defs/device"}},
+        "inductors": {"type": "object", "additionalProperties": {"$ref": "#/$defs/device"}}
+      }
+    },
+    "cdf": {
+      "type": "object",
+      "required": ["width_mode", "length_unit", "width_unit", "fingers_param", "mos_multiplier_param", "netlist_multiplier_attr"],
+      "additionalProperties": true,
+      "properties": {
+        "width_mode": {"enum": ["per_finger", "total"]},
+        "length_unit": {"enum": ["m", "um"]},
+        "width_unit": {"enum": ["m", "um"]},
+        "fingers_param": {"type": "string", "minLength": 1},
+        "mos_multiplier_param": {"type": "string", "minLength": 1},
+        "netlist_multiplier_attr": {"type": "string", "minLength": 1},
+        "netlist_multiplier_name": {"type": "string", "minLength": 1},
+        "lvs_multiplier_name": {"type": "string", "minLength": 1},
+        "total_width_param": {"type": "string", "minLength": 1},
+        "finger_width_param": {"type": "string", "minLength": 1},
+        "width": {"type": "string", "minLength": 1},
+        "length": {"type": "string", "minLength": 1},
+        "fingers": {"type": "string", "minLength": 1},
+        "multiplier": {"type": "string", "minLength": 1},
+        "grid_unit": {"enum": ["m", "um", "nm"]},
+        "mos": {"type": ["object", "null"]},
+        "rf_mos": {"type": ["object", "null"]},
+        "devices": {"type": "object"}
+      }
+    },
+    "spectre": {
+      "type": "object",
+      "required": ["corner_includes"],
+      "additionalProperties": true,
+      "properties": {
+        "model_file": {"type": "string", "pattern": "^/[^\\\"]+$"},
+        "default_section": {"type": ["string", "null"]},
+        "sections": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "corners": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}},
+        "corner_includes": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/cornerInclude"}},
+        "include_style": {"enum": ["single_file", "composite_parallel", "multi_file"]},
+        "ahdl_includes": {"type": "array", "items": {"type": "string", "pattern": "^/[^\\\"]+$"}, "uniqueItems": true},
+        "nominal_model_files": {"type": "array", "items": {"$ref": "#/$defs/modelRef"}, "minItems": 1}
+      }
+    },
+    "pin_strategy": {
+      "type": "object",
+      "required": ["kind", "layers"],
+      "additionalProperties": true,
+      "properties": {
+        "kind": {"enum": ["pin_purpose", "text_layer"]},
+        "pin_purpose": {"type": "string", "minLength": 1},
+        "text_layer_prefix": {"type": "string", "minLength": 1},
+        "layers": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/layerValue"}},
+        "topmetal": {"type": "object", "additionalProperties": {"$ref": "#/$defs/layerValue"}}
+      }
+    },
+    "calibre": {
+      "type": "object",
+      "required": ["drc_deck", "lvs_deck", "pex_engine", "xrc_rule_layout"],
+      "additionalProperties": true,
+      "properties": {
+        "drc_deck": {"type": "string", "pattern": "^/[^\\\"]+$"},
+        "lvs_deck": {"type": "string", "pattern": "^/[^\\\"]+$"},
+        "drc_deck_format": {"enum": ["TVF", "SVRF", "text"]},
+        "lvs_deck_format": {"enum": ["TVF", "SVRF", "text"]},
+        "pex_engine": {"enum": ["calibre_xrc", "starrc", "qrc"]},
+        "xrc_rule_layout": {"$ref": "#/$defs/xrcLayout"}
+      }
+    },
+    "layermap": {"type": "string", "pattern": "^/[^\\\"]+$"},
+    "pin_layers": {"type": "object"},
+    "routing_layers": {"type": "object"},
+    "legacy": {"type": "object"}
+  },
+  "$defs": {
+    "layer": {
+      "type": "object",
+      "required": ["layer", "datatype"],
+      "additionalProperties": false,
+      "properties": {"layer": {"type": "integer", "minimum": 0}, "datatype": {"type": "integer", "minimum": 0}, "purpose": {"type": "string"}}
+    },
+    "layerValue": {
+      "oneOf": [
+        {"$ref": "#/$defs/layer"},
+        {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}}
+      ]
+    },
+    "device": {
+      "type": "object",
+      "required": ["master"],
+      "additionalProperties": true,
+      "properties": {
+        "master": {"type": "string", "minLength": 1},
+        "family": {"type": "string", "minLength": 1},
+        "voltage_domain": {"type": "string", "minLength": 1},
+        "model_name": {"type": "string", "minLength": 1},
+        "aliases": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    },
+    "modelRef": {
+      "type": "object",
+      "required": ["model_file", "section"],
+      "additionalProperties": true,
+      "properties": {"model_file": {"type": "string", "pattern": "^/[^\\\"]+$"}, "section": {"type": "string", "minLength": 1}}
+    },
+    "cornerInclude": {
+      "type": "object",
+      "required": ["includes"],
+      "additionalProperties": true,
+      "properties": {
+        "includes": {"type": "array", "items": {"$ref": "#/$defs/modelRef"}, "minItems": 1},
+        "sections": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "logical_corner": {"type": "string", "minLength": 1},
+        "ahdl_includes": {"type": "array", "items": {"type": "string", "pattern": "^/[^\\\"]+$"}, "uniqueItems": true}
+      }
+    },
+    "xrcLayout": {
+      "type": "object",
+      "required": ["kind"],
+      "additionalProperties": true,
+      "properties": {
+        "kind": {"enum": ["single_rules", "per_corner"]},
+        "rules": {"type": "string", "pattern": "^/[^\\\"]+$"},
+        "root": {"type": "string", "pattern": "^/[^\\\"]+$"},
+        "corners": {"type": "object", "additionalProperties": {"$ref": "#/$defs/ruleSet"}}
+      }
+    },
+    "ruleSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rules": {"type": "string", "pattern": "^/[^\\\"]+$"},
+        "C": {"type": "string", "pattern": "^/[^\\\"]+$"},
+        "R": {"type": "string", "pattern": "^/[^\\\"]+$"},
+        "S": {"type": "string", "pattern": "^/[^\\\"]+$"}
+      },
+      "minProperties": 1
+    }
+  }
+}

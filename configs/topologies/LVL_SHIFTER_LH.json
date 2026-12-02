@@ -1,0 +1,440 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "14f959fdf9505c9bd21baf319a896bfc9c129bf1ff52a5627ffa38852e7e40e0",
+    "name": "LVL_SHIFTER_LH",
+    "family": "level_shifter",
+    "description": "Low-to-high cross-coupled CMOS level shifter with input-controlled PMOS series headers to reduce pull-up contention, a low-rail input inverter and a high-rail output inverter.",
+    "tags": [
+      "contention_mitigation",
+      "cross_coupled",
+      "dual_supply"
+    ],
+    "pins": [
+      {
+        "id": "VDDL",
+        "direction": "inout",
+        "role": "low_supply",
+        "net": "VDDL",
+        "binding": "connected"
+      },
+      {
+        "id": "VDDH",
+        "direction": "inout",
+        "role": "high_supply",
+        "net": "VDDH",
+        "binding": "connected"
+      },
+      {
+        "id": "IN",
+        "direction": "input",
+        "role": "logic_input",
+        "net": "IN",
+        "binding": "connected"
+      },
+      {
+        "id": "OUT",
+        "direction": "output",
+        "role": "logic_output",
+        "net": "OUT",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "HA",
+      "HB",
+      "IN",
+      "INB",
+      "OUT",
+      "QA",
+      "QB",
+      "VDDH",
+      "VDDL",
+      "VSS"
+    ],
+    "devices": [
+      {
+        "id": "M_IP",
+        "role": "low_rail_inverter_pullup",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "INB",
+          "G": "IN",
+          "S": "VDDL",
+          "B": "VDDL"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_IN",
+        "role": "low_rail_inverter_pulldown",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "INB",
+          "G": "IN",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_OP",
+        "role": "high_rail_output_pullup",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "QA",
+          "S": "VDDH",
+          "B": "VDDH"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_ON",
+        "role": "high_rail_output_pulldown",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "QA",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_HEAD_A",
+        "role": "contention_limiter",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "HA",
+          "G": "IN",
+          "S": "VDDH",
+          "B": "VDDH"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LAT_A",
+        "role": "cross_coupled_pullup",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "QA",
+          "G": "QB",
+          "S": "HA",
+          "B": "VDDH"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PULL_A",
+        "role": "logic_pulldown",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "QA",
+          "G": "IN",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_HEAD_B",
+        "role": "contention_limiter",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "HB",
+          "G": "INB",
+          "S": "VDDH",
+          "B": "VDDH"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LAT_B",
+        "role": "cross_coupled_pullup",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "QB",
+          "G": "QA",
+          "S": "HB",
+          "B": "VDDH"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PULL_B",
+        "role": "logic_pulldown",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "QB",
+          "G": "INB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M_HEAD_A",
+          "M_HEAD_B"
+        ],
+        "id": "head_pair"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_LAT_A",
+          "M_LAT_B"
+        ],
+        "id": "lat_pair"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_PULL_A",
+          "M_PULL_B"
+        ],
+        "id": "pull_pair"
+      }
+    ],
+    "normalized_sizes": {
+      "M_IP": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 23.333333333333,
+        "fingers": 1
+      },
+      "M_IN": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 11.666666666667,
+        "fingers": 1
+      },
+      "M_OP": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 40.0,
+        "fingers": 1
+      },
+      "M_ON": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_HEAD_A": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 3.5,
+        "fingers": 1,
+        "ratio_group": "head_pair"
+      },
+      "M_LAT_A": {
+        "l_over_min_l": 1.666666666667,
+        "w_over_l": 7.2,
+        "fingers": 1,
+        "ratio_group": "lat_pair"
+      },
+      "M_PULL_A": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 40.0,
+        "fingers": 2,
+        "ratio_group": "pull_pair"
+      },
+      "M_HEAD_B": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 3.5,
+        "fingers": 1,
+        "ratio_group": "head_pair"
+      },
+      "M_LAT_B": {
+        "l_over_min_l": 1.666666666667,
+        "w_over_l": 7.2,
+        "fingers": 1,
+        "ratio_group": "lat_pair"
+      },
+      "M_PULL_B": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 40.0,
+        "fingers": 2,
+        "ratio_group": "pull_pair"
+      },
+      "voltages": {
+        "VDDL": {
+          "absolute_v": 0.7
+        },
+        "VDDH": {
+          "absolute_v": 1.2
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "level_shift",
+          "analysis": "Tran",
+          "required": true,
+          "tb_id": "level_shift",
+          "stimuli": {
+            "vddl_v": 0.7,
+            "vddh_v": 1.2,
+            "load_f": 2e-14,
+            "period_s": 2e-08,
+            "edge_s": 1e-10,
+            "delay_s": 3e-09,
+            "cycles": 8,
+            "skip_cycles": 2,
+            "max_step_s": 2.5e-11
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "t_plh",
+              "selector": "t_plh",
+              "unit": "s",
+              "limits": {
+                "lower": 0,
+                "upper": 2e-09,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "t_phl",
+              "selector": "t_phl",
+              "unit": "s",
+              "limits": {
+                "lower": 0,
+                "upper": 2e-09,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "voh_min",
+              "selector": "voh_min",
+              "unit": "V",
+              "limits": {
+                "lower": 1.176,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "vol_max",
+              "selector": "vol_max",
+              "unit": "V",
+              "limits": {
+                "lower": null,
+                "upper": 0.024,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "swing_fraction",
+              "selector": "swing_fraction",
+              "unit": "1",
+              "limits": {
+                "lower": 0.98,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "duty_cycle_distortion",
+              "selector": "duty_cycle_distortion",
+              "unit": "percentage_points",
+              "limits": {
+                "lower": 0,
+                "upper": 5,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "dynamic_energy_per_cycle",
+              "selector": "dynamic_energy_per_cycle",
+              "unit": "J",
+              "limits": {
+                "lower": 0,
+                "upper": 1e-12,
+                "lower_closed": false,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "static_leakage_energy_per_cycle",
+              "selector": "static_leakage_energy_per_cycle",
+              "unit": "J",
+              "limits": {
+                "lower": 0,
+                "upper": 2e-13,
+                "lower_closed": false,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

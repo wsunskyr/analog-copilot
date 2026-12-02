@@ -1,0 +1,1957 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "05476616982be81fdcc50b8ebe7b362b04a586661b94be86d6f7316e8999c624",
+    "name": "PLL_PFD_CP",
+    "family": "pfd_charge_pump",
+    "description": "Two resettable rising-edge detectors share delayed coincidence reset. Complementary switches steer matched pull-up and pull-down bias currents between VCTRL and VDUMP.",
+    "tags": [
+      "charge_pump",
+      "clock",
+      "phase_frequency_detector"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "REF",
+        "direction": "input",
+        "role": "reference_clock",
+        "net": "REF",
+        "binding": "connected"
+      },
+      {
+        "id": "FB",
+        "direction": "input",
+        "role": "feedback_clock",
+        "net": "FB",
+        "binding": "connected"
+      },
+      {
+        "id": "RST",
+        "direction": "input",
+        "role": "reset",
+        "net": "RST",
+        "binding": "connected"
+      },
+      {
+        "id": "VDUMP",
+        "direction": "input",
+        "role": "dump_bias",
+        "net": "VDUMP",
+        "binding": "connected"
+      },
+      {
+        "id": "UP",
+        "direction": "output",
+        "role": "up_pulse",
+        "net": "UP",
+        "binding": "connected"
+      },
+      {
+        "id": "DN",
+        "direction": "output",
+        "role": "down_pulse",
+        "net": "DN",
+        "binding": "connected"
+      },
+      {
+        "id": "VCTRL",
+        "direction": "output",
+        "role": "pump_output",
+        "net": "VCTRL",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "AARM_STACK",
+      "ACB",
+      "AM",
+      "AMB",
+      "AMB_STACK",
+      "AM_STACK",
+      "AQBSET",
+      "AQB_STACK",
+      "AQ_STACK",
+      "ASB",
+      "ASET_STACK",
+      "BARM_STACK",
+      "BCB",
+      "BM",
+      "BMB",
+      "BMB_STACK",
+      "BM_STACK",
+      "BQBSET",
+      "BQB_STACK",
+      "BQ_STACK",
+      "BSB",
+      "BSET_STACK",
+      "COINC",
+      "COINCB",
+      "COINC_STACK",
+      "DN",
+      "DNB",
+      "FB",
+      "NB",
+      "NS",
+      "PB",
+      "PS",
+      "REF",
+      "RESETB",
+      "RESET_STACK",
+      "RST",
+      "UP",
+      "UPB",
+      "VCTRL",
+      "VDD",
+      "VDUMP",
+      "VSS"
+    ],
+    "devices": [
+      {
+        "id": "M_ACLK_N",
+        "role": "inverter_pulldown",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "ACB",
+          "G": "REF",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_ACLK_P",
+        "role": "inverter_pullup",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "ACB",
+          "G": "REF",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AARM_NA",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "ASB",
+          "G": "ACB",
+          "S": "AARM_STACK",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AARM_NB",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "AARM_STACK",
+          "G": "RESETB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AARM_PA",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "ASB",
+          "G": "ACB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AARM_PB",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "ASB",
+          "G": "RESETB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AM_NA",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "AM",
+          "G": "ASB",
+          "S": "AM_STACK",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AM_NB",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "AM_STACK",
+          "G": "AMB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AM_PA",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "AM",
+          "G": "ASB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AM_PB",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "AM",
+          "G": "AMB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AMB_NA",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "AMB",
+          "G": "RESETB",
+          "S": "AMB_STACK",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AMB_NB",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "AMB_STACK",
+          "G": "AM",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AMB_PA",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "AMB",
+          "G": "RESETB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AMB_PB",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "AMB",
+          "G": "AM",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_ASET_NA",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "AQBSET",
+          "G": "REF",
+          "S": "ASET_STACK",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_ASET_NB",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "ASET_STACK",
+          "G": "AM",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_ASET_PA",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "AQBSET",
+          "G": "REF",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_ASET_PB",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "AQBSET",
+          "G": "AM",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AQ_NA",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "UP",
+          "G": "AQBSET",
+          "S": "AQ_STACK",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AQ_NB",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "AQ_STACK",
+          "G": "UPB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AQ_PA",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "UP",
+          "G": "AQBSET",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AQ_PB",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "UP",
+          "G": "UPB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AQB_NA",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "UPB",
+          "G": "RESETB",
+          "S": "AQB_STACK",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AQB_NB",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "AQB_STACK",
+          "G": "UP",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AQB_PA",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "UPB",
+          "G": "RESETB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AQB_PB",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "UPB",
+          "G": "UP",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BCLK_N",
+        "role": "inverter_pulldown",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BCB",
+          "G": "FB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BCLK_P",
+        "role": "inverter_pullup",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BCB",
+          "G": "FB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BARM_NA",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BSB",
+          "G": "BCB",
+          "S": "BARM_STACK",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BARM_NB",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BARM_STACK",
+          "G": "RESETB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BARM_PA",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BSB",
+          "G": "BCB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BARM_PB",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BSB",
+          "G": "RESETB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BM_NA",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BM",
+          "G": "BSB",
+          "S": "BM_STACK",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BM_NB",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BM_STACK",
+          "G": "BMB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BM_PA",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BM",
+          "G": "BSB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BM_PB",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BM",
+          "G": "BMB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BMB_NA",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BMB",
+          "G": "RESETB",
+          "S": "BMB_STACK",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BMB_NB",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BMB_STACK",
+          "G": "BM",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BMB_PA",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BMB",
+          "G": "RESETB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BMB_PB",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BMB",
+          "G": "BM",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BSET_NA",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BQBSET",
+          "G": "FB",
+          "S": "BSET_STACK",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BSET_NB",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BSET_STACK",
+          "G": "BM",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BSET_PA",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BQBSET",
+          "G": "FB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BSET_PB",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BQBSET",
+          "G": "BM",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BQ_NA",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "DN",
+          "G": "BQBSET",
+          "S": "BQ_STACK",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BQ_NB",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BQ_STACK",
+          "G": "DNB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BQ_PA",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "DN",
+          "G": "BQBSET",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BQ_PB",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "DN",
+          "G": "DNB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BQB_NA",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "DNB",
+          "G": "RESETB",
+          "S": "BQB_STACK",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BQB_NB",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BQB_STACK",
+          "G": "DN",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BQB_PA",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "DNB",
+          "G": "RESETB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BQB_PB",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "DNB",
+          "G": "DN",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_COINC_NA",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "COINCB",
+          "G": "UP",
+          "S": "COINC_STACK",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_COINC_NB",
+        "role": "nand_series",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "COINC_STACK",
+          "G": "DN",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_COINC_PA",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "COINCB",
+          "G": "UP",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_COINC_PB",
+        "role": "nand_parallel",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "COINCB",
+          "G": "DN",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_DELAY_N",
+        "role": "inverter_pulldown",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "COINC",
+          "G": "COINCB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_DELAY_P",
+        "role": "inverter_pullup",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "COINC",
+          "G": "COINCB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "C_RESET",
+        "role": "anti_deadzone_delay",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "COINC",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "M_RESET_PA",
+        "role": "nor_series",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "RESET_STACK",
+          "G": "RST",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_RESET_PB",
+        "role": "nor_series",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "RESETB",
+          "G": "COINC",
+          "S": "RESET_STACK",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_RESET_NA",
+        "role": "nor_parallel",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "RESETB",
+          "G": "RST",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_RESET_NB",
+        "role": "nor_parallel",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "RESETB",
+          "G": "COINC",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "R_BIAS",
+        "role": "current_reference",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "VDD",
+          "MINUS": "NB"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "M_NREF",
+        "role": "current_reference",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NB",
+          "G": "NB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_NCOPY",
+        "role": "p_bias_sink",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "PB",
+          "G": "NB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PREF",
+        "role": "p_bias_reference",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "PB",
+          "G": "PB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_SOURCE",
+        "role": "pump_source",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "PS",
+          "G": "PB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_SINK",
+        "role": "pump_sink",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NS",
+          "G": "NB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_UP",
+        "role": "up_steer",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "VCTRL",
+          "G": "UPB",
+          "S": "PS",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_UDUMP",
+        "role": "up_dump",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "VDUMP",
+          "G": "UP",
+          "S": "PS",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_DN",
+        "role": "down_steer",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "VCTRL",
+          "G": "DN",
+          "S": "NS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_DDUMP",
+        "role": "down_dump",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "VDUMP",
+          "G": "DNB",
+          "S": "NS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M_PREF",
+          "M_SOURCE"
+        ],
+        "id": "p_mirror"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_NREF",
+          "M_NCOPY",
+          "M_SINK"
+        ],
+        "id": "n_mirror"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_UP",
+          "M_UDUMP"
+        ],
+        "id": "p_switch"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_DN",
+          "M_DDUMP"
+        ],
+        "id": "n_switch"
+      }
+    ],
+    "normalized_sizes": {
+      "M_ACLK_N": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M_ACLK_P": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_AARM_NA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_AARM_NB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_AARM_PA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_AARM_PB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_AM_NA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_AM_NB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_AM_PA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_AM_PB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_AMB_NA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_AMB_NB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_AMB_PA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_AMB_PB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_ASET_NA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_ASET_NB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_ASET_PA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_ASET_PB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_AQ_NA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_AQ_NB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_AQ_PA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_AQ_PB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_AQB_NA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_AQB_NB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_AQB_PA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_AQB_PB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BCLK_N": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M_BCLK_P": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BARM_NA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BARM_NB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BARM_PA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BARM_PB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BM_NA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BM_NB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BM_PA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BM_PB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BMB_NA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BMB_NB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BMB_PA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BMB_PB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BSET_NA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BSET_NB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BSET_PA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BSET_PB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BQ_NA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BQ_NB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BQ_PA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BQ_PB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BQB_NA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BQB_NB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BQB_PA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BQB_PB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_COINC_NA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_COINC_NB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_COINC_PA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_COINC_PB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_DELAY_N": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M_DELAY_P": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "C_RESET": {
+        "capacitance_f": 6.050000000000001e-14,
+        "l_over_min_l": 1.8333333333,
+        "w_over_l": 1.0,
+        "fingers": 1
+      },
+      "M_RESET_PA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 40.0,
+        "fingers": 1
+      },
+      "M_RESET_PB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 40.0,
+        "fingers": 1
+      },
+      "M_RESET_NA": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M_RESET_NB": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "R_BIAS": {
+        "resistance_ohm": 17538.888889,
+        "l_over_min_l": 19.4444444444,
+        "w_over_l": 0.0514285714,
+        "fingers": 1
+      },
+      "M_NREF": {
+        "l_over_min_l": 7.0,
+        "w_over_l": 2.8571428571,
+        "fingers": 1,
+        "ratio_group": "n_mirror"
+      },
+      "M_NCOPY": {
+        "l_over_min_l": 7.0,
+        "w_over_l": 2.8571428571,
+        "fingers": 1,
+        "ratio_group": "n_mirror"
+      },
+      "M_PREF": {
+        "l_over_min_l": 7.0,
+        "w_over_l": 5.7142857143,
+        "fingers": 1,
+        "ratio_group": "p_mirror"
+      },
+      "M_SOURCE": {
+        "l_over_min_l": 7.0,
+        "w_over_l": 5.7142857143,
+        "fingers": 1,
+        "ratio_group": "p_mirror"
+      },
+      "M_SINK": {
+        "l_over_min_l": 7.0,
+        "w_over_l": 2.8571428571,
+        "fingers": 1,
+        "ratio_group": "n_mirror"
+      },
+      "M_UP": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 60.0,
+        "fingers": 1,
+        "ratio_group": "p_switch"
+      },
+      "M_UDUMP": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 60.0,
+        "fingers": 1,
+        "ratio_group": "p_switch"
+      },
+      "M_DN": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 30.0,
+        "fingers": 1,
+        "ratio_group": "n_switch"
+      },
+      "M_DDUMP": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 30.0,
+        "fingers": 1,
+        "ratio_group": "n_switch"
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "pfd_lead",
+          "tb_id": "pfd_lead",
+          "analysis": "Tran",
+          "required": true,
+          "stimuli": {
+            "vdd": {
+              "vdd_fraction": 1.0
+            },
+            "period_s": 6e-09,
+            "first_s": 3e-09,
+            "edge_s": 2e-11,
+            "cycles": 5,
+            "load_f": 3e-12,
+            "dump_v": 0.5,
+            "max_step_s": 3e-12,
+            "phase_s": 7e-10
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "net_icp",
+              "unit": "A",
+              "selector": "net_icp",
+              "limits": {
+                "lower": 1e-07,
+                "upper": 4e-05,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "vctrl_step",
+              "unit": "V",
+              "selector": "vctrl_step",
+              "limits": {
+                "lower": 0.001,
+                "upper": 0.09,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "pfd_lag",
+          "tb_id": "pfd_lag",
+          "analysis": "Tran",
+          "required": true,
+          "stimuli": {
+            "vdd": {
+              "vdd_fraction": 1.0
+            },
+            "period_s": 6e-09,
+            "first_s": 3e-09,
+            "edge_s": 2e-11,
+            "cycles": 5,
+            "load_f": 3e-12,
+            "dump_v": 0.5,
+            "max_step_s": 3e-12,
+            "phase_s": -7e-10
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "net_icp",
+              "unit": "A",
+              "selector": "net_icp",
+              "limits": {
+                "lower": -4e-05,
+                "upper": -1e-07,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "vctrl_step",
+              "unit": "V",
+              "selector": "vctrl_step",
+              "limits": {
+                "lower": -0.09,
+                "upper": -0.001,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "pfd_lock",
+          "tb_id": "pfd_lock",
+          "analysis": "Tran",
+          "required": true,
+          "stimuli": {
+            "vdd": {
+              "vdd_fraction": 1.0
+            },
+            "period_s": 6e-09,
+            "first_s": 3e-09,
+            "edge_s": 2e-11,
+            "cycles": 5,
+            "load_f": 3e-12,
+            "dump_v": 0.5,
+            "max_step_s": 3e-12,
+            "phase_s": 0.0
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "up_width",
+              "unit": "s",
+              "selector": "up_width",
+              "limits": {
+                "lower": 2e-11,
+                "upper": 1.8e-09,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "dn_width",
+              "unit": "s",
+              "selector": "dn_width",
+              "limits": {
+                "lower": 2e-11,
+                "upper": 1.8e-09,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "overlap",
+              "unit": "s",
+              "selector": "overlap",
+              "limits": {
+                "lower": 2e-11,
+                "upper": 1.8e-09,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "pump_on_current",
+              "unit": "A",
+              "selector": "pump_on_current",
+              "limits": {
+                "lower": 5e-06,
+                "upper": 0.00015,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "current_mismatch",
+              "unit": "%",
+              "selector": "current_mismatch",
+              "limits": {
+                "lower": 0,
+                "upper": 15.0,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "lock_step_abs",
+              "unit": "V",
+              "selector": "lock_step_abs",
+              "limits": {
+                "lower": 0,
+                "upper": 0.005,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

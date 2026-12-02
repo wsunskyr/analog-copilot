@@ -1,0 +1,1021 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "a0757a79fd36c969a1453fcf3c7801c38ea2d0eb8c3dbefcb3ccf54f6d00367c",
+    "name": "LDO_REG",
+    "family": "ldo",
+    "description": "PMOS-pass regulator with a low-common-mode PMOS error amplifier and an inverting gate driver.",
+    "tags": [
+      "feedback",
+      "pmos_pass",
+      "regulator"
+    ],
+    "pins": [
+      {
+        "id": "VIN",
+        "direction": "inout",
+        "role": "power",
+        "net": "VIN",
+        "binding": "connected"
+      },
+      {
+        "id": "VREF",
+        "direction": "input",
+        "role": "reference",
+        "net": "VREF",
+        "binding": "connected"
+      },
+      {
+        "id": "VOUT",
+        "direction": "output",
+        "role": "output",
+        "net": "VOUT",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "COMP",
+      "EA_MIR",
+      "EA_OUT",
+      "EA_SRC",
+      "NB",
+      "PB",
+      "PG",
+      "VFB",
+      "VIN",
+      "VOUT",
+      "VREF",
+      "VSS"
+    ],
+    "devices": [
+      {
+        "id": "C_COMP",
+        "role": "gate_miller_compensation",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "COMP",
+          "MINUS": "PG"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "M_DRV_N",
+        "role": "gate_driver_pulldown",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "PG",
+          "G": "EA_OUT",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_DRV_P",
+        "role": "gate_driver_pullup",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "PG",
+          "G": "EA_OUT",
+          "S": "VIN",
+          "B": "VIN"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_FB",
+        "role": "feedback_input",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "EA_OUT",
+          "G": "VFB",
+          "S": "EA_SRC",
+          "B": "VIN"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOAD_D",
+        "role": "mirror_reference",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "EA_MIR",
+          "G": "EA_MIR",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOAD_O",
+        "role": "mirror_output",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "EA_OUT",
+          "G": "EA_MIR",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_NBIAS",
+        "role": "bias_reference",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NB",
+          "G": "NB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_NMIR",
+        "role": "bias_mirror",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "PB",
+          "G": "NB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PASS",
+        "role": "pass_pmos",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "VOUT",
+          "G": "PG",
+          "S": "VIN",
+          "B": "VIN"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PBIAS",
+        "role": "bias_reference",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "PB",
+          "G": "PB",
+          "S": "VIN",
+          "B": "VIN"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_REF",
+        "role": "reference_input",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "EA_MIR",
+          "G": "VREF",
+          "S": "EA_SRC",
+          "B": "VIN"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_TAIL",
+        "role": "input_pair_bias",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "EA_SRC",
+          "G": "PB",
+          "S": "VIN",
+          "B": "VIN"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "R_BIAS",
+        "role": "bias_resistor",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "VIN",
+          "MINUS": "NB"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_BOT",
+        "role": "divider_lower",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "VFB",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_COMP",
+        "role": "compensation_zero_resistor",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "EA_OUT",
+          "MINUS": "COMP"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_TOP",
+        "role": "divider_upper",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "VOUT",
+          "MINUS": "VFB"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_LEAD",
+        "role": "divider_lead",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "VOUT",
+          "MINUS": "VFB"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "mirror",
+        "members": [
+          "M_LOAD_D",
+          "M_LOAD_O"
+        ],
+        "id": "active_mirror",
+        "ratios": {
+          "M_LOAD_D": "1",
+          "M_LOAD_O": "49/60"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "R_TOP",
+          "R_BOT"
+        ],
+        "id": "divider",
+        "ratios": {
+          "R_TOP": "1",
+          "R_BOT": "1"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_REF",
+          "M_FB"
+        ],
+        "id": "input_pair"
+      },
+      {
+        "kind": "mirror",
+        "members": [
+          "M_NBIAS",
+          "M_NMIR"
+        ],
+        "id": "nmos_bias",
+        "ratios": {
+          "M_NBIAS": "1",
+          "M_NMIR": "1"
+        }
+      },
+      {
+        "kind": "mirror",
+        "members": [
+          "M_PBIAS",
+          "M_TAIL"
+        ],
+        "id": "pmos_bias",
+        "ratios": {
+          "M_PBIAS": "1",
+          "M_TAIL": "1"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "M_PASS": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 40.0,
+        "fingers": 32
+      },
+      "M_REF": {
+        "l_over_min_l": 5.0,
+        "w_over_l": 6.0,
+        "fingers": 2,
+        "ratio_group": "input_pair"
+      },
+      "M_FB": {
+        "l_over_min_l": 5.0,
+        "w_over_l": 6.0,
+        "fingers": 2,
+        "ratio_group": "input_pair"
+      },
+      "M_LOAD_D": {
+        "l_over_min_l": 6.0,
+        "w_over_l": 3.333333333333,
+        "fingers": 1,
+        "ratio_group": "active_mirror"
+      },
+      "M_LOAD_O": {
+        "l_over_min_l": 6.0,
+        "w_over_l": 2.722222222222,
+        "fingers": 1,
+        "ratio_group": "active_mirror"
+      },
+      "M_TAIL": {
+        "l_over_min_l": 6.0,
+        "w_over_l": 6.666666666667,
+        "fingers": 1,
+        "ratio_group": "pmos_bias"
+      },
+      "M_PBIAS": {
+        "l_over_min_l": 6.0,
+        "w_over_l": 6.666666666667,
+        "fingers": 1,
+        "ratio_group": "pmos_bias"
+      },
+      "M_NBIAS": {
+        "l_over_min_l": 6.0,
+        "w_over_l": 2.0,
+        "fingers": 1,
+        "ratio_group": "nmos_bias"
+      },
+      "M_NMIR": {
+        "l_over_min_l": 6.0,
+        "w_over_l": 2.0,
+        "fingers": 1,
+        "ratio_group": "nmos_bias"
+      },
+      "M_DRV_P": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M_DRV_N": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 5.0,
+        "fingers": 1
+      },
+      "R_BIAS": {
+        "l_over_min_l": 305.555555555556,
+        "w_over_l": 0.003272727273,
+        "fingers": 1,
+        "resistance_ohm": 275526.320003
+      },
+      "R_TOP": {
+        "l_over_min_l": 94.444444444444,
+        "w_over_l": 0.010588235294,
+        "fingers": 1,
+        "ratio_group": "divider",
+        "resistance_ohm": 85163.955715
+      },
+      "R_BOT": {
+        "l_over_min_l": 94.444444444444,
+        "w_over_l": 0.010588235294,
+        "fingers": 1,
+        "ratio_group": "divider",
+        "resistance_ohm": 85163.955715
+      },
+      "R_COMP": {
+        "l_over_min_l": 250.0,
+        "w_over_l": 0.004,
+        "fingers": 1,
+        "resistance_ohm": 225430.963951
+      },
+      "C_COMP": {
+        "l_over_min_l": 11.666666666667,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "capacitance_f": 4.899999999999999e-12
+      },
+      "C_LEAD": {
+        "l_over_min_l": 11.666666666666666,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "capacitance_f": 2.4499999999999995e-12
+      },
+      "voltages": {
+        "VREF": {
+          "absolute_v": 0.4
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "ldo_line",
+          "analysis": "DC",
+          "required": true,
+          "tb_id": "ldo_line",
+          "stimuli": {
+            "vin_v": 1.1,
+            "vref": {
+              "absolute_v": 0.4
+            },
+            "nominal_vout_v": 0.8,
+            "load_a": 0.0001,
+            "cout_f": 1e-09,
+            "esr_ohm": 1
+          },
+          "sweep": {
+            "axis": "VIN",
+            "values": [
+              1.0,
+              1.025,
+              1.05,
+              1.075,
+              1.1,
+              1.125,
+              1.15,
+              1.175,
+              1.2
+            ]
+          },
+          "checks": [
+            {
+              "id": "vout_min",
+              "selector": "vout_min",
+              "unit": "V",
+              "limits": {
+                "lower": 0.776,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "vout_max",
+              "selector": "vout_max",
+              "unit": "V",
+              "limits": {
+                "lower": null,
+                "upper": 0.824,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "line_regulation",
+              "selector": "line_regulation",
+              "unit": "mV/V",
+              "limits": {
+                "lower": 0,
+                "upper": 50,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "ldo_load",
+          "analysis": "DC",
+          "required": true,
+          "tb_id": "ldo_load",
+          "stimuli": {
+            "vin_v": 1.1,
+            "vref": {
+              "absolute_v": 0.4
+            },
+            "nominal_vout_v": 0.8,
+            "load_a": 0.0001,
+            "cout_f": 1e-09,
+            "esr_ohm": 1
+          },
+          "sweep": {
+            "axis": "ILOAD",
+            "values": [
+              2.5e-05,
+              5e-05,
+              7.5e-05,
+              0.0001,
+              0.000125,
+              0.00015,
+              0.000175,
+              0.0002
+            ],
+            "cases": [
+              {
+                "vin_v": 1
+              },
+              {
+                "vin_v": 1.1
+              },
+              {
+                "vin_v": 1.2
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "vout_min",
+              "selector": "vout_min",
+              "unit": "V",
+              "limits": {
+                "lower": 0.776,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "vout_max",
+              "selector": "vout_max",
+              "unit": "V",
+              "limits": {
+                "lower": null,
+                "upper": 0.824,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "load_regulation",
+              "selector": "load_regulation",
+              "unit": "mV/mA",
+              "limits": {
+                "lower": 0,
+                "upper": 120,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "ldo_dropout",
+          "analysis": "DC",
+          "required": true,
+          "tb_id": "ldo_dropout",
+          "stimuli": {
+            "vin_v": 1.1,
+            "vref": {
+              "absolute_v": 0.4
+            },
+            "nominal_vout_v": 0.8,
+            "load_a": 0.0001,
+            "cout_f": 1e-09,
+            "esr_ohm": 1,
+            "dropout_fraction": 0.99
+          },
+          "sweep": {
+            "axis": "VIN",
+            "values": [
+              0.7,
+              0.705,
+              0.71,
+              0.715,
+              0.72,
+              0.725,
+              0.73,
+              0.735,
+              0.74,
+              0.745,
+              0.75,
+              0.755,
+              0.76,
+              0.765,
+              0.77,
+              0.775,
+              0.78,
+              0.785,
+              0.79,
+              0.795,
+              0.8,
+              0.805,
+              0.81,
+              0.815,
+              0.82,
+              0.825,
+              0.83,
+              0.835,
+              0.84,
+              0.845,
+              0.85,
+              0.855,
+              0.86,
+              0.865,
+              0.87,
+              0.875,
+              0.88,
+              0.885,
+              0.89,
+              0.895,
+              0.9,
+              0.905,
+              0.91,
+              0.915,
+              0.92,
+              0.925,
+              0.93,
+              0.935,
+              0.94,
+              0.945,
+              0.95,
+              0.955,
+              0.96,
+              0.965,
+              0.97,
+              0.975,
+              0.98,
+              0.985,
+              0.99,
+              0.995,
+              1.0,
+              1.005,
+              1.01,
+              1.015,
+              1.02,
+              1.025,
+              1.03,
+              1.035,
+              1.04,
+              1.045,
+              1.05,
+              1.055,
+              1.06,
+              1.065,
+              1.07,
+              1.075,
+              1.08,
+              1.085,
+              1.09,
+              1.095,
+              1.1,
+              1.105,
+              1.11,
+              1.115,
+              1.12,
+              1.125,
+              1.13,
+              1.135,
+              1.14,
+              1.145,
+              1.15,
+              1.155,
+              1.16,
+              1.165,
+              1.17,
+              1.175,
+              1.18,
+              1.185,
+              1.19,
+              1.195,
+              1.2
+            ]
+          },
+          "checks": [
+            {
+              "id": "dropout",
+              "selector": "dropout",
+              "unit": "V",
+              "limits": {
+                "lower": 0,
+                "upper": 0.2,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "dropout_vin",
+              "selector": "dropout_vin",
+              "unit": "V",
+              "limits": {
+                "lower": null,
+                "upper": 1.0,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "ldo_psrr",
+          "analysis": "AC",
+          "required": true,
+          "tb_id": "ldo_psrr",
+          "stimuli": {
+            "vin_v": 1.1,
+            "vref": {
+              "absolute_v": 0.4
+            },
+            "nominal_vout_v": 0.8,
+            "load_a": 0.0001,
+            "cout_f": 1e-09,
+            "esr_ohm": 1,
+            "start_hz": 100,
+            "stop_hz": 100000000.0,
+            "points_per_decade": 20,
+            "measure_hz": {
+              "psrr_1khz": 1000.0,
+              "psrr_100khz": 100000.0,
+              "psrr_1mhz": 1000000.0
+            }
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "psrr_1khz",
+              "selector": "psrr_1khz",
+              "unit": "dB",
+              "limits": {
+                "lower": 12,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "psrr_100khz",
+              "selector": "psrr_100khz",
+              "unit": "dB",
+              "limits": {
+                "lower": 6,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "psrr_1mhz",
+              "selector": "psrr_1mhz",
+              "unit": "dB",
+              "limits": {
+                "lower": 0,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "ldo_stability",
+          "analysis": "STB",
+          "required": true,
+          "tb_id": "ldo_stability",
+          "stimuli": {
+            "vin_v": 1.1,
+            "vref": {
+              "absolute_v": 0.4
+            },
+            "nominal_vout_v": 0.8,
+            "load_a": 0.0001,
+            "cout_f": 1e-09,
+            "esr_ohm": 1,
+            "start_hz": 10,
+            "stop_hz": 10000000000.0,
+            "points_per_decade": 40
+          },
+          "sweep": {
+            "cases": [
+              {
+                "vin_v": 1.0,
+                "load_a": 0.0002,
+                "cout_f": 5e-10,
+                "esr_ohm": 0.5
+              },
+              {},
+              {
+                "vin_v": 1.2,
+                "load_a": 2.5e-05,
+                "cout_f": 2e-09,
+                "esr_ohm": 2
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "phase_margin",
+              "selector": "phase_margin",
+              "unit": "deg",
+              "limits": {
+                "lower": 45,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "gain_margin",
+              "selector": "gain_margin",
+              "unit": "dB",
+              "limits": {
+                "lower": 6,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "unity_crossing",
+              "selector": "unity_crossing",
+              "unit": "Hz",
+              "limits": {
+                "lower": 10,
+                "upper": 10000000000.0,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "ldo_load_step",
+          "analysis": "Tran",
+          "required": true,
+          "tb_id": "ldo_load_step",
+          "stimuli": {
+            "vin_v": 1.1,
+            "vref": {
+              "absolute_v": 0.4
+            },
+            "nominal_vout_v": 0.8,
+            "cout_f": 1e-09,
+            "esr_ohm": 1,
+            "load_low_a": 2.5e-05,
+            "load_high_a": 0.0002,
+            "rise_at_s": 2e-05,
+            "fall_at_s": 6e-05,
+            "edge_s": 1e-08,
+            "stop_s": 0.0001,
+            "max_step_s": 5e-08,
+            "settle_fraction": 0.01,
+            "final_window_s": 5e-06
+          },
+          "sweep": {
+            "cases": [
+              {
+                "vin_v": 1.0,
+                "cout_f": 5e-10,
+                "esr_ohm": 0.5
+              },
+              {},
+              {
+                "vin_v": 1.2,
+                "cout_f": 2e-09,
+                "esr_ohm": 2
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "undershoot",
+              "selector": "undershoot",
+              "unit": "V",
+              "limits": {
+                "lower": 0,
+                "upper": 0.08,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "overshoot",
+              "selector": "overshoot",
+              "unit": "V",
+              "limits": {
+                "lower": 0,
+                "upper": 0.08,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "rise_settling",
+              "selector": "rise_settling",
+              "unit": "s",
+              "limits": {
+                "lower": 0,
+                "upper": 3e-05,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "fall_settling",
+              "selector": "fall_settling",
+              "unit": "s",
+              "limits": {
+                "lower": 0,
+                "upper": 3e-05,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "rise_final_vout",
+              "selector": "rise_final_vout",
+              "unit": "V",
+              "limits": {
+                "lower": 0.776,
+                "upper": 0.824,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "fall_final_vout",
+              "selector": "fall_final_vout",
+              "unit": "V",
+              "limits": {
+                "lower": 0.776,
+                "upper": 0.824,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

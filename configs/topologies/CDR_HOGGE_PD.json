@@ -1,0 +1,424 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "ace014220b063aad44e118ae0b0dd25fa4b9d356e92095bf298cfaf2c4258c9d",
+    "name": "CDR_HOGGE_PD",
+    "family": "mixed_signal_cdr",
+    "description": "Hogge linear phase detector for clock and data recovery.",
+    "tags": [
+      "cdr",
+      "hogge",
+      "phase_detector"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "DATA",
+        "direction": "input",
+        "role": "data_input",
+        "net": "DATA",
+        "binding": "connected"
+      },
+      {
+        "id": "CLK",
+        "direction": "input",
+        "role": "clock_input",
+        "net": "CLK",
+        "binding": "connected"
+      },
+      {
+        "id": "UP",
+        "direction": "output",
+        "role": "early_phase_pulse",
+        "net": "UP",
+        "binding": "connected"
+      },
+      {
+        "id": "DN",
+        "direction": "output",
+        "role": "late_phase_pulse",
+        "net": "DN",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "VDD",
+      "VSS",
+      "DATA",
+      "CLK",
+      "UP",
+      "DN",
+      "X_E",
+      "X_L",
+      "P_E",
+      "P_L"
+    ],
+    "devices": [
+      {
+        "id": "M_DATA_N",
+        "role": "data_inverter_nmos",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "X_E",
+          "G": "DATA",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_DATA_P",
+        "role": "data_inverter_pmos",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "X_E",
+          "G": "DATA",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_CLOCK_N",
+        "role": "clock_inverter_nmos",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "X_L",
+          "G": "CLK",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_CLOCK_P",
+        "role": "clock_inverter_pmos",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "X_L",
+          "G": "CLK",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_EARLY_N",
+        "role": "early_data_switch",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "P_E",
+          "G": "X_E",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_EARLY_P",
+        "role": "early_data_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "UP",
+          "G": "X_E",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LATE_N",
+        "role": "late_clock_switch",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "P_L",
+          "G": "X_L",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LATE_P",
+        "role": "late_clock_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "DN",
+          "G": "X_L",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_UP_RST",
+        "role": "up_pulse_reset",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "UP",
+          "G": "CLK",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_DN_RST",
+        "role": "down_pulse_reset",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "DN",
+          "G": "DATA",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M_EARLY_N",
+          "M_EARLY_P"
+        ],
+        "id": "cdr_early"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_LATE_N",
+          "M_LATE_P"
+        ],
+        "id": "cdr_late"
+      }
+    ],
+    "normalized_sizes": {
+      "M_DATA_N": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 8.0,
+        "fingers": 1
+      },
+      "M_DATA_P": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 8.0,
+        "fingers": 1
+      },
+      "M_CLOCK_N": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 8.0,
+        "fingers": 1
+      },
+      "M_CLOCK_P": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 8.0,
+        "fingers": 1
+      },
+      "M_EARLY_N": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 8.0,
+        "fingers": 1,
+        "ratio_group": "cdr_early"
+      },
+      "M_EARLY_P": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 8.0,
+        "fingers": 1
+      },
+      "M_LATE_N": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 8.0,
+        "fingers": 1,
+        "ratio_group": "cdr_late"
+      },
+      "M_LATE_P": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 8.0,
+        "fingers": 1
+      },
+      "M_UP_RST": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 8.0,
+        "fingers": 1
+      },
+      "M_DN_RST": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 8.0,
+        "fingers": 1
+      },
+      "voltages": {
+        "logic_high": {
+          "vdd_fraction": 1.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "cdr_phase_sweep",
+          "analysis": "Tran",
+          "required": true,
+          "tb_id": "cdr_phase_sweep",
+          "stimuli": {
+            "data_rate_hz": 1000000000.0,
+            "clock_rate_hz": 1000000000.0
+          },
+          "sweep": {
+            "axis": "PHASE",
+            "values": [
+              -2e-10,
+              -1e-10,
+              0.0,
+              1e-10,
+              2e-10
+            ],
+            "stop_s": 5e-09,
+            "max_step_s": 2e-12
+          },
+          "checks": [
+            {
+              "id": "up_pulse_width_s",
+              "selector": "up_pulse_width_s",
+              "unit": "s",
+              "limits": {
+                "lower": 0.0,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "dn_reference_width_s",
+              "selector": "dn_reference_width_s",
+              "unit": "s",
+              "limits": {
+                "lower": 0.0,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "phase_linearity",
+              "selector": "phase_linearity",
+              "unit": "ratio",
+              "limits": {
+                "lower": 0.95,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "cdr_linearity",
+          "analysis": "Tran",
+          "required": true,
+          "tb_id": "cdr_linearity",
+          "stimuli": {
+            "phase_offset_s": 0.0
+          },
+          "sweep": {
+            "axis": "PHASE",
+            "values": [
+              -2e-10,
+              0.0,
+              2e-10
+            ],
+            "stop_s": 5e-09,
+            "max_step_s": 2e-12
+          },
+          "checks": [
+            {
+              "id": "phase_slope",
+              "selector": "phase_slope",
+              "unit": "s/s",
+              "limits": {
+                "lower": 0.0,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "phase_linearity",
+              "selector": "phase_linearity",
+              "unit": "ratio",
+              "limits": {
+                "lower": 0.95,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

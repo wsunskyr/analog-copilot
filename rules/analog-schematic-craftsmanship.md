@@ -1,0 +1,11 @@
+---
+name: analog-schematic-craftsmanship
+description: Partition large analog blocks hierarchically, place devices cleanly on compact grids, verify PDK CDF parameters and bulk ties, use local_label_nets for cross-zone bias/stimulus lines, and validate schCheck and auCdl parity before publishing.
+patterns: [schematic placement, schematic wiring, schematic layout, signal flow, wire label, local_label_nets, hierarchy, cdf, bulk, schCheck, 原理图摆放, 原理图布线, 原理图连线, 原理图美化, 原理图整理, 层次化拆分, 原理图网格, 信号流, 碎标签, 体端]
+---
+
+Read each PDK master's legal CDF parameters (`w`/`fw`/`fingers`/`m`, `aryX`/`aryY`, resistor segments) from `analog-copilot://pdk/<pdk>` and load `schematic-layout-craftsmanship` before authoring. Partition circuits larger than roughly 12–15 devices hierarchically into functional sub-cells (such as `bias_gen` and amplifier `core`) rather than crowding everything onto one flat sheet. Arrange inputs, gain stages, and outputs left-to-right along the signal path on compact consecutive `row`/`col` grids (never double row indices or leave multi-column voids to dodge labels), mirror differential branches, align stacked series paths, and declare `placement_groups` in `virtuoso_schematic_draw`. Explicitly connect every 4-terminal bulk (`B`) pin to its intended well or substrate rail (`VSS` for NMOS, `VDD` or dedicated local well for PMOS).
+
+Draw continuous upper supply and lower ground rails and keep primary analog/RF signal paths physically continuous with orthogonal wires and unambiguous T-junctions (avoiding floating tails or 4-way wire crossings). For high-fanout or cross-zone bias, clock, and testbench stimulus nets that would otherwise weave spiderwebs across the schematic, use `wire_policy.local_label_nets` so every terminal receives a clean short labeled stub instead of long cross-sheet detours. Keep `analogLib` ideal sources and loads strictly inside `<dut>_tb` and use physical foundry masters inside the DUT; never hide, resize, or alter native PDK symbol text or CDF.
+
+Before advancing past the schematic stage, verify `schCheck` reports 0 errors and 0 warnings, confirm symbol-to-schematic port parity (names, directions, order), verify visual readability and aspect ratio, and inspect the published `auCdl` netlist from the exact same saved revision.

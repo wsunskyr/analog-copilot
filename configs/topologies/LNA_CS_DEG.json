@@ -1,0 +1,453 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "f69a71debe218149b6c7a67d4b05ec3ee3ef5f94d20c8a2bc45ffda76f889d4c",
+    "name": "LNA_CS_DEG",
+    "family": "rf_lna",
+    "description": "Inductively source-degenerated narrowband cascode common-source LNA with finite-Q tank and degeneration.",
+    "tags": [
+      "cascode",
+      "finite_q",
+      "inductive_degeneration",
+      "lna",
+      "rf"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "IN",
+        "direction": "input",
+        "role": "rf_input",
+        "net": "IN",
+        "binding": "connected"
+      },
+      {
+        "id": "OUT",
+        "direction": "output",
+        "role": "rf_output",
+        "net": "OUT",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "BIAS",
+      "DEG",
+      "GATE",
+      "IN",
+      "OUT",
+      "TAIL",
+      "TANKN",
+      "TANKP",
+      "VDD",
+      "VSS"
+    ],
+    "devices": [
+      {
+        "id": "M_IN",
+        "role": "common_source_input",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "GATE",
+          "S": "DEG",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_CAS",
+        "role": "cascode",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "TANKP",
+          "G": "BIAS",
+          "S": "OUT",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_TAIL",
+        "role": "source_bias",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "DEG",
+          "G": "BIAS",
+          "S": "TAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BIAS_N",
+        "role": "bias_diode",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BIAS",
+          "G": "BIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOAD",
+        "role": "tank_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "TANKP",
+          "G": "BIAS",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BIAS_P",
+        "role": "bias_mirror",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BIAS",
+          "G": "BIAS",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "R_GATE",
+        "role": "gate_bias",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "GATE",
+          "MINUS": "BIAS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_IN",
+        "role": "input_coupling",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "IN",
+          "MINUS": "GATE"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "L_TANK",
+        "role": "finite_q_tank",
+        "device_kind": "inductor",
+        "terminals": {
+          "PLUS": "TANKP",
+          "MINUS": "TANKN"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_TANK_ESR",
+        "role": "tank_series_loss",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "TANKN",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_TANK",
+        "role": "tank_capacitance",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "TANKN",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "L_DEG",
+        "role": "finite_q_degeneration",
+        "device_kind": "inductor",
+        "terminals": {
+          "PLUS": "DEG",
+          "MINUS": "TAIL"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_DEG_ESR",
+        "role": "degeneration_series_loss",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "TAIL",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "mirror",
+        "members": [
+          "M_BIAS_N",
+          "M_TAIL"
+        ],
+        "id": "n_bias",
+        "ratios": {
+          "M_BIAS_N": "1",
+          "M_TAIL": "1"
+        }
+      },
+      {
+        "kind": "mirror",
+        "members": [
+          "M_BIAS_P",
+          "M_LOAD"
+        ],
+        "id": "p_bias",
+        "ratios": {
+          "M_BIAS_P": "1",
+          "M_LOAD": "1"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "L_TANK",
+          "L_DEG"
+        ],
+        "id": "inductor_contract",
+        "ratios": {
+          "L_TANK": "1",
+          "L_DEG": "1"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "M_IN": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 100.0,
+        "fingers": 1
+      },
+      "M_CAS": {
+        "l_over_min_l": 3.0,
+        "w_over_l": 60.0,
+        "fingers": 1
+      },
+      "M_TAIL": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 6.0,
+        "fingers": 1,
+        "ratio_group": "n_bias"
+      },
+      "M_BIAS_N": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 6.0,
+        "fingers": 1,
+        "ratio_group": "n_bias"
+      },
+      "M_LOAD": {
+        "l_over_min_l": 3.0,
+        "w_over_l": 10.0,
+        "fingers": 1,
+        "ratio_group": "p_bias"
+      },
+      "M_BIAS_P": {
+        "l_over_min_l": 3.0,
+        "w_over_l": 6.0,
+        "fingers": 1,
+        "ratio_group": "p_bias"
+      },
+      "R_GATE": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "resistance_ohm": 1000000.0
+      },
+      "C_IN": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "capacitance_f": 2e-12
+      },
+      "L_TANK": {
+        "fingers": 1,
+        "inductance_h": 4e-09
+      },
+      "R_TANK_ESR": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "resistance_ohm": 2.5
+      },
+      "C_TANK": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "capacitance_f": 1.5e-12
+      },
+      "L_DEG": {
+        "fingers": 1,
+        "inductance_h": 8e-10
+      },
+      "R_DEG_ESR": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "resistance_ohm": 1.0
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "lna_ac",
+          "analysis": "AC",
+          "required": true,
+          "tb_id": "lna_ac",
+          "stimuli": {
+            "f0_hz": 2400000000.0,
+            "start_hz": 1000000000.0,
+            "stop_hz": 4000000000.0,
+            "points_per_decade": 20,
+            "source_ohm": 50,
+            "load_ohm": 50,
+            "idd_max_a": 0.01,
+            "noise_figure_max_db": 3.5
+          },
+          "sweep": {
+            "cases": [
+              {}
+            ]
+          },
+          "checks": [
+            {
+              "id": "s11_db",
+              "selector": "s11_db",
+              "unit": "dB",
+              "limits": {
+                "lower": null,
+                "upper": 0,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "gain_db",
+              "selector": "gain_db",
+              "unit": "dB",
+              "limits": {
+                "lower": -100,
+                "upper": 100,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "noise_figure_db",
+              "selector": "noise_figure_db",
+              "unit": "dB",
+              "limits": {
+                "lower": null,
+                "upper": 20,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "idd_a",
+              "selector": "idd_a",
+              "unit": "A",
+              "limits": {
+                "lower": null,
+                "upper": 0.01,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "q_tank",
+              "selector": "q_tank",
+              "unit": "1",
+              "limits": {
+                "lower": 0,
+                "upper": 10000.0,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

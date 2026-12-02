@@ -1,0 +1,548 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "69a4c0cc6230755e11cca0a2a1d9cf81f1b042ff8c5b345c74ec280d4d04a9ed",
+    "name": "FILT_ACTIVE_RC",
+    "family": "active_rc_filter",
+    "description": "Unity-gain Sallen-Key low-pass. Two series poly resistors and the 2:1 feedback/shunt capacitor ratio set a Butterworth pole pair. A Miller-compensated two-stage CMOS op amp buffers the second RC node.",
+    "tags": [
+      "active_rc",
+      "butterworth",
+      "low_pass",
+      "sallen_key"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "IN",
+        "direction": "input",
+        "role": "analog_input",
+        "net": "IN",
+        "binding": "connected"
+      },
+      {
+        "id": "IBIAS",
+        "direction": "input",
+        "role": "bias_current",
+        "net": "IBIAS",
+        "binding": "connected"
+      },
+      {
+        "id": "OUT",
+        "direction": "output",
+        "role": "lowpass_output",
+        "net": "OUT",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "CMILL",
+      "IBIAS",
+      "IN",
+      "MIR",
+      "OUT",
+      "PLUS",
+      "RC1",
+      "TAIL",
+      "VDD",
+      "VSS",
+      "Z"
+    ],
+    "devices": [
+      {
+        "id": "R1",
+        "role": "input_resistor",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "IN",
+          "MINUS": "RC1"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R2",
+        "role": "second_resistor",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "RC1",
+          "MINUS": "PLUS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_F",
+        "role": "sallen_key_feedback",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "RC1",
+          "MINUS": "OUT"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_G",
+        "role": "sallen_key_shunt",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "PLUS",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "M_REF",
+        "role": "diode_bias",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "IBIAS",
+          "G": "IBIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_TAIL",
+        "role": "tail_source",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "TAIL",
+          "G": "IBIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_OUT_SINK",
+        "role": "output_bias",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "IBIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PLUS",
+        "role": "noninverting_input",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "Z",
+          "G": "PLUS",
+          "S": "TAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_MINUS",
+        "role": "inverting_input",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "MIR",
+          "G": "OUT",
+          "S": "TAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOAD_D",
+        "role": "mirror_diode",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "MIR",
+          "G": "MIR",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOAD_O",
+        "role": "mirror_output",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "Z",
+          "G": "MIR",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_GAIN",
+        "role": "second_stage_common_source",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "Z",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "C_M",
+        "role": "miller_compensation",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "Z",
+          "MINUS": "CMILL"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_Z",
+        "role": "miller_zero_resistor",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "CMILL",
+          "MINUS": "OUT"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "match",
+        "members": [
+          "R1",
+          "R2"
+        ],
+        "id": "frequency_resistors",
+        "ratios": {
+          "R1": "1",
+          "R2": "1"
+        }
+      },
+      {
+        "kind": "ratio",
+        "members": [
+          "C_G",
+          "C_F"
+        ],
+        "id": "frequency_caps",
+        "ratios": {
+          "C_G": "1",
+          "C_F": "2"
+        }
+      },
+      {
+        "kind": "match",
+        "members": [
+          "M_PLUS",
+          "M_MINUS"
+        ],
+        "id": "input_pair",
+        "ratios": {
+          "M_PLUS": "1",
+          "M_MINUS": "1"
+        }
+      },
+      {
+        "kind": "mirror",
+        "members": [
+          "M_LOAD_D",
+          "M_LOAD_O"
+        ],
+        "id": "active_mirror",
+        "ratios": {
+          "M_LOAD_D": "1",
+          "M_LOAD_O": "1"
+        }
+      },
+      {
+        "kind": "mirror",
+        "members": [
+          "M_REF",
+          "M_TAIL",
+          "M_OUT_SINK"
+        ],
+        "id": "bias_mirror",
+        "ratios": {
+          "M_REF": "1",
+          "M_TAIL": "1",
+          "M_OUT_SINK": "6"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "R1": {
+        "fingers": 1,
+        "resistance_ohm": 90000.0,
+        "ratio_group": "frequency_resistors"
+      },
+      "R2": {
+        "fingers": 1,
+        "resistance_ohm": 90000.0,
+        "ratio_group": "frequency_resistors"
+      },
+      "C_F": {
+        "fingers": 1,
+        "capacitance_f": 4e-12,
+        "ratio_group": "frequency_caps"
+      },
+      "C_G": {
+        "fingers": 1,
+        "capacitance_f": 2e-12,
+        "ratio_group": "frequency_caps"
+      },
+      "M_REF": {
+        "fingers": 1,
+        "l_over_min_l": 8.0,
+        "w_over_l": 8.333333333333,
+        "ratio_group": "bias_mirror"
+      },
+      "M_TAIL": {
+        "fingers": 1,
+        "l_over_min_l": 8.0,
+        "w_over_l": 8.333333333333,
+        "ratio_group": "bias_mirror"
+      },
+      "M_OUT_SINK": {
+        "fingers": 6,
+        "l_over_min_l": 8.0,
+        "w_over_l": 50.0,
+        "ratio_group": "bias_mirror"
+      },
+      "M_PLUS": {
+        "fingers": 2,
+        "l_over_min_l": 6.0,
+        "w_over_l": 22.222222222222,
+        "ratio_group": "input_pair"
+      },
+      "M_MINUS": {
+        "fingers": 2,
+        "l_over_min_l": 6.0,
+        "w_over_l": 22.222222222222,
+        "ratio_group": "input_pair"
+      },
+      "M_LOAD_D": {
+        "fingers": 1,
+        "l_over_min_l": 8.0,
+        "w_over_l": 8.333333333333,
+        "ratio_group": "active_mirror"
+      },
+      "M_LOAD_O": {
+        "fingers": 1,
+        "l_over_min_l": 8.0,
+        "w_over_l": 8.333333333333,
+        "ratio_group": "active_mirror"
+      },
+      "M_GAIN": {
+        "fingers": 8,
+        "l_over_min_l": 6.0,
+        "w_over_l": 88.888888888889
+      },
+      "C_M": {
+        "fingers": 1,
+        "capacitance_f": 4.5e-13
+      },
+      "R_Z": {
+        "fingers": 1,
+        "resistance_ohm": 1350.0
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        },
+        "VCM": {
+          "vdd_fraction": 0.65
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "rc_response",
+          "analysis": "AC",
+          "tb_id": "rc_response",
+          "required": true,
+          "stimuli": {
+            "common_mode_fraction": 0.65,
+            "bias_a": 1e-05,
+            "start_hz": 1000.0,
+            "stop_hz": 1000000000.0,
+            "points_per_decade": 40,
+            "nominal_cutoff_hz": 625220
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "passband_gain_db",
+              "unit": "dB",
+              "limits": {
+                "lower": -0.6,
+                "upper": 0.6,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "passband_gain_db"
+            },
+            {
+              "id": "passband_flatness_db",
+              "unit": "dB",
+              "limits": {
+                "lower": 0,
+                "upper": 0.45,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "passband_flatness_db"
+            },
+            {
+              "id": "cutoff_hz",
+              "unit": "Hz",
+              "limits": {
+                "lower": 480000.0,
+                "upper": 780000.0,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "cutoff_hz"
+            },
+            {
+              "id": "rolloff_db_dec",
+              "unit": "dB/dec",
+              "limits": {
+                "lower": 36,
+                "upper": 44,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "rolloff_db_dec"
+            }
+          ]
+        },
+        {
+          "id": "rc_large_sine",
+          "analysis": "Tran",
+          "tb_id": "rc_large_sine",
+          "required": true,
+          "stimuli": {
+            "common_mode_fraction": 0.65,
+            "bias_a": 1e-05,
+            "amplitude_v": 0.15,
+            "sine_hz": 40000.0,
+            "warmup_cycles": 3,
+            "tone_cycles": 3,
+            "samples": 384,
+            "max_step_s": 8e-08
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "fundamental_gain",
+              "unit": "V/V",
+              "limits": {
+                "lower": 0.94,
+                "upper": 1.06,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "fundamental_gain"
+            },
+            {
+              "id": "output_vpp",
+              "unit": "V",
+              "limits": {
+                "lower": 0.28,
+                "upper": 0.32,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "output_vpp"
+            },
+            {
+              "id": "thd_db",
+              "unit": "dB",
+              "limits": {
+                "lower": null,
+                "upper": -55,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "thd_db"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

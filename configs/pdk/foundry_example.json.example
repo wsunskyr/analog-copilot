@@ -1,0 +1,349 @@
+{
+  "schema_version": 2,
+  "profile_version": 2,
+  "pdk_id": "foundry_example",
+  "oa_tech_lib": "example_cmos65",
+  "oa_library": "example_cmos65",
+  "oa_library_path": "/opt/pdk/example_cmos65/oa/example_cmos65",
+  "oa": {
+    "library_path": "/opt/pdk/example_cmos65/oa/example_cmos65",
+    "techfile_path": "/opt/pdk/example_cmos65/oa/example_cmos65/tech.db"
+  },
+  "cds_lib_path": "/opt/pdk/example_cmos65/cds.lib",
+  "cds_lib_requires_explicit_define": false,
+  "cds_lib_extra_defines": [],
+  "default_metal_stack": "1P6M_EXAMPLE",
+  "supported_stacks": [
+    "1P6M_EXAMPLE"
+  ],
+  "layermap": "/opt/pdk/example_cmos65/oa/example_cmos65/example_cmos65.layermap",
+  "pin_layers": {
+    "M1/pin": [31, 1],
+    "M2/pin": [32, 1],
+    "M3/pin": [33, 1],
+    "M4/pin": [34, 1],
+    "M5/pin": [35, 1],
+    "M6/pin": [36, 1]
+  },
+  "routing_layers": {
+    "M1/drawing": [31, 0],
+    "M2/drawing": [32, 0],
+    "M3/drawing": [33, 0],
+    "M4/drawing": [34, 0],
+    "M5/drawing": [35, 0],
+    "M6/drawing": [36, 0]
+  },
+  "supply_rails": {
+    "1.2V": {
+      "nominal_v": 1.2,
+      "min_v": 1.08,
+      "max_v": 1.32,
+      "net": "VDD",
+      "domains": ["core_1v2", "analog_1v2"]
+    },
+    "2.5V": {
+      "nominal_v": 2.5,
+      "min_v": 2.25,
+      "max_v": 2.75,
+      "net": "VDDIO",
+      "domains": ["io_2v5"]
+    }
+  },
+  "device_targets": {
+    "vdd_nominal_v": 1.2,
+    "vdd_min_v": 1.08,
+    "vdd_max_v": 1.32,
+    "source": "Synthetic sanitized example PDK profile template. Copy to ~/.analog-copilot/pdk/<your_pdk>.json and replace paths, layers, models, and decks with your local PDK.",
+    "roles": {
+      "nmos": {
+        "master": "example_cmos65/nmos_1v2",
+        "min_l_m": 6.5e-08,
+        "min_w_m": 1.5e-07,
+        "l_grid_m": 5e-09,
+        "w_grid_m": 5e-09,
+        "max_l_m": 0.0001,
+        "max_w_m": 0.001,
+        "max_fingers": 128
+      },
+      "pmos": {
+        "master": "example_cmos65/pmos_1v2",
+        "min_l_m": 6.5e-08,
+        "min_w_m": 1.5e-07,
+        "l_grid_m": 5e-09,
+        "w_grid_m": 5e-09,
+        "max_l_m": 0.0001,
+        "max_w_m": 0.001,
+        "max_fingers": 128
+      },
+      "resistor": {
+        "master": "example_cmos65/res_poly",
+        "min_r_ohm": 50.0,
+        "max_r_ohm": 1000000.0
+      },
+      "mim": {
+        "master": "example_cmos65/cap_mim",
+        "min_c_f": 1e-14,
+        "max_c_f": 1e-10
+      },
+      "pnp": {
+        "master": "example_cmos65/pnp_vert",
+        "min_area_m2": 4e-12,
+        "max_area_m2": 1e-09
+      }
+    }
+  },
+  "device_catalog": {
+    "mos": {
+      "nmos_1v2": {
+        "master": "example_cmos65/nmos_1v2",
+        "family": "nmos",
+        "voltage_domain": "1.2V",
+        "model_name": "nmos_1v2",
+        "aliases": ["nch_example", "nfet_1v2"]
+      },
+      "pmos_1v2": {
+        "master": "example_cmos65/pmos_1v2",
+        "family": "pmos",
+        "voltage_domain": "1.2V",
+        "model_name": "pmos_1v2",
+        "aliases": ["pch_example", "pfet_1v2"]
+      },
+      "nmos_1v2_mc": {
+        "master": "example_cmos65/nmos_1v2_mc",
+        "family": "nmos",
+        "voltage_domain": "1.2V",
+        "model_name": "nmos_1v2_mc"
+      },
+      "pmos_1v2_mc": {
+        "master": "example_cmos65/pmos_1v2_mc",
+        "family": "pmos",
+        "voltage_domain": "1.2V",
+        "model_name": "pmos_1v2_mc"
+      }
+    },
+    "resistors": {
+      "res_poly": {
+        "master": "example_cmos65/res_poly",
+        "family": "resistor",
+        "model_name": "res_poly"
+      }
+    },
+    "capacitors": {
+      "cap_mim": {
+        "master": "example_cmos65/cap_mim",
+        "family": "capacitor",
+        "model_name": "cap_mim"
+      }
+    },
+    "bjts": {
+      "pnp_vert": {
+        "master": "example_cmos65/pnp_vert",
+        "family": "pnp",
+        "model_name": "pnp_vert"
+      }
+    }
+  },
+  "spectre": {
+    "model_file": "/opt/pdk/example_cmos65/models/spectre/models.scs",
+    "default_section": "tt",
+    "sections": ["tt", "ss", "ff", "sf", "fs", "mc"],
+    "corners": {
+      "tt": "tt",
+      "ss": "ss",
+      "ff": "ff",
+      "sf": "sf",
+      "fs": "fs",
+      "mc": "mc"
+    },
+    "rc_corners": {
+      "typical": {
+        "1P6M_EXAMPLE": {
+          "xrc_rules": "/opt/pdk/example_cmos65/calibre/pex/example_pex.rules"
+        }
+      }
+    },
+    "corner_includes": {
+      "tt": {
+        "logical_corner": "tt",
+        "includes": [
+          {
+            "model_file": "/opt/pdk/example_cmos65/models/spectre/models.scs",
+            "section": "tt"
+          }
+        ],
+        "sections": ["tt"]
+      },
+      "ss": {
+        "logical_corner": "ss",
+        "includes": [
+          {
+            "model_file": "/opt/pdk/example_cmos65/models/spectre/models.scs",
+            "section": "ss"
+          }
+        ],
+        "sections": ["ss"]
+      },
+      "ff": {
+        "logical_corner": "ff",
+        "includes": [
+          {
+            "model_file": "/opt/pdk/example_cmos65/models/spectre/models.scs",
+            "section": "ff"
+          }
+        ],
+        "sections": ["ff"]
+      },
+      "sf": {
+        "logical_corner": "sf",
+        "includes": [
+          {
+            "model_file": "/opt/pdk/example_cmos65/models/spectre/models.scs",
+            "section": "sf"
+          }
+        ],
+        "sections": ["sf"]
+      },
+      "fs": {
+        "logical_corner": "fs",
+        "includes": [
+          {
+            "model_file": "/opt/pdk/example_cmos65/models/spectre/models.scs",
+            "section": "fs"
+          }
+        ],
+        "sections": ["fs"]
+      },
+      "mc": {
+        "logical_corner": "mc",
+        "includes": [
+          {
+            "model_file": "/opt/pdk/example_cmos65/models/spectre/models.scs",
+            "section": "mc"
+          }
+        ],
+        "sections": ["mc"]
+      }
+    },
+    "include_style": "single_file",
+    "ahdl_includes": []
+  },
+  "pv": {
+    "drc": {
+      "deck": "/opt/pdk/example_cmos65/calibre/drc/example_drc.svrf",
+      "aux_dir": "/opt/pdk/example_cmos65/calibre/drc",
+      "aux_files": [],
+      "extra_aux": [],
+      "required_aux": [],
+      "tvf": false,
+      "deck_version": "example-1.0",
+      "block_mode_undefines": [],
+      "block_mode_defines": [],
+      "virtual_connect_colon": null
+    },
+    "lvs": {
+      "deck": "/opt/pdk/example_cmos65/calibre/lvs/example_lvs.svrf",
+      "aux_dir": "/opt/pdk/example_cmos65/calibre/lvs",
+      "aux_files": [],
+      "extra_aux": [],
+      "required_aux": [],
+      "tvf": false,
+      "deck_version": "example-1.0",
+      "block_mode_undefines": [],
+      "block_mode_defines": [],
+      "virtual_connect_colon": "NO"
+    },
+    "pex": {
+      "deck": "/opt/pdk/example_cmos65/calibre/pex/example_pex.rules",
+      "aux_dir": "/opt/pdk/example_cmos65/calibre/pex",
+      "aux_files": [],
+      "extra_aux": [],
+      "required_aux": [],
+      "tvf": false,
+      "deck_version": "example-1.0",
+      "block_mode_undefines": [],
+      "block_mode_defines": [],
+      "virtual_connect_colon": null
+    },
+    "availability": {
+      "1P6M_EXAMPLE": {
+        "drc": "staged",
+        "lvs": "staged",
+        "pex": "staged"
+      }
+    }
+  },
+  "dspf": null,
+  "cdf": {
+    "grid_unit": "um",
+    "width_mode": "per_finger",
+    "length_unit": "um",
+    "width_unit": "um",
+    "fingers_param": "fingers",
+    "mos_multiplier_param": "m",
+    "netlist_multiplier_attr": "m",
+    "netlist_multiplier_name": "M",
+    "lvs_multiplier_name": "M",
+    "finger_width_param": "w",
+    "total_width_param": "w_total_m",
+    "mos": {
+      "width": "w",
+      "length": "l",
+      "fingers": "fingers",
+      "multiplier": "m",
+      "readback": ["w", "l", "fingers", "m"],
+      "netlist_fields": ["w", "l", "nf", "m"],
+      "masters": [
+        "example_cmos65/nmos_1v2",
+        "example_cmos65/pmos_1v2",
+        "example_cmos65/nmos_1v2_mc",
+        "example_cmos65/pmos_1v2_mc"
+      ]
+    },
+    "rf_mos": null,
+    "devices": {
+      "example_cmos65/nmos_1v2": {"family": "mos"},
+      "example_cmos65/pmos_1v2": {"family": "mos"},
+      "example_cmos65/nmos_1v2_mc": {"family": "mos"},
+      "example_cmos65/pmos_1v2_mc": {"family": "mos"},
+      "example_cmos65/res_poly": {
+        "family": "resistor",
+        "parameters": {"w": ["w"], "l": ["l"], "m": ["m"]}
+      },
+      "example_cmos65/cap_mim": {
+        "family": "capacitor",
+        "parameters": {"w": ["w"], "l": ["l"], "m": ["m"]}
+      },
+      "analogLib/cap": {
+        "family": "capacitor",
+        "parameters": {"c": ["c"]}
+      },
+      "analogLib/res": {
+        "family": "resistor",
+        "parameters": {"r": ["r"]}
+      }
+    }
+  },
+  "pin_strategy": {
+    "kind": "pin_purpose",
+    "pin_purpose": "M1/pin",
+    "layers": {
+      "M1/pin": [31, 1],
+      "M2/pin": [32, 1],
+      "M3/pin": [33, 1],
+      "M4/pin": [34, 1],
+      "M5/pin": [35, 1],
+      "M6/pin": [36, 1]
+    }
+  },
+  "calibre": {
+    "drc_deck": "/opt/pdk/example_cmos65/calibre/drc/example_drc.svrf",
+    "lvs_deck": "/opt/pdk/example_cmos65/calibre/lvs/example_lvs.svrf",
+    "pex_engine": "calibre_xrc",
+    "xrc_rule_layout": {
+      "kind": "single_rules",
+      "rules": "/opt/pdk/example_cmos65/calibre/pex/example_pex.rules"
+    },
+    "drc_deck_format": "SVRF",
+    "lvs_deck_format": "SVRF"
+  }
+}

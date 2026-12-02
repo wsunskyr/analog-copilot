@@ -1,0 +1,507 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "25e35f99d1c96f348fceff010f1708aad2c4cc60f3cd1b027740ad51b7d146a9",
+    "name": "MIXER_GILBERT",
+    "family": "active_gilbert_mixer",
+    "description": "Differential NMOS RF transconductors feed a cross-wired four-device LO commutating quad and matched poly loads. The common RF tail is mirrored from an on-chip resistor reference.",
+    "tags": [
+      "double_balanced",
+      "gilbert",
+      "mixer",
+      "rf"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "RFP",
+        "direction": "input",
+        "role": "rf_input",
+        "net": "RFP",
+        "binding": "connected"
+      },
+      {
+        "id": "RFN",
+        "direction": "input",
+        "role": "rf_input",
+        "net": "RFN",
+        "binding": "connected"
+      },
+      {
+        "id": "LOP",
+        "direction": "input",
+        "role": "lo_input",
+        "net": "LOP",
+        "binding": "connected"
+      },
+      {
+        "id": "LON",
+        "direction": "input",
+        "role": "lo_input",
+        "net": "LON",
+        "binding": "connected"
+      },
+      {
+        "id": "IFP",
+        "direction": "output",
+        "role": "if_output",
+        "net": "IFP",
+        "binding": "connected"
+      },
+      {
+        "id": "IFN",
+        "direction": "output",
+        "role": "if_output",
+        "net": "IFN",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "IFN",
+      "IFP",
+      "LON",
+      "LOP",
+      "NB",
+      "RFN",
+      "RFP",
+      "TAIL",
+      "VDD",
+      "VSS",
+      "XN",
+      "XP"
+    ],
+    "devices": [
+      {
+        "id": "R_BIAS",
+        "role": "bias_reference",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "VDD",
+          "MINUS": "NB"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "M_BREF",
+        "role": "bias_reference",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NB",
+          "G": "NB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_TAIL",
+        "role": "rf_tail",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "TAIL",
+          "G": "NB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_RFP",
+        "role": "rf_transconductor",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "XP",
+          "G": "RFP",
+          "S": "TAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOPP",
+        "role": "lo_switch",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "IFP",
+          "G": "LOP",
+          "S": "XP",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOPN",
+        "role": "lo_switch",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "IFN",
+          "G": "LON",
+          "S": "XP",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "R_LOADP",
+        "role": "if_load",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "VDD",
+          "MINUS": "IFP"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "M_RFN",
+        "role": "rf_transconductor",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "XN",
+          "G": "RFN",
+          "S": "TAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LONP",
+        "role": "lo_switch",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "IFN",
+          "G": "LOP",
+          "S": "XN",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LONN",
+        "role": "lo_switch",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "IFP",
+          "G": "LON",
+          "S": "XN",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "R_LOADN",
+        "role": "if_load",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "VDD",
+          "MINUS": "IFN"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M_RFP",
+          "M_RFN"
+        ],
+        "id": "rf_pair"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_LOPP",
+          "M_LOPN",
+          "M_LONP",
+          "M_LONN"
+        ],
+        "id": "lo_quad"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "R_LOADP",
+          "R_LOADN"
+        ],
+        "id": "if_loads"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_BREF",
+          "M_TAIL"
+        ],
+        "id": "tail_mirror"
+      }
+    ],
+    "normalized_sizes": {
+      "R_BIAS": {
+        "resistance_ohm": 13530.0,
+        "l_over_min_l": 15.0,
+        "w_over_l": 0.0666666667,
+        "fingers": 1
+      },
+      "M_BREF": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 5.0,
+        "fingers": 1,
+        "ratio_group": "tail_mirror"
+      },
+      "M_TAIL": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 5.0,
+        "fingers": 1,
+        "ratio_group": "tail_mirror"
+      },
+      "M_RFP": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 40.0,
+        "fingers": 1,
+        "ratio_group": "rf_pair"
+      },
+      "M_LOPP": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 40.0,
+        "fingers": 1,
+        "ratio_group": "lo_quad"
+      },
+      "M_LOPN": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 40.0,
+        "fingers": 1,
+        "ratio_group": "lo_quad"
+      },
+      "R_LOADP": {
+        "resistance_ohm": 5011.111111,
+        "l_over_min_l": 5.5555555556,
+        "w_over_l": 0.18,
+        "fingers": 1,
+        "ratio_group": "if_loads"
+      },
+      "M_RFN": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 40.0,
+        "fingers": 1,
+        "ratio_group": "rf_pair"
+      },
+      "M_LONP": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 40.0,
+        "fingers": 1,
+        "ratio_group": "lo_quad"
+      },
+      "M_LONN": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 40.0,
+        "fingers": 1,
+        "ratio_group": "lo_quad"
+      },
+      "R_LOADN": {
+        "resistance_ohm": 5011.111111,
+        "l_over_min_l": 5.5555555556,
+        "w_over_l": 0.18,
+        "fingers": 1,
+        "ratio_group": "if_loads"
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "gilbert_bias",
+          "tb_id": "gilbert_bias",
+          "analysis": "DC",
+          "required": true,
+          "stimuli": {
+            "vdd": {
+              "vdd_fraction": 1.0
+            },
+            "rf_cm_v": 0.55,
+            "lo_cm_v": 0.76,
+            "load_f": 3e-14
+          },
+          "sweep": {
+            "axis": "RF_CM",
+            "values": [
+              0.54,
+              0.55,
+              0.56
+            ],
+            "voltage_mode": "absolute_v"
+          },
+          "checks": [
+            {
+              "id": "tail_current",
+              "unit": "A",
+              "selector": "tail_current",
+              "limits": {
+                "lower": 5e-06,
+                "upper": 0.00016,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "if_common",
+              "unit": "V",
+              "selector": "if_common",
+              "limits": {
+                "lower": 0.47,
+                "upper": 0.985,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "dc_imbalance",
+              "unit": "V",
+              "selector": "dc_imbalance",
+              "limits": {
+                "lower": 0,
+                "upper": 0.02,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "rf_vds_min",
+              "unit": "V",
+              "selector": "rf_vds_min",
+              "limits": {
+                "lower": 0.065,
+                "upper": 0.6,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "gilbert_conversion",
+          "tb_id": "gilbert_conversion",
+          "analysis": "Tran",
+          "required": true,
+          "stimuli": {
+            "vdd": {
+              "vdd_fraction": 1.0
+            },
+            "rf_cm_v": 0.55,
+            "lo_cm_v": 0.76,
+            "load_f": 3e-14,
+            "rf_hz": 1050000000.0,
+            "lo_hz": 1000000000.0,
+            "rf_peak_v": 0.01,
+            "lo_peak_v": 0.42,
+            "steady_s": 2e-08,
+            "stop_s": 6e-08,
+            "max_step_s": 5e-12,
+            "detection_floor_v": 1e-06
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "cg_db",
+              "unit": "dB",
+              "selector": "cg_db",
+              "limits": {
+                "lower": 0,
+                "upper": 25,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "lo_suppression_db",
+              "unit": "dB",
+              "selector": "lo_suppression_db",
+              "limits": {
+                "lower": 35,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "if_diff_vpp",
+              "unit": "V",
+              "selector": "if_diff_vpp",
+              "limits": {
+                "lower": 0.018,
+                "upper": 0.38,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

@@ -1,0 +1,534 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "539c113cde79e0ddcef60f6cb9c0f28c2a549144b9af42096a41d45dcce8c8e6",
+    "name": "OSC_RELAX_RC",
+    "family": "rc_relaxation_oscillator",
+    "description": "The buffered comparator alternately charges and discharges one MIM timing capacitor through a poly resistor. Three equal resistors set the rising and falling thresholds near two-thirds and one-third of the supply.",
+    "tags": [
+      "clock",
+      "oscillator",
+      "rc_relaxation",
+      "self_start"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "OUT",
+        "direction": "output",
+        "role": "clock_output",
+        "net": "OUT",
+        "binding": "connected"
+      },
+      {
+        "id": "VC",
+        "direction": "output",
+        "role": "timing_capacitor",
+        "net": "VC",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "MIR",
+      "NB",
+      "OB",
+      "OUT",
+      "TAIL",
+      "TH",
+      "VC",
+      "VDD",
+      "VSS",
+      "X"
+    ],
+    "devices": [
+      {
+        "id": "R_BIAS",
+        "role": "bias_reference",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "VDD",
+          "MINUS": "NB"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "M_BREF",
+        "role": "tail_reference",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NB",
+          "G": "NB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_TAIL",
+        "role": "tail_sink",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "TAIL",
+          "G": "NB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_INP",
+        "role": "differential_pair",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "MIR",
+          "G": "TH",
+          "S": "TAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_INN",
+        "role": "differential_pair",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "X",
+          "G": "VC",
+          "S": "TAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOADP",
+        "role": "mirror_reference",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "MIR",
+          "G": "MIR",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOADN",
+        "role": "mirror_output",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "X",
+          "G": "MIR",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BUF1_N",
+        "role": "inverter_pulldown",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OB",
+          "G": "X",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BUF1_P",
+        "role": "inverter_pullup",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "OB",
+          "G": "X",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BUF2_N",
+        "role": "inverter_pulldown",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "OB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BUF2_P",
+        "role": "inverter_pullup",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "OB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "R_TOP",
+        "role": "schmitt_threshold",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "VDD",
+          "MINUS": "TH"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_BOT",
+        "role": "schmitt_threshold",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "VSS",
+          "MINUS": "TH"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_FB",
+        "role": "schmitt_threshold",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "OUT",
+          "MINUS": "TH"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_TIME",
+        "role": "timing_resistor",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "OUT",
+          "MINUS": "VC"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_TIME",
+        "role": "timing_capacitor",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "VC",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M_INP",
+          "M_INN"
+        ],
+        "id": "input_pair"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_LOADP",
+          "M_LOADN"
+        ],
+        "id": "load_mirror"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_BREF",
+          "M_TAIL"
+        ],
+        "id": "tail_mirror"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "R_TOP",
+          "R_BOT",
+          "R_FB"
+        ],
+        "id": "threshold_divider"
+      }
+    ],
+    "normalized_sizes": {
+      "R_BIAS": {
+        "resistance_ohm": 15033.333333,
+        "l_over_min_l": 16.6666666667,
+        "w_over_l": 0.06,
+        "fingers": 1
+      },
+      "M_BREF": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 5.0,
+        "fingers": 1,
+        "ratio_group": "tail_mirror"
+      },
+      "M_TAIL": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 5.0,
+        "fingers": 1,
+        "ratio_group": "tail_mirror"
+      },
+      "M_INP": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 20.0,
+        "fingers": 1,
+        "ratio_group": "input_pair"
+      },
+      "M_INN": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 20.0,
+        "fingers": 1,
+        "ratio_group": "input_pair"
+      },
+      "M_LOADP": {
+        "l_over_min_l": 3.0,
+        "w_over_l": 13.3333333333,
+        "fingers": 1,
+        "ratio_group": "load_mirror"
+      },
+      "M_LOADN": {
+        "l_over_min_l": 3.0,
+        "w_over_l": 13.3333333333,
+        "fingers": 1,
+        "ratio_group": "load_mirror"
+      },
+      "M_BUF1_N": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M_BUF1_P": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BUF2_N": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_BUF2_P": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 40.0,
+        "fingers": 1
+      },
+      "R_TOP": {
+        "resistance_ohm": 20044.444444,
+        "l_over_min_l": 22.2222222222,
+        "w_over_l": 0.045,
+        "fingers": 1,
+        "ratio_group": "threshold_divider"
+      },
+      "R_BOT": {
+        "resistance_ohm": 20044.444444,
+        "l_over_min_l": 22.2222222222,
+        "w_over_l": 0.045,
+        "fingers": 1,
+        "ratio_group": "threshold_divider"
+      },
+      "R_FB": {
+        "resistance_ohm": 20044.444444,
+        "l_over_min_l": 22.2222222222,
+        "w_over_l": 0.045,
+        "fingers": 1,
+        "ratio_group": "threshold_divider"
+      },
+      "R_TIME": {
+        "resistance_ohm": 55122.222222,
+        "l_over_min_l": 61.1111111111,
+        "w_over_l": 0.0163636364,
+        "fingers": 1
+      },
+      "C_TIME": {
+        "capacitance_f": 9.680000000000001e-13,
+        "l_over_min_l": 7.3333333333,
+        "w_over_l": 1.0,
+        "fingers": 1
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "rc_free_running",
+          "tb_id": "rc_free_running",
+          "analysis": "Tran",
+          "required": true,
+          "stimuli": {
+            "vdd": {
+              "vdd_fraction": 1.0
+            },
+            "ramp_s": 5e-09,
+            "steady_s": 4e-07,
+            "stop_s": 7.8e-06,
+            "max_step_s": 1.5e-10,
+            "load_f": 1e-14
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "f_osc",
+              "unit": "Hz",
+              "selector": "f_osc",
+              "limits": {
+                "lower": 1000000.0,
+                "upper": 80000000.0,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "duty_cycle",
+              "unit": "%",
+              "selector": "duty_cycle",
+              "limits": {
+                "lower": 40,
+                "upper": 60,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "period_spread",
+              "unit": "%",
+              "selector": "period_spread",
+              "limits": {
+                "lower": 0,
+                "upper": 2,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "average_idd",
+              "unit": "A",
+              "selector": "average_idd",
+              "limits": {
+                "lower": 1e-06,
+                "upper": 0.0004,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "startup_time",
+              "unit": "s",
+              "selector": "startup_time",
+              "limits": {
+                "lower": 0,
+                "upper": 3e-07,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "capacitor_swing",
+              "unit": "V",
+              "selector": "capacitor_swing",
+              "limits": {
+                "lower": 0.15,
+                "upper": 0.8,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

@@ -1,0 +1,443 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "c25897954fb16d9006e196cd777108aab7ff44eb9dcc27afbe5b2e20d53e3f9d",
+    "name": "SENS_TEMP_BJT",
+    "family": "sensor_temperature",
+    "description": "Substrate-PNP PTAT/CTAT ratio temperature sensor front-end.",
+    "tags": [
+      "ctat",
+      "pnp",
+      "ptat",
+      "sensor",
+      "temperature"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "V_TEMP",
+        "direction": "output",
+        "role": "temperature_voltage",
+        "net": "V_TEMP",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "BIAS",
+      "CTAT",
+      "E_LARGE",
+      "E_SMALL",
+      "MIR",
+      "PTAT",
+      "VDD",
+      "VSS",
+      "V_TEMP"
+    ],
+    "devices": [
+      {
+        "id": "Q_SMALL",
+        "role": "substrate_pnp_small",
+        "device_kind": "pnp",
+        "terminals": {
+          "E": "E_SMALL",
+          "B": "VSS",
+          "C": "VSS"
+        },
+        "terminal_order": [
+          "E",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": "Q_LARGE",
+        "role": "substrate_pnp_large",
+        "device_kind": "pnp",
+        "terminals": {
+          "E": "E_LARGE",
+          "B": "VSS",
+          "C": "VSS"
+        },
+        "terminal_order": [
+          "E",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": "R_PTAT",
+        "role": "ptat_resistor",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "E_LARGE",
+          "MINUS": "PTAT"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_CTAT",
+        "role": "ctat_resistor",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "E_SMALL",
+          "MINUS": "CTAT"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_OUT",
+        "role": "output_filter_resistor",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "PTAT",
+          "MINUS": "V_TEMP"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_OUT",
+        "role": "output_filter_capacitor",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "V_TEMP",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "M_MIR_SMALL",
+        "role": "small_current_mirror",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "E_SMALL",
+          "G": "MIR",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_MIR_LARGE",
+        "role": "large_current_mirror",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "E_LARGE",
+          "G": "MIR",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_MIR_REF",
+        "role": "mirror_reference",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "MIR",
+          "G": "MIR",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AMP_N",
+        "role": "bias_sink",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "MIR",
+          "G": "BIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AMP_BIAS",
+        "role": "bias_reference",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BIAS",
+          "G": "BIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "R_BIAS",
+        "role": "bias_resistor",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "VDD",
+          "MINUS": "BIAS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "ratio",
+        "members": [
+          "Q_SMALL",
+          "Q_LARGE"
+        ],
+        "id": "pnp_area",
+        "ratios": {
+          "Q_SMALL": "1",
+          "Q_LARGE": "8"
+        }
+      },
+      {
+        "kind": "mirror",
+        "members": [
+          "M_MIR_REF",
+          "M_MIR_SMALL",
+          "M_MIR_LARGE"
+        ],
+        "id": "pnp_mirror",
+        "ratios": {
+          "M_MIR_REF": "1",
+          "M_MIR_SMALL": "1",
+          "M_MIR_LARGE": "8"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "R_CTAT",
+          "R_PTAT"
+        ],
+        "id": "temp_resistors",
+        "ratios": {
+          "R_CTAT": "1",
+          "R_PTAT": "1"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "Q_SMALL": {
+        "l_over_min_l": null,
+        "w_over_l": null,
+        "fingers": 1,
+        "area_m2": 2.5e-11,
+        "ratio_group": "pnp_area"
+      },
+      "Q_LARGE": {
+        "l_over_min_l": null,
+        "w_over_l": null,
+        "fingers": 1,
+        "area_m2": 2e-10,
+        "ratio_group": "pnp_area"
+      },
+      "R_PTAT": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "resistance_ohm": 23000.0,
+        "ratio_group": "temp_resistors"
+      },
+      "R_CTAT": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "resistance_ohm": 23000.0,
+        "ratio_group": "temp_resistors"
+      },
+      "R_OUT": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "resistance_ohm": 10000.0
+      },
+      "C_OUT": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "capacitance_f": 2e-12
+      },
+      "M_MIR_SMALL": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 6.0,
+        "fingers": 1,
+        "ratio_group": "pnp_mirror"
+      },
+      "M_MIR_LARGE": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 6.0,
+        "fingers": 1,
+        "ratio_group": "pnp_mirror"
+      },
+      "M_MIR_REF": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 6.0,
+        "fingers": 1,
+        "ratio_group": "pnp_mirror"
+      },
+      "M_AMP_N": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 4.0,
+        "fingers": 1
+      },
+      "M_AMP_BIAS": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 4.0,
+        "fingers": 1
+      },
+      "R_BIAS": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "resistance_ohm": 100000.0
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "temp_sweep",
+          "analysis": "DC",
+          "required": true,
+          "tb_id": "temp_sweep",
+          "stimuli": {
+            "vdd": 1.0,
+            "alpha": 1.0,
+            "temperature_error_max_c": 2.0,
+            "idd_max_a": 0.0002
+          },
+          "sweep": {
+            "axis": "TEMP",
+            "values": [
+              -40,
+              -25,
+              -10,
+              5,
+              20,
+              27,
+              40,
+              60,
+              80,
+              100,
+              125
+            ]
+          },
+          "checks": [
+            {
+              "id": "v_ptat_slope",
+              "selector": "v_ptat_slope",
+              "unit": "V/\u00b0C",
+              "limits": {
+                "lower": -0.01,
+                "upper": 0.01,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "v_ptat_monotonic",
+              "selector": "v_ptat_monotonic",
+              "unit": "1",
+              "limits": {
+                "lower": 0,
+                "upper": 1,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "mu_r2",
+              "selector": "mu_r2",
+              "unit": "1",
+              "limits": {
+                "lower": 0.99,
+                "upper": 1,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "temp_error_c",
+              "selector": "temp_error_c",
+              "unit": "\u00b0C",
+              "limits": {
+                "lower": null,
+                "upper": 10,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "idd_a",
+              "selector": "idd_a",
+              "unit": "A",
+              "limits": {
+                "lower": null,
+                "upper": 0.0002,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "families": {
+    "animate": [
+      "_aniGetCurrentProcess",
+      "_aniRunAnimatePreview",
+      "_aniCustomizeCallBack",
+      "_aniSaveButtonCallBack",
+      "aniPreviewOnly"
+    ],
+    "ead": ["eadJobSubmit", "eadJobStatus", "eadCreateNetGroup"],
+    "tsg": [
+      "tsgGetInitialTemplateList",
+      "tsgDPLtoSymbol",
+      "schCreateInst",
+      "schCreatePin",
+      "schCreateWire",
+      "schCreateWireLabel",
+      "schCheck",
+      "schCreateSymbolPin",
+      "schCreateSymbolLabel",
+      "schGetPinOrder",
+      "schSymbolToPinList"
+    ],
+    "vxl": ["lxGenFromSource", "lxSetConnRef", "lxGetConnRef", "lxRoute", "lxCheck", "leLayoutAppNames"],
+    "maestro": [
+      "maeGetSessions",
+      "maeOpenSetup",
+      "maeCloseSession",
+      "maeCreateTest",
+      "maeSetAnalysis",
+      "maeSetEnvOption",
+      "maeSetVar",
+      "maeAddOutput",
+      "maeSetSpec",
+      "maeGetSetup",
+      "maeGetTestSession",
+      "maeGetEnvOption",
+      "maeGetAnalysis",
+      "maeGetVar",
+      "maeSaveSetup",
+      "maeRunSimulation",
+      "maeGetTestOutputs",
+      "maeExportOutputView",
+      "axlGetMainSetupDB",
+      "axlGetSpecData",
+      "axlSetNominalCornerEnabled",
+      "axlGetNominalCornerEnabled",
+      "axlGetSessionLibName",
+      "axlGetSessionCellName",
+      "axlGetSessionViewName",
+      "axlIsSessionReadOnly"
+    ],
+    "waveform_ocean": [
+      "results",
+      "getResult",
+      "getData",
+      "drIsWaveform",
+      "drGetWaveformXVec",
+      "drGetWaveformYVec",
+      "drVectorLength",
+      "drGetElem",
+      "mag",
+      "db20",
+      "phaseDegUnwrapped",
+      "ymin",
+      "openResults",
+      "ocnPrint",
+      "famIsFamily",
+      "famGetSweepValues"
+    ]
+  }
+}

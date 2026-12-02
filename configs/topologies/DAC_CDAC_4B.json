@@ -1,0 +1,503 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "6eff0732eb8207e2cd9051076f7999c21d21d097003854d6703ca00b370316d9",
+    "name": "DAC_CDAC_4B",
+    "family": "data_conversion",
+    "description": "Four-bit binary charge-redistribution capacitive DAC array and switch bank.",
+    "tags": [
+      "analog",
+      "family6",
+      "precision"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "VIN",
+        "direction": "input",
+        "role": "reference",
+        "net": "VIN",
+        "binding": "connected"
+      },
+      {
+        "id": "B0",
+        "direction": "input",
+        "role": "code_bit",
+        "net": "B0",
+        "binding": "connected"
+      },
+      {
+        "id": "B1",
+        "direction": "input",
+        "role": "code_bit",
+        "net": "B1",
+        "binding": "connected"
+      },
+      {
+        "id": "B2",
+        "direction": "input",
+        "role": "code_bit",
+        "net": "B2",
+        "binding": "connected"
+      },
+      {
+        "id": "B3",
+        "direction": "input",
+        "role": "code_bit",
+        "net": "B3",
+        "binding": "connected"
+      },
+      {
+        "id": "CLK",
+        "direction": "input",
+        "role": "clock",
+        "net": "CLK",
+        "binding": "connected"
+      },
+      {
+        "id": "VOUT",
+        "direction": "output",
+        "role": "output",
+        "net": "VOUT",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "VDD",
+      "VSS",
+      "VIN",
+      "B0",
+      "B1",
+      "B2",
+      "B3",
+      "CLK",
+      "VOUT",
+      "NB0",
+      "NB1",
+      "NB2",
+      "NB3",
+      "N_B0",
+      "N_B1",
+      "N_B2",
+      "N_B3"
+    ],
+    "devices": [
+      {
+        "id": "C_D0",
+        "role": "binary_cap_0",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "VOUT",
+          "MINUS": "NB0"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_D1",
+        "role": "binary_cap_1",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "VOUT",
+          "MINUS": "NB1"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_D2",
+        "role": "binary_cap_2",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "VOUT",
+          "MINUS": "NB2"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_D3",
+        "role": "binary_cap_3",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "VOUT",
+          "MINUS": "NB3"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "M_ON0",
+        "role": "bit_switch_0_on",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NB0",
+          "G": "B0",
+          "S": "VIN",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_OFF0",
+        "role": "bit_switch_0_off",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NB0",
+          "G": "N_B0",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_ON1",
+        "role": "bit_switch_1_on",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NB1",
+          "G": "B1",
+          "S": "VIN",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_OFF1",
+        "role": "bit_switch_1_off",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NB1",
+          "G": "N_B1",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_ON2",
+        "role": "bit_switch_2_on",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NB2",
+          "G": "B2",
+          "S": "VIN",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_OFF2",
+        "role": "bit_switch_2_off",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NB2",
+          "G": "N_B2",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_ON3",
+        "role": "bit_switch_3_on",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NB3",
+          "G": "B3",
+          "S": "VIN",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_OFF3",
+        "role": "bit_switch_3_off",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NB3",
+          "G": "N_B3",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PRE",
+        "role": "precharge_switch",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "VOUT",
+          "G": "CLK",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "C_DUMMY",
+        "role": "dummy_cap",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "VOUT",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "C_D0",
+          "C_D1",
+          "C_D2",
+          "C_D3",
+          "C_DUMMY"
+        ],
+        "id": "CDAC",
+        "ratios": {
+          "C_D0": "1",
+          "C_D1": "2",
+          "C_D2": "4",
+          "C_D3": "8",
+          "C_DUMMY": "1"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "C_D0": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "capacitance_f": 2e-12,
+        "ratio_group": "CDAC"
+      },
+      "C_D1": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "capacitance_f": 4e-12,
+        "ratio_group": "CDAC"
+      },
+      "C_D2": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "capacitance_f": 8e-12,
+        "ratio_group": "CDAC"
+      },
+      "C_D3": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "capacitance_f": 1.6e-11,
+        "ratio_group": "CDAC"
+      },
+      "M_ON0": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 4.0,
+        "fingers": 1
+      },
+      "M_OFF0": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 4.0,
+        "fingers": 1
+      },
+      "M_ON1": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 4.0,
+        "fingers": 1
+      },
+      "M_OFF1": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 4.0,
+        "fingers": 1
+      },
+      "M_ON2": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 4.0,
+        "fingers": 1
+      },
+      "M_OFF2": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 4.0,
+        "fingers": 1
+      },
+      "M_ON3": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 4.0,
+        "fingers": 1
+      },
+      "M_OFF3": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 4.0,
+        "fingers": 1
+      },
+      "M_PRE": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 6.0,
+        "fingers": 1
+      },
+      "C_DUMMY": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "capacitance_f": 2e-12,
+        "ratio_group": "CDAC"
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "cdac_transfer",
+          "analysis": "Tran",
+          "required": true,
+          "tb_id": "cdac_transfer",
+          "stimuli": {
+            "vdd_v": 1.0,
+            "period_s": 1e-06,
+            "sample_width_s": 4e-07,
+            "edge_s": 1e-08,
+            "stop_s": 1.6e-05,
+            "max_step_s": 1e-08,
+            "code_count": 16
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "monotonic",
+              "selector": "monotonic",
+              "unit": "1",
+              "limits": {
+                "lower": 1,
+                "upper": 1,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "dnl_lsb",
+              "selector": "dnl_lsb",
+              "unit": "LSB",
+              "limits": {
+                "lower": null,
+                "upper": 0.25,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "inl_lsb",
+              "selector": "inl_lsb",
+              "unit": "LSB",
+              "limits": {
+                "lower": null,
+                "upper": 0.25,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "lsb_v",
+              "selector": "lsb_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.04,
+                "upper": 0.08,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "full_scale_span_v",
+              "selector": "full_scale_span_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.6,
+                "upper": 1.2,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

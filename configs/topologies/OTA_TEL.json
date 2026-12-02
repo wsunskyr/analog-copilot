@@ -1,0 +1,671 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "6e97ae60db9e52edfbbad3648a8cb0333da7eef1b2de494d3cde01f70d83429e",
+    "name": "OTA_TEL",
+    "family": "telescopic_cascode_ota",
+    "description": "NMOS telescopic differential pair with stacked NMOS common-gate devices and a cascoded PMOS mirror. The two cascode biases and external BN current expose the input and output headroom tradeoff.",
+    "tags": [
+      "analog",
+      "ota",
+      "single_ended",
+      "telescopic"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "VIP",
+        "direction": "input",
+        "role": "positive_input",
+        "net": "VIP",
+        "binding": "connected"
+      },
+      {
+        "id": "VIM",
+        "direction": "input",
+        "role": "negative_input",
+        "net": "VIM",
+        "binding": "connected"
+      },
+      {
+        "id": "OUT",
+        "direction": "output",
+        "role": "output",
+        "net": "OUT",
+        "binding": "connected"
+      },
+      {
+        "id": "BN",
+        "direction": "inout",
+        "role": "bias_current",
+        "net": "BN",
+        "binding": "connected"
+      },
+      {
+        "id": "VNC",
+        "direction": "input",
+        "role": "cascode_bias",
+        "net": "VNC",
+        "binding": "connected"
+      },
+      {
+        "id": "VPC",
+        "direction": "input",
+        "role": "cascode_bias",
+        "net": "VPC",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "VDD",
+      "VSS",
+      "VIP",
+      "VIM",
+      "OUT",
+      "BN",
+      "VNC",
+      "VPC",
+      "TAIL",
+      "NXP",
+      "PMIR",
+      "PXP",
+      "NXN",
+      "PXN"
+    ],
+    "devices": [
+      {
+        "id": "M_NREF",
+        "role": "diode_reference",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BN",
+          "G": "BN",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_TAIL",
+        "role": "input_tail",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "TAIL",
+          "G": "BN",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_INP",
+        "role": "differential_input",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NXP",
+          "G": "VIP",
+          "S": "TAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_NCP",
+        "role": "input_cascode",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "PMIR",
+          "G": "VNC",
+          "S": "NXP",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PCP",
+        "role": "load_cascode",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "PMIR",
+          "G": "VPC",
+          "S": "PXP",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOADP",
+        "role": "mirror_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "PXP",
+          "G": "PMIR",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_INN",
+        "role": "differential_input",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NXN",
+          "G": "VIM",
+          "S": "TAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_NCN",
+        "role": "input_cascode",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "VNC",
+          "S": "NXN",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PCN",
+        "role": "load_cascode",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "VPC",
+          "S": "PXN",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOADN",
+        "role": "mirror_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "PXN",
+          "G": "PMIR",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "current_mirror",
+        "members": [
+          "M_NREF",
+          "M_TAIL"
+        ],
+        "id": "n_bias_mirror",
+        "ratios": {
+          "M_NREF": "1",
+          "M_TAIL": "2"
+        }
+      },
+      {
+        "kind": "differential_pair",
+        "members": [
+          "M_INP",
+          "M_INN"
+        ],
+        "id": "input_pair",
+        "ratios": {
+          "M_INP": "1",
+          "M_INN": "1"
+        }
+      },
+      {
+        "kind": "cascode_pair",
+        "members": [
+          "M_NCP",
+          "M_NCN"
+        ],
+        "id": "input_cascodes",
+        "ratios": {
+          "M_NCP": "1",
+          "M_NCN": "1"
+        }
+      },
+      {
+        "kind": "cascode_pair",
+        "members": [
+          "M_PCP",
+          "M_PCN"
+        ],
+        "id": "load_cascodes",
+        "ratios": {
+          "M_PCP": "1",
+          "M_PCN": "1"
+        }
+      },
+      {
+        "kind": "current_mirror",
+        "members": [
+          "M_LOADP",
+          "M_LOADN"
+        ],
+        "id": "load_mirror",
+        "ratios": {
+          "M_LOADP": "1",
+          "M_LOADN": "1"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "M_NREF": {
+        "l_over_min_l": 8.0,
+        "w_over_l": 5.0,
+        "fingers": 4,
+        "ratio_group": "n_bias_mirror"
+      },
+      "M_TAIL": {
+        "l_over_min_l": 8.0,
+        "w_over_l": 5.0,
+        "fingers": 8,
+        "ratio_group": "n_bias_mirror"
+      },
+      "M_INP": {
+        "l_over_min_l": 7.0,
+        "w_over_l": 17.142857142857,
+        "fingers": 8,
+        "ratio_group": "input_pair"
+      },
+      "M_NCP": {
+        "l_over_min_l": 20.0,
+        "w_over_l": 6.0,
+        "fingers": 8,
+        "ratio_group": "input_cascodes"
+      },
+      "M_PCP": {
+        "l_over_min_l": 20.0,
+        "w_over_l": 4.0,
+        "fingers": 10,
+        "ratio_group": "load_cascodes"
+      },
+      "M_LOADP": {
+        "l_over_min_l": 40.0,
+        "w_over_l": 5.0,
+        "fingers": 10,
+        "ratio_group": "load_mirror"
+      },
+      "M_INN": {
+        "l_over_min_l": 7.0,
+        "w_over_l": 17.142857142857,
+        "fingers": 8,
+        "ratio_group": "input_pair"
+      },
+      "M_NCN": {
+        "l_over_min_l": 20.0,
+        "w_over_l": 6.0,
+        "fingers": 8,
+        "ratio_group": "input_cascodes"
+      },
+      "M_PCN": {
+        "l_over_min_l": 20.0,
+        "w_over_l": 4.0,
+        "fingers": 10,
+        "ratio_group": "load_cascodes"
+      },
+      "M_LOADN": {
+        "l_over_min_l": 40.0,
+        "w_over_l": 5.0,
+        "fingers": 10,
+        "ratio_group": "load_mirror"
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        },
+        "VSS": {
+          "absolute_v": 0.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "tel_output",
+          "tb_id": "tel_output",
+          "analysis": "DC",
+          "required": true,
+          "stimuli": {
+            "ibn_a": 4e-05,
+            "vnc_v": 0.77,
+            "vpc_v": 0.57,
+            "vicm_v": 0.6,
+            "vset_v": 0.6,
+            "load_f": 1e-12,
+            "tracking_error_v": 0.01
+          },
+          "sweep": {
+            "axis": "VSET",
+            "values": [
+              0.15,
+              0.175,
+              0.2,
+              0.225,
+              0.25,
+              0.275,
+              0.3,
+              0.325,
+              0.35,
+              0.375,
+              0.4,
+              0.425,
+              0.45,
+              0.475,
+              0.5,
+              0.525,
+              0.55,
+              0.575,
+              0.6,
+              0.625,
+              0.65,
+              0.675,
+              0.7,
+              0.725,
+              0.75,
+              0.775,
+              0.8,
+              0.825,
+              0.85,
+              0.875,
+              0.9,
+              0.925,
+              0.95,
+              0.975,
+              1.0,
+              1.025,
+              1.05
+            ]
+          },
+          "checks": [
+            {
+              "id": "output_window_v",
+              "selector": "output_window_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.3,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "output_min_v",
+              "selector": "output_min_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "output_max_v",
+              "selector": "output_max_v",
+              "unit": "V",
+              "limits": {
+                "lower": null,
+                "upper": 1.2,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "idd_a",
+              "selector": "idd_a",
+              "unit": "A",
+              "limits": {
+                "lower": 1e-05,
+                "upper": 0.002,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "saturation_margin_v",
+              "selector": "saturation_margin_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.005,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "tel_input",
+          "tb_id": "tel_input",
+          "analysis": "DC",
+          "required": true,
+          "stimuli": {
+            "ibn_a": 4e-05,
+            "vnc_v": 0.77,
+            "vpc_v": 0.57,
+            "vicm_v": 0.6,
+            "vset_v": 0.6,
+            "load_f": 1e-12,
+            "tracking_error_v": 0.01
+          },
+          "sweep": {
+            "axis": "VICM",
+            "values": [
+              0.25,
+              0.275,
+              0.3,
+              0.325,
+              0.35,
+              0.375,
+              0.4,
+              0.425,
+              0.45,
+              0.475,
+              0.5,
+              0.525,
+              0.55,
+              0.575,
+              0.6,
+              0.625,
+              0.65,
+              0.675,
+              0.7,
+              0.725,
+              0.75,
+              0.775,
+              0.8,
+              0.825,
+              0.85,
+              0.875,
+              0.9,
+              0.925,
+              0.95,
+              0.975,
+              1.0
+            ]
+          },
+          "checks": [
+            {
+              "id": "input_window_v",
+              "selector": "input_window_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.15,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "input_min_v",
+              "selector": "input_min_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "input_max_v",
+              "selector": "input_max_v",
+              "unit": "V",
+              "limits": {
+                "lower": null,
+                "upper": 1.2,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "tel_gain",
+          "tb_id": "tel_gain",
+          "analysis": "AC",
+          "required": true,
+          "stimuli": {
+            "ibn_a": 4e-05,
+            "vnc_v": 0.77,
+            "vpc_v": 0.57,
+            "vicm_v": 0.6,
+            "vset_v": 0.6,
+            "load_f": 1e-12,
+            "start_hz": 10,
+            "stop_hz": 10000000000.0,
+            "points_per_decade": 20
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "dc_gain_db",
+              "selector": "dc_gain_db",
+              "unit": "dB",
+              "limits": {
+                "lower": 55,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "ugbw_hz",
+              "selector": "ugbw_hz",
+              "unit": "Hz",
+              "limits": {
+                "lower": 30000000.0,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "tel_stability",
+          "tb_id": "tel_stability",
+          "analysis": "STB",
+          "required": true,
+          "stimuli": {
+            "ibn_a": 4e-05,
+            "vnc_v": 0.77,
+            "vpc_v": 0.57,
+            "vicm_v": 0.6,
+            "vset_v": 0.6,
+            "load_f": 1e-12,
+            "start_hz": 10,
+            "stop_hz": 10000000000.0,
+            "points_per_decade": 20
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "phase_margin_deg",
+              "selector": "phase_margin_deg",
+              "unit": "deg",
+              "limits": {
+                "lower": 55,
+                "upper": 180,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

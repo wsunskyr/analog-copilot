@@ -1,0 +1,550 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "0c5e0cbc6df68778eeebaaf2e0a6b54bd72bb0d3eb129db8bcc9f887fb4dae95",
+    "name": "COMP_DTAIL",
+    "family": "double_tail_comparator",
+    "description": "Schinkel-type dynamic comparator with a clocked NMOS input tail, precharged intermediate nodes, and a separately clocked PMOS regenerative latch tail.",
+    "tags": [
+      "comparator",
+      "double_tail",
+      "dynamic"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "VINP",
+        "direction": "input",
+        "role": "differential_input",
+        "net": "VINP",
+        "binding": "connected"
+      },
+      {
+        "id": "VINN",
+        "direction": "input",
+        "role": "differential_input",
+        "net": "VINN",
+        "binding": "connected"
+      },
+      {
+        "id": "CLK",
+        "direction": "input",
+        "role": "clock",
+        "net": "CLK",
+        "binding": "connected"
+      },
+      {
+        "id": "OUTP",
+        "direction": "output",
+        "role": "differential_output",
+        "net": "OUTP",
+        "binding": "connected"
+      },
+      {
+        "id": "OUTN",
+        "direction": "output",
+        "role": "differential_output",
+        "net": "OUTN",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "CLK",
+      "CLKB",
+      "IT",
+      "LT",
+      "MIDN",
+      "MIDP",
+      "OUTN",
+      "OUTP",
+      "VDD",
+      "VINN",
+      "VINP",
+      "VSS"
+    ],
+    "devices": [
+      {
+        "id": "M_CLK_N",
+        "role": "inverter_pulldown",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "CLKB",
+          "G": "CLK",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_CLK_P",
+        "role": "inverter_pullup",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "CLKB",
+          "G": "CLK",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_INTAIL",
+        "role": "input_tail",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "IT",
+          "G": "CLK",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LTAIL",
+        "role": "latch_tail",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "LT",
+          "G": "CLKB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_INP",
+        "role": "input_pair",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "MIDP",
+          "G": "VINP",
+          "S": "IT",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PREP",
+        "role": "precharge",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "MIDP",
+          "G": "CLK",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_XFERP",
+        "role": "interstage_reset",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OUTP",
+          "G": "MIDP",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_REGNP",
+        "role": "latch_pulldown",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OUTP",
+          "G": "OUTN",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_REGPP",
+        "role": "latch_pullup",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "OUTP",
+          "G": "OUTN",
+          "S": "LT",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_INN",
+        "role": "input_pair",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "MIDN",
+          "G": "VINN",
+          "S": "IT",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PREN",
+        "role": "precharge",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "MIDN",
+          "G": "CLK",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_XFERN",
+        "role": "interstage_reset",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OUTN",
+          "G": "MIDN",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_REGNN",
+        "role": "latch_pulldown",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OUTN",
+          "G": "OUTP",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_REGPN",
+        "role": "latch_pullup",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "OUTN",
+          "G": "OUTP",
+          "S": "LT",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M_INP",
+          "M_INN"
+        ],
+        "id": "pair_in"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_PREP",
+          "M_PREN"
+        ],
+        "id": "pair_pre"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_XFERP",
+          "M_XFERN"
+        ],
+        "id": "pair_xfer"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_REGNP",
+          "M_REGNN"
+        ],
+        "id": "pair_regn"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_REGPP",
+          "M_REGPN"
+        ],
+        "id": "pair_regp"
+      }
+    ],
+    "normalized_sizes": {
+      "M_CLK_N": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1
+      },
+      "M_CLK_P": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 40.0,
+        "fingers": 1
+      },
+      "M_INTAIL": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 60.0,
+        "fingers": 1
+      },
+      "M_LTAIL": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 60.0,
+        "fingers": 1
+      },
+      "M_INP": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 40.0,
+        "fingers": 1,
+        "ratio_group": "pair_in"
+      },
+      "M_PREP": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 30.0,
+        "fingers": 1,
+        "ratio_group": "pair_pre"
+      },
+      "M_XFERP": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 40.0,
+        "fingers": 1,
+        "ratio_group": "pair_xfer"
+      },
+      "M_REGNP": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1,
+        "ratio_group": "pair_regn"
+      },
+      "M_REGPP": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 30.0,
+        "fingers": 1,
+        "ratio_group": "pair_regp"
+      },
+      "M_INN": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 40.0,
+        "fingers": 1,
+        "ratio_group": "pair_in"
+      },
+      "M_PREN": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 30.0,
+        "fingers": 1,
+        "ratio_group": "pair_pre"
+      },
+      "M_XFERN": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 40.0,
+        "fingers": 1,
+        "ratio_group": "pair_xfer"
+      },
+      "M_REGNN": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 20.0,
+        "fingers": 1,
+        "ratio_group": "pair_regn"
+      },
+      "M_REGPN": {
+        "l_over_min_l": 1.0,
+        "w_over_l": 30.0,
+        "fingers": 1,
+        "ratio_group": "pair_regp"
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "double_tail_decisions",
+          "tb_id": "double_tail_decisions",
+          "analysis": "Tran",
+          "required": true,
+          "stimuli": {
+            "vdd": {
+              "vdd_fraction": 1.0
+            },
+            "common_v": 0.6,
+            "overdrive_v": 0.005,
+            "cycles": 7,
+            "edge_s": 1.2e-11,
+            "max_step_s": 2e-12,
+            "source_ohm": 100.0,
+            "input_load_f": 8e-15,
+            "load_f": 5e-15
+          },
+          "sweep": {
+            "cases": [
+              {
+                "period_s": 2e-09
+              },
+              {
+                "period_s": 1e-09
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "t_clk2q",
+              "unit": "s",
+              "selector": "t_clk2q",
+              "limits": {
+                "lower": 1e-12,
+                "upper": 4.4e-10,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "decision_margin",
+              "unit": "V",
+              "selector": "decision_margin",
+              "limits": {
+                "lower": 0.72,
+                "upper": 1.15,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "reset_recovery",
+              "unit": "s",
+              "selector": "reset_recovery",
+              "limits": {
+                "lower": 0,
+                "upper": 4e-10,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "reset_residual",
+              "unit": "V",
+              "selector": "reset_residual",
+              "limits": {
+                "lower": 0,
+                "upper": 0.08,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "kickback",
+              "unit": "V",
+              "selector": "kickback",
+              "limits": {
+                "lower": 0,
+                "upper": 0.08,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "energy_per_comparison",
+              "unit": "J",
+              "selector": "energy_per_comparison",
+              "limits": {
+                "lower": 1e-16,
+                "upper": 2e-12,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

@@ -1,0 +1,304 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "25db6fd62b45b7b5636669a89a4c481f364ee60cea1a4a8ec99c3b06e0a7deb7",
+    "name": "PWR_IDEAL_DIODE_OR",
+    "family": "power_management",
+    "description": "Active ideal-diode dual-supply power-OR selector controller.",
+    "tags": [
+      "ideal_diode",
+      "load_switch",
+      "power_or"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "controller_supply",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "VIN1",
+        "direction": "input",
+        "role": "supply_input_1",
+        "net": "VIN1",
+        "binding": "connected"
+      },
+      {
+        "id": "VIN2",
+        "direction": "input",
+        "role": "supply_input_2",
+        "net": "VIN2",
+        "binding": "connected"
+      },
+      {
+        "id": "VOUT",
+        "direction": "output",
+        "role": "or_supply_output",
+        "net": "VOUT",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "VDD",
+      "VSS",
+      "VIN1",
+      "VIN2",
+      "VOUT",
+      "G1",
+      "G2"
+    ],
+    "devices": [
+      {
+        "id": "M_GATE1",
+        "role": "ideal_diode_pass_1",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "VOUT",
+          "G": "G1",
+          "S": "VIN1",
+          "B": "VOUT"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_GATE2",
+        "role": "ideal_diode_pass_2",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "VOUT",
+          "G": "G2",
+          "S": "VIN2",
+          "B": "VOUT"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_SENSE1",
+        "role": "supply_sense_1",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "G1",
+          "G": "VIN1",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_SENSE2",
+        "role": "supply_sense_2",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "G2",
+          "G": "VIN2",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_CTRL1",
+        "role": "cross_coupled_controller_1",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "G1",
+          "G": "G2",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_CTRL2",
+        "role": "cross_coupled_controller_2",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "G2",
+          "G": "G1",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "R_G1",
+        "role": "gate_pull_down_1",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "G1",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_G2",
+        "role": "gate_pull_down_2",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "G2",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M_GATE1",
+          "M_GATE2"
+        ],
+        "id": "or_pass_pair"
+      }
+    ],
+    "normalized_sizes": {
+      "M_GATE1": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 12.0,
+        "fingers": 1,
+        "ratio_group": "or_pass_pair"
+      },
+      "M_GATE2": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 12.0,
+        "fingers": 1,
+        "ratio_group": "or_pass_pair"
+      },
+      "M_SENSE1": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 12.0,
+        "fingers": 1
+      },
+      "M_SENSE2": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 12.0,
+        "fingers": 1
+      },
+      "M_CTRL1": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 12.0,
+        "fingers": 1
+      },
+      "M_CTRL2": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 12.0,
+        "fingers": 1
+      },
+      "R_G1": {
+        "resistance_ohm": 100000.0,
+        "fingers": 1
+      },
+      "R_G2": {
+        "resistance_ohm": 100000.0,
+        "fingers": 1
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "power_or_crossover",
+          "analysis": "Tran",
+          "required": true,
+          "tb_id": "power_or_crossover",
+          "stimuli": {
+            "vin1_low_v": 0.8,
+            "vin1_high_v": 1.1,
+            "vin2_v": 0.95
+          },
+          "sweep": {
+            "axis": "TIME",
+            "values": [
+              0.0,
+              1e-06,
+              2e-06,
+              3e-06
+            ],
+            "stop_s": 4e-06,
+            "max_step_s": 2e-09
+          },
+          "checks": [
+            {
+              "id": "forward_drop_v",
+              "selector": "forward_drop_v",
+              "unit": "V",
+              "limits": {
+                "lower": null,
+                "upper": 0.06,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "handoff_error_v",
+              "selector": "handoff_error_v",
+              "unit": "V",
+              "limits": {
+                "lower": null,
+                "upper": 0.02,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "reverse_current_a",
+              "selector": "reverse_current_a",
+              "unit": "A",
+              "limits": {
+                "lower": null,
+                "upper": 1e-06,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

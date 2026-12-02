@@ -1,0 +1,325 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "76437c1b3cdfdb3f5650b11ff0d3f142be8a2098937f1136bdbbae37a1583ae5",
+    "name": "TIA_RGC",
+    "family": "regulated_cascode_tia",
+    "description": "An NMOS common-source regulator senses the photodiode node and drives the common-gate input transistor. The mirrored sink establishes input DC current. The drain poly resistor converts signal current to output voltage. Positive current injected into IIN raises OUT.",
+    "tags": [
+      "analog",
+      "photodiode",
+      "regulated_cascode",
+      "tia"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "IIN",
+        "direction": "input",
+        "role": "photocurrent_input",
+        "net": "IIN",
+        "binding": "connected"
+      },
+      {
+        "id": "OUT",
+        "direction": "output",
+        "role": "output",
+        "net": "OUT",
+        "binding": "connected"
+      },
+      {
+        "id": "BN",
+        "direction": "inout",
+        "role": "bias_current",
+        "net": "BN",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "VDD",
+      "VSS",
+      "IIN",
+      "OUT",
+      "BN",
+      "GREG"
+    ],
+    "devices": [
+      {
+        "id": "M_NREF",
+        "role": "diode_reference",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BN",
+          "G": "BN",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_SINK",
+        "role": "input_bias_sink",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "IIN",
+          "G": "BN",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_REG",
+        "role": "local_voltage_amplifier",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "GREG",
+          "G": "IIN",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_CG",
+        "role": "regulated_common_gate",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "GREG",
+          "S": "IIN",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "R_REG",
+        "role": "regulator_load",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "VDD",
+          "MINUS": "GREG"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_TRANS",
+        "role": "transimpedance_load",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "VDD",
+          "MINUS": "OUT"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "current_mirror",
+        "members": [
+          "M_NREF",
+          "M_SINK"
+        ],
+        "id": "n_bias_mirror",
+        "ratios": {
+          "M_NREF": "1",
+          "M_SINK": "1"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "M_NREF": {
+        "l_over_min_l": 8.0,
+        "w_over_l": 5.0,
+        "fingers": 4,
+        "ratio_group": "n_bias_mirror"
+      },
+      "M_SINK": {
+        "l_over_min_l": 8.0,
+        "w_over_l": 5.0,
+        "fingers": 4,
+        "ratio_group": "n_bias_mirror"
+      },
+      "M_REG": {
+        "l_over_min_l": 5.0,
+        "w_over_l": 4.0,
+        "fingers": 4
+      },
+      "M_CG": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 10.0,
+        "fingers": 6
+      },
+      "R_REG": {
+        "l_over_min_l": 200.0,
+        "w_over_l": 0.05,
+        "fingers": 1,
+        "length_reference": "passive_geometry",
+        "resistance_ohm": 18000.0
+      },
+      "R_TRANS": {
+        "l_over_min_l": 116.666666666667,
+        "w_over_l": 0.085714285714,
+        "fingers": 1,
+        "length_reference": "passive_geometry",
+        "resistance_ohm": 10500.0
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        },
+        "VSS": {
+          "absolute_v": 0.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "tia_transfer",
+          "tb_id": "tia_transfer",
+          "analysis": "AC",
+          "required": true,
+          "stimuli": {
+            "ibn_a": 3.2e-05,
+            "photodiode_f": 5e-13,
+            "load_f": 1e-13,
+            "start_hz": 10,
+            "stop_hz": 10000000000.0,
+            "points_per_decade": 20
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "zt_db_ohm",
+              "selector": "zt_db_ohm",
+              "unit": "dBohm",
+              "limits": {
+                "lower": 75,
+                "upper": 90,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "bw_hz",
+              "selector": "bw_hz",
+              "unit": "Hz",
+              "limits": {
+                "lower": 5000000.0,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "input_z_ohm",
+              "selector": "input_z_ohm",
+              "unit": "ohm",
+              "limits": {
+                "lower": 0,
+                "upper": 3000,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "tia_pulse",
+          "tb_id": "tia_pulse",
+          "analysis": "Tran",
+          "required": true,
+          "stimuli": {
+            "ibn_a": 3.2e-05,
+            "photodiode_f": 5e-13,
+            "load_f": 1e-13,
+            "pulse_a": 4e-06,
+            "first_s": 1.5e-07,
+            "second_s": 4e-07,
+            "edge_s": 1e-09,
+            "stop_s": 6.5e-07,
+            "max_step_s": 2.5e-10,
+            "hold_s": 5e-08
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "pulse_v",
+              "selector": "pulse_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.024,
+                "upper": 0.065,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "rise_s",
+              "selector": "rise_s",
+              "unit": "s",
+              "limits": {
+                "lower": 0,
+                "upper": 1e-07,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "recovery_error_v",
+              "selector": "recovery_error_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0,
+                "upper": 0.003,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

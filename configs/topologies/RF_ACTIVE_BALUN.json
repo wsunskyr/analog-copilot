@@ -1,0 +1,507 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "3c1a43b4c2af410a1f3e8b6cf7bedb89554dd09a475b04c71dda38d97988c5da",
+    "name": "RF_ACTIVE_BALUN",
+    "family": "rf_balun",
+    "description": "Common-gate/common-source active single-to-differential RF balun.",
+    "tags": [
+      "active",
+      "balun",
+      "rf",
+      "single_to_differential"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "RF_IN",
+        "direction": "input",
+        "role": "rf_input",
+        "net": "RF_IN",
+        "binding": "connected"
+      },
+      {
+        "id": "OUT_P",
+        "direction": "output",
+        "role": "positive_output",
+        "net": "OUT_P",
+        "binding": "connected"
+      },
+      {
+        "id": "OUT_N",
+        "direction": "output",
+        "role": "negative_output",
+        "net": "OUT_N",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "BIAS",
+      "GATE",
+      "OUT_N",
+      "OUT_P",
+      "RF_IN",
+      "VDD",
+      "VSS"
+    ],
+    "devices": [
+      {
+        "id": "M_CG",
+        "role": "common_gate_branch",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OUT_P",
+          "G": "BIAS",
+          "S": "RF_IN",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_CS",
+        "role": "common_source_branch",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OUT_N",
+          "G": "GATE",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOAD_P",
+        "role": "pmos_load_positive",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "OUT_P",
+          "G": "BIAS",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOAD_N",
+        "role": "pmos_load_negative",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "OUT_N",
+          "G": "BIAS",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BIAS_N",
+        "role": "bias_diode",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BIAS",
+          "G": "BIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BIAS_P",
+        "role": "bias_mirror",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BIAS",
+          "G": "BIAS",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "R_GATE",
+        "role": "gate_bias",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "RF_IN",
+          "MINUS": "GATE"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_GATE",
+        "role": "gate_ac_coupling",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "GATE",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_BAL_P",
+        "role": "output_load_positive",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "OUT_P",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_BAL_N",
+        "role": "output_load_negative",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "OUT_N",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_OUT_P",
+        "role": "output_cap_positive",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "OUT_P",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_OUT_N",
+        "role": "output_cap_negative",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "OUT_N",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M_LOAD_P",
+          "M_LOAD_N"
+        ],
+        "id": "load_match",
+        "ratios": {
+          "M_LOAD_P": "1",
+          "M_LOAD_N": "1"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "R_BAL_P",
+          "R_BAL_N"
+        ],
+        "id": "load_resistors",
+        "ratios": {
+          "R_BAL_P": "1",
+          "R_BAL_N": "1"
+        }
+      },
+      {
+        "kind": "mirror",
+        "members": [
+          "M_BIAS_N",
+          "M_CG"
+        ],
+        "id": "n_bias",
+        "ratios": {
+          "M_BIAS_N": "1",
+          "M_CG": "1"
+        }
+      },
+      {
+        "kind": "mirror",
+        "members": [
+          "M_BIAS_P",
+          "M_LOAD_P",
+          "M_LOAD_N"
+        ],
+        "id": "p_bias",
+        "ratios": {
+          "M_BIAS_P": "1",
+          "M_LOAD_P": "1",
+          "M_LOAD_N": "1"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "M_CG": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 14.0,
+        "fingers": 1
+      },
+      "M_CS": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 14.0,
+        "fingers": 1
+      },
+      "M_LOAD_P": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M_LOAD_N": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M_BIAS_N": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 6.0,
+        "fingers": 1
+      },
+      "M_BIAS_P": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 6.0,
+        "fingers": 1
+      },
+      "R_GATE": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "resistance_ohm": 10000.0
+      },
+      "C_GATE": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "capacitance_f": 1e-12
+      },
+      "R_BAL_P": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "resistance_ohm": 2000.0,
+        "ratio_group": "load_resistors"
+      },
+      "R_BAL_N": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "resistance_ohm": 2000.0,
+        "ratio_group": "load_resistors"
+      },
+      "C_OUT_P": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "capacitance_f": 1e-12
+      },
+      "C_OUT_N": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "capacitance_f": 1e-12
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "balun_ac",
+          "analysis": "AC",
+          "required": true,
+          "tb_id": "balun_ac",
+          "stimuli": {
+            "f0_hz": 2400000000.0,
+            "start_hz": 1800000000.0,
+            "stop_hz": 3000000000.0,
+            "points_per_decade": 20,
+            "source_ohm": 50,
+            "load_ohm": 100,
+            "idd_max_a": 0.02
+          },
+          "sweep": {
+            "cases": [
+              {}
+            ]
+          },
+          "checks": [
+            {
+              "id": "gain_db",
+              "selector": "gain_db",
+              "unit": "dB",
+              "limits": {
+                "lower": -40,
+                "upper": 100,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "amplitude_mismatch_db",
+              "selector": "amplitude_mismatch_db",
+              "unit": "dB",
+              "limits": {
+                "lower": null,
+                "upper": 60,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "phase_error_deg",
+              "selector": "phase_error_deg",
+              "unit": "deg",
+              "limits": {
+                "lower": null,
+                "upper": 120,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "idd_a",
+              "selector": "idd_a",
+              "unit": "A",
+              "limits": {
+                "lower": null,
+                "upper": 0.02,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "balun_tran",
+          "analysis": "Tran",
+          "required": true,
+          "tb_id": "balun_tran",
+          "stimuli": {
+            "tone_hz": 2400000000.0,
+            "vdd": 1.0,
+            "input_peak_v": 0.01,
+            "settle_start_s": 2e-08,
+            "stop_s": 4e-08,
+            "max_step_s": 2e-11,
+            "idd_max_a": 0.02
+          },
+          "sweep": {
+            "cases": [
+              {}
+            ]
+          },
+          "checks": [
+            {
+              "id": "gain_db",
+              "selector": "gain_db",
+              "unit": "dB",
+              "limits": {
+                "lower": -40,
+                "upper": 100,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "amplitude_mismatch_db",
+              "selector": "amplitude_mismatch_db",
+              "unit": "dB",
+              "limits": {
+                "lower": null,
+                "upper": 60,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "phase_error_deg",
+              "selector": "phase_error_deg",
+              "unit": "deg",
+              "limits": {
+                "lower": null,
+                "upper": 120,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "differential_swing_v",
+              "selector": "differential_swing_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0,
+                "upper": 1,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

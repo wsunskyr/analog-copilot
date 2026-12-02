@@ -1,0 +1,655 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "fa4384ded07616d7678a798e4351bcc859a4030ac9309a2a6c076f76a382ddf4",
+    "name": "SW_BOOTSTRAP_SH",
+    "family": "sample_hold",
+    "description": "A two-phase CMOS charge pump precharges a floating bootstrap capacitor. Its bottom plate tracks the input and its top plate drives the gate of an NMOS sampling a nominal 1 pF hold capacitor.",
+    "tags": [
+      "bootstrap",
+      "sampled_data",
+      "track_hold"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "IN",
+        "direction": "input",
+        "role": "analog_input",
+        "net": "IN",
+        "binding": "connected"
+      },
+      {
+        "id": "CLK",
+        "direction": "input",
+        "role": "sample_clock",
+        "net": "CLK",
+        "binding": "connected"
+      },
+      {
+        "id": "HOLD",
+        "direction": "output",
+        "role": "held_sample",
+        "net": "HOLD",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "BOOT",
+      "BOT",
+      "CLK",
+      "CLKB",
+      "CTRL",
+      "G_SW",
+      "HOLD",
+      "IN",
+      "MID",
+      "PUMP_A",
+      "PUMP_B",
+      "VDD",
+      "VSS"
+    ],
+    "devices": [
+      {
+        "id": "M_CLK_N",
+        "role": "clock_inverter",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "CLKB",
+          "G": "CLK",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_CLK_P",
+        "role": "clock_inverter",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "CLKB",
+          "G": "CLK",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PUMP_A",
+        "role": "cross_coupled_precharge",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "PUMP_A",
+          "G": "PUMP_B",
+          "S": "VDD",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PUMP_B",
+        "role": "cross_coupled_precharge",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "PUMP_B",
+          "G": "PUMP_A",
+          "S": "VDD",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "C_PUMP_A",
+        "role": "clock_pump",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "PUMP_A",
+          "MINUS": "CLKB"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_PUMP_B",
+        "role": "clock_pump",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "PUMP_B",
+          "MINUS": "CLK"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "M_PRE",
+        "role": "bootstrap_precharge",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BOOT",
+          "G": "PUMP_A",
+          "S": "VDD",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_ZERO",
+        "role": "bottom_plate_reset",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BOT",
+          "G": "CLKB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_TRACK_N",
+        "role": "bottom_plate_track",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BOT",
+          "G": "CLK",
+          "S": "IN",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_TRACK_P",
+        "role": "bottom_plate_track",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BOT",
+          "G": "CLKB",
+          "S": "IN",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_CTRL_N",
+        "role": "gate_driver_track",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "CTRL",
+          "G": "CLK",
+          "S": "IN",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_CTRL_P",
+        "role": "gate_driver_track",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "CTRL",
+          "G": "CLKB",
+          "S": "IN",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_CTRL_PRE",
+        "role": "gate_driver_precharge",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "CTRL",
+          "G": "CLK",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_TRANSFER",
+        "role": "floating_well_gate_transfer",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "G_SW",
+          "G": "CTRL",
+          "S": "BOOT",
+          "B": "BOOT"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_CASCADE",
+        "role": "gate_discharge_cascode",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "G_SW",
+          "G": "VDD",
+          "S": "MID",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_RESET",
+        "role": "gate_discharge",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "MID",
+          "G": "CLKB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_SAMPLE",
+        "role": "sampling_switch",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "HOLD",
+          "G": "G_SW",
+          "S": "IN",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "C_BOOT",
+        "role": "flying_bootstrap",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "BOOT",
+          "MINUS": "BOT"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_HOLD",
+        "role": "sample_storage",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "HOLD",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "match",
+        "members": [
+          "M_PUMP_A",
+          "M_PUMP_B"
+        ],
+        "id": "pump_pair",
+        "ratios": {
+          "M_PUMP_A": "1",
+          "M_PUMP_B": "1"
+        }
+      },
+      {
+        "kind": "match",
+        "members": [
+          "C_PUMP_A",
+          "C_PUMP_B"
+        ],
+        "id": "pump_caps",
+        "ratios": {
+          "C_PUMP_A": "1",
+          "C_PUMP_B": "1"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "M_CLK_N": {
+        "fingers": 1,
+        "l_over_min_l": 1.0,
+        "w_over_l": 16.666666666667
+      },
+      "M_CLK_P": {
+        "fingers": 1,
+        "l_over_min_l": 1.0,
+        "w_over_l": 33.333333333333
+      },
+      "M_PUMP_A": {
+        "fingers": 1,
+        "l_over_min_l": 2.0,
+        "w_over_l": 12.5,
+        "ratio_group": "pump_pair"
+      },
+      "M_PUMP_B": {
+        "fingers": 1,
+        "l_over_min_l": 2.0,
+        "w_over_l": 12.5,
+        "ratio_group": "pump_pair"
+      },
+      "C_PUMP_A": {
+        "fingers": 1,
+        "capacitance_f": 2e-13,
+        "ratio_group": "pump_caps"
+      },
+      "C_PUMP_B": {
+        "fingers": 1,
+        "capacitance_f": 2e-13,
+        "ratio_group": "pump_caps"
+      },
+      "M_PRE": {
+        "fingers": 1,
+        "l_over_min_l": 2.0,
+        "w_over_l": 16.666666666667
+      },
+      "M_ZERO": {
+        "fingers": 1,
+        "l_over_min_l": 1.0,
+        "w_over_l": 33.333333333333
+      },
+      "M_TRACK_N": {
+        "fingers": 1,
+        "l_over_min_l": 1.0,
+        "w_over_l": 16.666666666667
+      },
+      "M_TRACK_P": {
+        "fingers": 1,
+        "l_over_min_l": 1.0,
+        "w_over_l": 33.333333333333
+      },
+      "M_CTRL_N": {
+        "fingers": 1,
+        "l_over_min_l": 1.0,
+        "w_over_l": 8.333333333333
+      },
+      "M_CTRL_P": {
+        "fingers": 1,
+        "l_over_min_l": 1.0,
+        "w_over_l": 16.666666666667
+      },
+      "M_CTRL_PRE": {
+        "fingers": 1,
+        "l_over_min_l": 1.0,
+        "w_over_l": 16.666666666667
+      },
+      "M_TRANSFER": {
+        "fingers": 1,
+        "l_over_min_l": 2.0,
+        "w_over_l": 8.333333333333
+      },
+      "M_CASCADE": {
+        "fingers": 1,
+        "l_over_min_l": 2.0,
+        "w_over_l": 8.333333333333
+      },
+      "M_RESET": {
+        "fingers": 1,
+        "l_over_min_l": 2.0,
+        "w_over_l": 8.333333333333
+      },
+      "M_SAMPLE": {
+        "fingers": 1,
+        "l_over_min_l": 1.0,
+        "w_over_l": 13.333333333333
+      },
+      "C_BOOT": {
+        "fingers": 1,
+        "capacitance_f": 2e-12
+      },
+      "C_HOLD": {
+        "fingers": 1,
+        "capacitance_f": 1e-12
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "sh_hold_cap",
+          "analysis": "AC",
+          "tb_id": "sh_hold_cap",
+          "required": true,
+          "stimuli": {
+            "hold_cap_f": 1e-12,
+            "start_hz": 10000.0,
+            "stop_hz": 1000000.0,
+            "points_per_decade": 10
+          },
+          "checks": [
+            {
+              "id": "hold_cap_f",
+              "unit": "F",
+              "limits": {
+                "lower": 9.9e-13,
+                "upper": 1.01e-12,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "hold_cap_f"
+            }
+          ],
+          "sweep": {}
+        },
+        {
+          "id": "sh_coherent",
+          "analysis": "Tran",
+          "tb_id": "sh_coherent",
+          "required": true,
+          "stimuli": {
+            "sample_rate_hz": 1000000.0,
+            "samples": 128,
+            "tone_bin": 7,
+            "warmup_cycles": 8,
+            "clock_delay_cycles": 0.125,
+            "track_cycles": 0.5,
+            "edge_s": 1e-09,
+            "max_step_s": 1.25e-08,
+            "hold_cap_f": 1e-12,
+            "offset_fraction": 0.5,
+            "amplitude_fraction": 0.5
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "boost_error_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0,
+                "upper": 0.1,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "boost_error_v"
+            },
+            {
+              "id": "tracking_error_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0,
+                "upper": 0.002,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "tracking_error_v"
+            },
+            {
+              "id": "hold_droop_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0,
+                "upper": 0.002,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "hold_droop_v"
+            },
+            {
+              "id": "charge_injection_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0,
+                "upper": 0.005,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "charge_injection_v"
+            },
+            {
+              "id": "held_swing_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.985,
+                "upper": 1.015,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "held_swing_v"
+            },
+            {
+              "id": "sfdr_db",
+              "unit": "dB",
+              "limits": {
+                "lower": 60,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "sfdr_db"
+            },
+            {
+              "id": "sndr_db",
+              "unit": "dB",
+              "limits": {
+                "lower": 55.94,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "sndr_db"
+            },
+            {
+              "id": "enob",
+              "unit": "bit",
+              "limits": {
+                "lower": 9,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "enob"
+            },
+            {
+              "id": "thd_db",
+              "unit": "dB",
+              "limits": {
+                "lower": null,
+                "upper": -58,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "thd_db"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

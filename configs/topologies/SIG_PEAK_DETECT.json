@@ -1,0 +1,293 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "dc072a53701f636ad68fd2410908c8b930831b8a7ee264be237f22d2ea82527b",
+    "name": "SIG_PEAK_DETECT",
+    "family": "precision_analog",
+    "description": "CMOS precision envelope/peak detector with reset switch.",
+    "tags": [
+      "analog",
+      "family6",
+      "precision"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "IN",
+        "direction": "input",
+        "role": "signal",
+        "net": "IN",
+        "binding": "connected"
+      },
+      {
+        "id": "HOLD",
+        "direction": "output",
+        "role": "held_peak",
+        "net": "HOLD",
+        "binding": "connected"
+      },
+      {
+        "id": "RESET",
+        "direction": "input",
+        "role": "reset",
+        "net": "RESET",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "VDD",
+      "VSS",
+      "IN",
+      "HOLD",
+      "RESET",
+      "NPEAK"
+    ],
+    "devices": [
+      {
+        "id": "M_IN",
+        "role": "input_transconductor",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NPEAK",
+          "G": "IN",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_HOLD",
+        "role": "hold_pass",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "HOLD",
+          "G": "NPEAK",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_RST",
+        "role": "reset_switch",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "HOLD",
+          "G": "RESET",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BUF",
+        "role": "output_buffer",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "HOLD",
+          "G": "NPEAK",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BIAS",
+        "role": "bias_device",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "NPEAK",
+          "G": "NPEAK",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "C_HOLD",
+        "role": "hold_storage",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "HOLD",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_BLEED",
+        "role": "hold_bleed",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "HOLD",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M_BUF",
+          "M_IN"
+        ],
+        "id": "BUF",
+        "ratios": {
+          "M_BUF": "1",
+          "M_IN": "1"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "M_IN": {
+        "l_over_min_l": 3.0,
+        "w_over_l": 6.0,
+        "fingers": 1
+      },
+      "M_HOLD": {
+        "l_over_min_l": 3.0,
+        "w_over_l": 8.0,
+        "fingers": 1
+      },
+      "M_RST": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 4.0,
+        "fingers": 1
+      },
+      "M_BUF": {
+        "l_over_min_l": 3.0,
+        "w_over_l": 8.0,
+        "fingers": 1,
+        "ratio_group": "BUF"
+      },
+      "M_BIAS": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 4.0,
+        "fingers": 1
+      },
+      "C_HOLD": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "capacitance_f": 5e-12
+      },
+      "R_BLEED": {
+        "l_over_min_l": 100.0,
+        "w_over_l": 0.01,
+        "fingers": 1,
+        "resistance_ohm": 10000000.0
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "peak_capture",
+          "analysis": "Tran",
+          "required": true,
+          "tb_id": "peak_capture",
+          "stimuli": {
+            "vdd_v": 1.0,
+            "offset_v": 0.3,
+            "amplitude_v": 0.4,
+            "sine_hz": 1000.0,
+            "reset_delay_s": 0.0002,
+            "reset_period_s": 0.001,
+            "reset_width_s": 0.0001,
+            "edge_s": 1e-06,
+            "stop_s": 0.003,
+            "max_step_s": 1e-05,
+            "hold_window_s": 0.0003,
+            "hold_fraction": 0.01,
+            "reset_release_s": 0.000301
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "peak_error_v",
+              "selector": "peak_error_v",
+              "unit": "V",
+              "limits": {
+                "lower": null,
+                "upper": 0.025,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "hold_droop_rate_v_s",
+              "selector": "hold_droop_rate_v_s",
+              "unit": "V/s",
+              "limits": {
+                "lower": null,
+                "upper": 100,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "reset_recovery_s",
+              "selector": "reset_recovery_s",
+              "unit": "s",
+              "limits": {
+                "lower": null,
+                "upper": 0.0002,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

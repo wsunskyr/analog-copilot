@@ -1,0 +1,609 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "43a5f826b45380e221811e67a25f7106ba96d522d80e3d1fe6d084cbcc9b641a",
+    "name": "AMP_INA_3OPAMP",
+    "family": "instrumentation_amplifier",
+    "description": "Classic three-op-amp resistive-feedback instrumentation amplifier with programmable gain 1 + 2*R1/Rg and high common-mode rejection.",
+    "tags": [
+      "amplifier",
+      "analog",
+      "cmrr",
+      "ina",
+      "instrumentation",
+      "resistive_feedback"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "VIP",
+        "direction": "input",
+        "role": "positive_input",
+        "net": "VIP",
+        "binding": "connected"
+      },
+      {
+        "id": "VIM",
+        "direction": "input",
+        "role": "negative_input",
+        "net": "VIM",
+        "binding": "connected"
+      },
+      {
+        "id": "OUT",
+        "direction": "output",
+        "role": "differential_output",
+        "net": "OUT",
+        "binding": "connected"
+      },
+      {
+        "id": "RG",
+        "direction": "inout",
+        "role": "gain_programming",
+        "net": "G1",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "VDD",
+      "VSS",
+      "VIP",
+      "VIM",
+      "OUT",
+      "G1",
+      "AOUT",
+      "BOUT",
+      "REF",
+      "DIFFP",
+      "DIFFN",
+      "G2"
+    ],
+    "devices": [
+      {
+        "id": "M_AINP",
+        "role": "opamp_a_input",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "AOUT",
+          "G": "VIP",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AINN",
+        "role": "opamp_a_load",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "AOUT",
+          "G": "G1",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_APLOAD",
+        "role": "opamp_a_active_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "AOUT",
+          "G": "G1",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BINP",
+        "role": "opamp_b_input",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BOUT",
+          "G": "VIM",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BINN",
+        "role": "opamp_b_load",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BOUT",
+          "G": "G2",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BPLOAD",
+        "role": "opamp_b_active_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BOUT",
+          "G": "G2",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_AOUT",
+        "role": "opamp_a_output",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "DIFFP",
+          "G": "G1",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BOUT",
+        "role": "opamp_b_output",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "DIFFN",
+          "G": "G2",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "R1P",
+        "role": "input_amplifier_gain_resistor",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "AOUT",
+          "MINUS": "DIFFP"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R1N",
+        "role": "input_amplifier_gain_resistor",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "BOUT",
+          "MINUS": "DIFFN"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "RG_RES",
+        "role": "programmable_gain_resistor",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "G1",
+          "MINUS": "G2"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R2P",
+        "role": "difference_stage_feedback",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "DIFFP",
+          "MINUS": "OUT"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R2N",
+        "role": "difference_stage_feedback",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "DIFFN",
+          "MINUS": "REF"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R3P",
+        "role": "difference_stage_input",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "DIFFP",
+          "MINUS": "REF"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R3N",
+        "role": "difference_stage_input",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "DIFFN",
+          "MINUS": "OUT"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M_AINP",
+          "M_AINN"
+        ],
+        "id": "ina_input_pair_a",
+        "ratios": {
+          "M_AINP": "1",
+          "M_AINN": "1"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_BINP",
+          "M_BINN"
+        ],
+        "id": "ina_input_pair_b",
+        "ratios": {
+          "M_BINP": "1",
+          "M_BINN": "1"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "R1P",
+          "R1N"
+        ],
+        "id": "r1_match",
+        "ratios": {
+          "R1P": "1",
+          "R1N": "1"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "R2P",
+          "R2N",
+          "R3P",
+          "R3N"
+        ],
+        "id": "r2_r3_match",
+        "ratios": {
+          "R2P": "1",
+          "R2N": "1",
+          "R3P": "1",
+          "R3N": "1"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "M_AINP": {
+        "l_over_min_l": 5.0,
+        "w_over_l": 8.0,
+        "fingers": 4,
+        "ratio_group": "ina_input_pair_a"
+      },
+      "M_AINN": {
+        "l_over_min_l": 5.0,
+        "w_over_l": 8.0,
+        "fingers": 4,
+        "ratio_group": "ina_input_pair_a"
+      },
+      "M_APLOAD": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 15.0,
+        "fingers": 2
+      },
+      "M_BINP": {
+        "l_over_min_l": 5.0,
+        "w_over_l": 8.0,
+        "fingers": 4,
+        "ratio_group": "ina_input_pair_b"
+      },
+      "M_BINN": {
+        "l_over_min_l": 5.0,
+        "w_over_l": 8.0,
+        "fingers": 4,
+        "ratio_group": "ina_input_pair_b"
+      },
+      "M_BPLOAD": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 15.0,
+        "fingers": 2
+      },
+      "M_AOUT": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 15.0,
+        "fingers": 2
+      },
+      "M_BOUT": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 15.0,
+        "fingers": 2
+      },
+      "R1P": {
+        "resistance_ohm": 10000.0,
+        "ratio_group": "r1_match"
+      },
+      "R1N": {
+        "resistance_ohm": 10000.0,
+        "ratio_group": "r1_match"
+      },
+      "RG_RES": {
+        "resistance_ohm": 2000.0
+      },
+      "R2P": {
+        "resistance_ohm": 10000.0,
+        "ratio_group": "r2_r3_match"
+      },
+      "R2N": {
+        "resistance_ohm": 10000.0,
+        "ratio_group": "r2_r3_match"
+      },
+      "R3P": {
+        "resistance_ohm": 10000.0,
+        "ratio_group": "r2_r3_match"
+      },
+      "R3N": {
+        "resistance_ohm": 10000.0,
+        "ratio_group": "r2_r3_match"
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        },
+        "VSS": {
+          "absolute_v": 0.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "ina_dc",
+          "tb_id": "ina_dc",
+          "analysis": "DC",
+          "required": true,
+          "stimuli": {
+            "vcm_v": 0.5,
+            "r1_ohm": 10000.0,
+            "rg_ohm": 2000.0,
+            "expected_gain": 11.0,
+            "bias_a": 6e-05,
+            "load_f": 1e-12
+          },
+          "sweep": {
+            "axis": "VDIFF",
+            "values": [
+              -0.01,
+              -0.005,
+              0,
+              0.005,
+              0.01
+            ]
+          },
+          "checks": [
+            {
+              "id": "gain_accuracy_pct",
+              "selector": "gain_accuracy_pct",
+              "unit": "%",
+              "limits": {
+                "lower": -1,
+                "upper": 100,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "gain_error_pct",
+              "selector": "gain_error_pct",
+              "unit": "%",
+              "limits": {
+                "lower": null,
+                "upper": 101,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "idd_a",
+              "selector": "idd_a",
+              "unit": "A",
+              "limits": {
+                "lower": 1e-06,
+                "upper": 0.004,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "offset_v",
+              "selector": "offset_v",
+              "unit": "V",
+              "limits": {
+                "lower": null,
+                "upper": 1,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "ina_ac",
+          "tb_id": "ina_ac",
+          "analysis": "AC",
+          "required": true,
+          "stimuli": {
+            "vcm_v": 0.5,
+            "r1_ohm": 10000.0,
+            "rg_ohm": 2000.0,
+            "expected_gain": 11.0,
+            "start_hz": 10.0,
+            "stop_hz": 100000000.0,
+            "points_per_decade": 20
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "gain_accuracy_pct",
+              "selector": "gain_accuracy_pct",
+              "unit": "%",
+              "limits": {
+                "lower": -1,
+                "upper": 100,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "cmrr_db",
+              "selector": "cmrr_db",
+              "unit": "dB",
+              "limits": {
+                "lower": -100,
+                "upper": 100,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "dc_gain_db",
+              "selector": "dc_gain_db",
+              "unit": "dB",
+              "limits": {
+                "lower": -150,
+                "upper": 100,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "ina_tran",
+          "tb_id": "ina_tran",
+          "analysis": "Tran",
+          "required": true,
+          "stimuli": {
+            "vcm_v": 0.5,
+            "r1_ohm": 10000.0,
+            "rg_ohm": 2000.0,
+            "expected_gain": 11.0,
+            "low_v": -0.005,
+            "high_v": 0.005,
+            "delay_s": 1e-06,
+            "edge_s": 1e-08,
+            "stop_s": 5e-06,
+            "max_step_s": 5e-09,
+            "settle_fraction": 0.02
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "swing_v",
+              "selector": "swing_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0,
+                "upper": 1,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "settling_s",
+              "selector": "settling_s",
+              "unit": "s",
+              "limits": {
+                "lower": null,
+                "upper": 5e-06,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

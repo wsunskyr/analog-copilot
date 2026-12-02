@@ -1,0 +1,498 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "3170c8810686c244ea7039efc348f7533f197c1dc118b517a330f7f3caffe701",
+    "name": "CP_DICKSON_2S",
+    "family": "charge_pump",
+    "description": "Two cascaded dual-branch charge-transfer stages. Opposite flying nodes drive the input switches and output rectifiers in each stage; two non-overlapping VIN-amplitude clock phases ideally add 2 VIN to the input.",
+    "tags": [
+      "bootstrapped",
+      "cross_coupled",
+      "dickson",
+      "two_stage"
+    ],
+    "pins": [
+      {
+        "id": "VIN",
+        "direction": "inout",
+        "role": "power",
+        "net": "VIN",
+        "binding": "connected"
+      },
+      {
+        "id": "CLK",
+        "direction": "input",
+        "role": "pump_phase_a",
+        "net": "CLK",
+        "binding": "connected"
+      },
+      {
+        "id": "CLKB",
+        "direction": "input",
+        "role": "pump_phase_b",
+        "net": "CLKB",
+        "binding": "connected"
+      },
+      {
+        "id": "VOUT",
+        "direction": "output",
+        "role": "boosted_output",
+        "net": "VOUT",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "CLK",
+      "CLKB",
+      "F1A",
+      "F1B",
+      "F2A",
+      "F2B",
+      "MID",
+      "VIN",
+      "VOUT",
+      "VSS"
+    ],
+    "devices": [
+      {
+        "id": "M_IN1A",
+        "role": "bootstrapped_input_transfer",
+        "device_kind": "nmos",
+        "terminals": {
+          "B": "VSS",
+          "D": "F1A",
+          "G": "F1B",
+          "S": "VIN"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_OUT1A",
+        "role": "cross_coupled_output_transfer",
+        "device_kind": "pmos",
+        "terminals": {
+          "B": "MID",
+          "D": "MID",
+          "G": "F1B",
+          "S": "F1A"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "C_F1A",
+        "role": "flying_capacitor",
+        "device_kind": "capacitor",
+        "terminals": {
+          "MINUS": "CLK",
+          "PLUS": "F1A"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "M_IN1B",
+        "role": "bootstrapped_input_transfer",
+        "device_kind": "nmos",
+        "terminals": {
+          "B": "VSS",
+          "D": "F1B",
+          "G": "F1A",
+          "S": "VIN"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_OUT1B",
+        "role": "cross_coupled_output_transfer",
+        "device_kind": "pmos",
+        "terminals": {
+          "B": "MID",
+          "D": "MID",
+          "G": "F1A",
+          "S": "F1B"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "C_F1B",
+        "role": "flying_capacitor",
+        "device_kind": "capacitor",
+        "terminals": {
+          "MINUS": "CLKB",
+          "PLUS": "F1B"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "M_IN2A",
+        "role": "bootstrapped_input_transfer",
+        "device_kind": "nmos",
+        "terminals": {
+          "B": "VSS",
+          "D": "F2A",
+          "G": "F2B",
+          "S": "MID"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_OUT2A",
+        "role": "cross_coupled_output_transfer",
+        "device_kind": "pmos",
+        "terminals": {
+          "B": "VOUT",
+          "D": "VOUT",
+          "G": "F2B",
+          "S": "F2A"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "C_F2A",
+        "role": "flying_capacitor",
+        "device_kind": "capacitor",
+        "terminals": {
+          "MINUS": "CLK",
+          "PLUS": "F2A"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "M_IN2B",
+        "role": "bootstrapped_input_transfer",
+        "device_kind": "nmos",
+        "terminals": {
+          "B": "VSS",
+          "D": "F2B",
+          "G": "F2A",
+          "S": "MID"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_OUT2B",
+        "role": "cross_coupled_output_transfer",
+        "device_kind": "pmos",
+        "terminals": {
+          "B": "VOUT",
+          "D": "VOUT",
+          "G": "F2A",
+          "S": "F2B"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "C_F2B",
+        "role": "flying_capacitor",
+        "device_kind": "capacitor",
+        "terminals": {
+          "MINUS": "CLKB",
+          "PLUS": "F2B"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_MID",
+        "role": "interstage_reservoir",
+        "device_kind": "capacitor",
+        "terminals": {
+          "MINUS": "VSS",
+          "PLUS": "MID"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M_IN1A",
+          "M_IN1B"
+        ],
+        "id": "m_in_stage_1"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_OUT1A",
+          "M_OUT1B"
+        ],
+        "id": "m_out_stage_1"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "C_F1A",
+          "C_F1B"
+        ],
+        "id": "c_f_stage_1"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_IN2A",
+          "M_IN2B"
+        ],
+        "id": "m_in_stage_2"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_OUT2A",
+          "M_OUT2B"
+        ],
+        "id": "m_out_stage_2"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "C_F2A",
+          "C_F2B"
+        ],
+        "id": "c_f_stage_2"
+      }
+    ],
+    "normalized_sizes": {
+      "C_F1A": {
+        "capacitance_f": 7.2e-12,
+        "fingers": 1,
+        "l_over_min_l": 10.0,
+        "ratio_group": "c_f_stage_1",
+        "w_over_l": 1.0
+      },
+      "C_F1B": {
+        "capacitance_f": 7.2e-12,
+        "fingers": 1,
+        "l_over_min_l": 10.0,
+        "ratio_group": "c_f_stage_1",
+        "w_over_l": 1.0
+      },
+      "C_F2A": {
+        "capacitance_f": 7.2e-12,
+        "fingers": 1,
+        "l_over_min_l": 10.0,
+        "ratio_group": "c_f_stage_2",
+        "w_over_l": 1.0
+      },
+      "C_F2B": {
+        "capacitance_f": 7.2e-12,
+        "fingers": 1,
+        "l_over_min_l": 10.0,
+        "ratio_group": "c_f_stage_2",
+        "w_over_l": 1.0
+      },
+      "C_MID": {
+        "capacitance_f": 2.45e-12,
+        "fingers": 1,
+        "l_over_min_l": 11.666666666667,
+        "w_over_l": 1.0
+      },
+      "M_IN1A": {
+        "fingers": 4,
+        "l_over_min_l": 1.666666666667,
+        "ratio_group": "m_in_stage_1",
+        "w_over_l": 24.0
+      },
+      "M_IN1B": {
+        "fingers": 4,
+        "l_over_min_l": 1.666666666667,
+        "ratio_group": "m_in_stage_1",
+        "w_over_l": 24.0
+      },
+      "M_IN2A": {
+        "fingers": 4,
+        "l_over_min_l": 1.666666666667,
+        "ratio_group": "m_in_stage_2",
+        "w_over_l": 24.0
+      },
+      "M_IN2B": {
+        "fingers": 4,
+        "l_over_min_l": 1.666666666667,
+        "ratio_group": "m_in_stage_2",
+        "w_over_l": 24.0
+      },
+      "M_OUT1A": {
+        "fingers": 4,
+        "l_over_min_l": 2.0,
+        "ratio_group": "m_out_stage_1",
+        "w_over_l": 20.0
+      },
+      "M_OUT1B": {
+        "fingers": 4,
+        "l_over_min_l": 2.0,
+        "ratio_group": "m_out_stage_1",
+        "w_over_l": 20.0
+      },
+      "M_OUT2A": {
+        "fingers": 4,
+        "l_over_min_l": 2.0,
+        "ratio_group": "m_out_stage_2",
+        "w_over_l": 20.0
+      },
+      "M_OUT2B": {
+        "fingers": 4,
+        "l_over_min_l": 2.0,
+        "ratio_group": "m_out_stage_2",
+        "w_over_l": 20.0
+      },
+      "voltages": {
+        "VIN": {
+          "absolute_v": 0.8
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "analysis": "Tran",
+          "checks": [
+            {
+              "id": "steady_vout",
+              "limits": {
+                "lower": 1.8,
+                "upper": 2.45,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "steady_vout",
+              "unit": "V"
+            },
+            {
+              "id": "voltage_conversion_efficiency",
+              "limits": {
+                "lower": 0.75,
+                "upper": 1.02,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "voltage_conversion_efficiency",
+              "unit": "1"
+            },
+            {
+              "id": "output_ripple",
+              "limits": {
+                "lower": 0,
+                "upper": 80,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "output_ripple",
+              "unit": "mV"
+            },
+            {
+              "id": "startup_time",
+              "limits": {
+                "lower": 0,
+                "upper": 3.5e-06,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "startup_time",
+              "unit": "s"
+            },
+            {
+              "id": "steady_drift",
+              "limits": {
+                "lower": 0,
+                "upper": 4,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "steady_drift",
+              "unit": "mV"
+            }
+          ],
+          "id": "pump_startup",
+          "required": true,
+          "stimuli": {
+            "cycles": 90,
+            "dead_s": 2e-09,
+            "delay_s": 1.5e-08,
+            "edge_s": 5e-10,
+            "load_a": 1e-06,
+            "load_f": 5e-11,
+            "max_step_s": 5e-10,
+            "period_s": 5e-08,
+            "startup_threshold_v": 1.8,
+            "steady_cycles": 8,
+            "supply_ramp_s": 1e-08,
+            "vin_v": 0.8
+          },
+          "sweep": {
+            "cases": [
+              {
+                "load_a": 1e-06
+              },
+              {
+                "load_a": 3e-06
+              }
+            ]
+          },
+          "tb_id": "pump_startup"
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

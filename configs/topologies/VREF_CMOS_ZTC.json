@@ -1,0 +1,503 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "de0dd67254f08f517f4ff71f40555c06ed299f1cdafe94b6209400c8c94da7d2",
+    "name": "VREF_CMOS_ZTC",
+    "family": "precision_analog",
+    "description": "All-CMOS BJT-free subthreshold/ZTC voltage reference.",
+    "tags": [
+      "analog",
+      "family6",
+      "precision"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "VREF",
+        "direction": "output",
+        "role": "reference",
+        "net": "VREF",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "VDD",
+      "VSS",
+      "VREF",
+      "NB",
+      "PB",
+      "NERR"
+    ],
+    "devices": [
+      {
+        "id": "M_BIAS_N",
+        "role": "subthreshold_bias_n",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NB",
+          "G": "NB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BIAS_P",
+        "role": "subthreshold_bias_p",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "PB",
+          "G": "PB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_EA_N",
+        "role": "error_amp_n",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NERR",
+          "G": "NB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_EA_P",
+        "role": "error_amp_p",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "NERR",
+          "G": "PB",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_OUT_N",
+        "role": "output_n",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "VREF",
+          "G": "NERR",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_OUT_P",
+        "role": "output_p",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "VREF",
+          "G": "NERR",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_START",
+        "role": "startup_kick",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NERR",
+          "G": "VDD",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "R_BIAS",
+        "role": "bias_resistor",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "VDD",
+          "MINUS": "NB"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_START",
+        "role": "startup_comp",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "NERR",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M_BIAS_N",
+          "M_BIAS_P"
+        ],
+        "id": "BIAS",
+        "ratios": {
+          "M_BIAS_N": "1",
+          "M_BIAS_P": "1"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_EA_N",
+          "M_EA_P"
+        ],
+        "id": "EA",
+        "ratios": {
+          "M_EA_N": "1",
+          "M_EA_P": "1"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_OUT_N",
+          "M_OUT_P"
+        ],
+        "id": "OUT",
+        "ratios": {
+          "M_OUT_N": "1",
+          "M_OUT_P": "1"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "M_BIAS_N": {
+        "l_over_min_l": 8.0,
+        "w_over_l": 3.0,
+        "fingers": 1,
+        "ratio_group": "BIAS"
+      },
+      "M_BIAS_P": {
+        "l_over_min_l": 8.0,
+        "w_over_l": 3.0,
+        "fingers": 1,
+        "ratio_group": "BIAS"
+      },
+      "M_EA_N": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 10.0,
+        "fingers": 1,
+        "ratio_group": "EA"
+      },
+      "M_EA_P": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 10.0,
+        "fingers": 1,
+        "ratio_group": "EA"
+      },
+      "M_OUT_N": {
+        "l_over_min_l": 6.0,
+        "w_over_l": 8.0,
+        "fingers": 1,
+        "ratio_group": "OUT"
+      },
+      "M_OUT_P": {
+        "l_over_min_l": 6.0,
+        "w_over_l": 8.0,
+        "fingers": 1,
+        "ratio_group": "OUT"
+      },
+      "M_START": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 4.0,
+        "fingers": 1
+      },
+      "R_BIAS": {
+        "l_over_min_l": 100.0,
+        "w_over_l": 0.01,
+        "fingers": 1,
+        "resistance_ohm": 180000.0
+      },
+      "C_START": {
+        "l_over_min_l": 10.0,
+        "w_over_l": 1.0,
+        "fingers": 1,
+        "capacitance_f": 2e-12
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "vref_temperature",
+          "analysis": "DC",
+          "required": true,
+          "tb_id": "vref_temperature",
+          "stimuli": {
+            "vdd_v": 1.0,
+            "iq_nominal_a": 5e-06
+          },
+          "sweep": {
+            "axis": "temp",
+            "values": [
+              -40,
+              -25,
+              0,
+              27,
+              85,
+              125
+            ]
+          },
+          "checks": [
+            {
+              "id": "tc_ppm_c",
+              "selector": "tc_ppm_c",
+              "unit": "ppm/\u00b0C",
+              "limits": {
+                "lower": null,
+                "upper": 100,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "vref_27c",
+              "selector": "vref_27c",
+              "unit": "V",
+              "limits": {
+                "lower": 0.45,
+                "upper": 0.65,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "vref_min_v",
+              "selector": "vref_min_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.45,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "vref_max_v",
+              "selector": "vref_max_v",
+              "unit": "V",
+              "limits": {
+                "lower": null,
+                "upper": 0.65,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "iq_max_a",
+              "selector": "iq_max_a",
+              "unit": "A",
+              "limits": {
+                "lower": null,
+                "upper": 5e-05,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "vref_line",
+          "analysis": "DC",
+          "required": true,
+          "tb_id": "vref_line",
+          "stimuli": {
+            "vdd_v": 1.0,
+            "iq_nominal_a": 5e-06
+          },
+          "sweep": {
+            "axis": "VDD_DC",
+            "values": [
+              0.9,
+              0.95,
+              1.0,
+              1.05,
+              1.1
+            ]
+          },
+          "checks": [
+            {
+              "id": "line_sensitivity_mv_v",
+              "selector": "line_sensitivity_mv_v",
+              "unit": "mV/V",
+              "limits": {
+                "lower": null,
+                "upper": 10,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "iq_a",
+              "selector": "iq_a",
+              "unit": "A",
+              "limits": {
+                "lower": null,
+                "upper": 5e-05,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "vref_min_v",
+              "selector": "vref_min_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.45,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "vref_max_v",
+              "selector": "vref_max_v",
+              "unit": "V",
+              "limits": {
+                "lower": null,
+                "upper": 0.65,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "vref_startup",
+          "analysis": "Tran",
+          "required": true,
+          "tb_id": "vref_startup",
+          "stimuli": {
+            "vdd_v": 1.0,
+            "iq_nominal_a": 5e-06,
+            "ramp_s": 0.001,
+            "stop_s": 0.003,
+            "max_step_s": 1e-05,
+            "final_window_s": 0.0003,
+            "startup_threshold_fraction": 0.2,
+            "startup_vref_threshold_v": 0.3,
+            "settle_fraction": 0.01
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "startup_time_s",
+              "selector": "startup_time_s",
+              "unit": "s",
+              "limits": {
+                "lower": null,
+                "upper": 0.0015,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "vref_final_v",
+              "selector": "vref_final_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.45,
+                "upper": 0.65,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "iq_final_a",
+              "selector": "iq_final_a",
+              "unit": "A",
+              "limits": {
+                "lower": null,
+                "upper": 5e-05,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "startup_engaged",
+              "selector": "startup_engaged",
+              "unit": "1",
+              "limits": {
+                "lower": 1,
+                "upper": 1,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

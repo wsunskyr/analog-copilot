@@ -1,0 +1,8 @@
+{
+  "description": "Measured native Spectre RC step-response example; 1 ns time constant within 3 percent and final voltage near 1 V.",
+  "version": 1,
+  "steps": [
+    {"id": "admission", "tool": "eda_preflight", "arguments": {"scope": "smoke", "domain": "spectre"}},
+    {"id": "simulate", "tool": "analog_simulate", "arguments": {}}
+  ]
+}

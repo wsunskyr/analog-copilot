@@ -1,0 +1,977 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "5037fa69a7db52150a551a6b63c0de9aff30b4dd783b95914a0912531777352f",
+    "name": "FILT_GMC_BIQUAD",
+    "family": "gm_c_filter",
+    "description": "Fully differential two-integrator Gm-C loop. The input and feedback pairs sum into the band-pass state. A forward pair drives the low-pass state, a fourth pair sets damping, and resistive common-mode sensing biases each pair of PMOS loads.",
+    "tags": [
+      "band_pass",
+      "biquad",
+      "differential",
+      "gm_c",
+      "low_pass"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "INP",
+        "direction": "input",
+        "role": "positive_input",
+        "net": "INP",
+        "binding": "connected"
+      },
+      {
+        "id": "INN",
+        "direction": "input",
+        "role": "negative_input",
+        "net": "INN",
+        "binding": "connected"
+      },
+      {
+        "id": "IBIAS",
+        "direction": "input",
+        "role": "bias_current",
+        "net": "IBIAS",
+        "binding": "connected"
+      },
+      {
+        "id": "BPP",
+        "direction": "output",
+        "role": "bandpass_positive",
+        "net": "BPP",
+        "binding": "connected"
+      },
+      {
+        "id": "BPN",
+        "direction": "output",
+        "role": "bandpass_negative",
+        "net": "BPN",
+        "binding": "connected"
+      },
+      {
+        "id": "LPP",
+        "direction": "output",
+        "role": "lowpass_positive",
+        "net": "LPP",
+        "binding": "connected"
+      },
+      {
+        "id": "LPN",
+        "direction": "output",
+        "role": "lowpass_negative",
+        "net": "LPN",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "BPN",
+      "BPP",
+      "CM_BP",
+      "CM_LP",
+      "IBIAS",
+      "INN",
+      "INP",
+      "LPN",
+      "LPP",
+      "T_DAMP",
+      "T_FB",
+      "T_FWD",
+      "T_IN",
+      "VDD",
+      "VSS"
+    ],
+    "devices": [
+      {
+        "id": "M_REF",
+        "role": "diode_bias",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "IBIAS",
+          "G": "IBIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_T_IN",
+        "role": "tail_current",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "T_IN",
+          "G": "IBIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_IN_P",
+        "role": "input_transconductor",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BPN",
+          "G": "INP",
+          "S": "T_IN",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_IN_N",
+        "role": "input_transconductor",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BPP",
+          "G": "INN",
+          "S": "T_IN",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_T_FB",
+        "role": "tail_current",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "T_FB",
+          "G": "IBIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_FB_P",
+        "role": "negative_feedback_transconductor",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BPP",
+          "G": "LPP",
+          "S": "T_FB",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_FB_N",
+        "role": "negative_feedback_transconductor",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BPN",
+          "G": "LPN",
+          "S": "T_FB",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_T_DAMP",
+        "role": "tail_current",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "T_DAMP",
+          "G": "IBIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_DAMP_P",
+        "role": "bandpass_damping",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BPP",
+          "G": "BPP",
+          "S": "T_DAMP",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_DAMP_N",
+        "role": "bandpass_damping",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BPN",
+          "G": "BPN",
+          "S": "T_DAMP",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_T_FWD",
+        "role": "tail_current",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "T_FWD",
+          "G": "IBIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_FWD_P",
+        "role": "forward_transconductor",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "LPN",
+          "G": "BPP",
+          "S": "T_FWD",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_FWD_N",
+        "role": "forward_transconductor",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "LPP",
+          "G": "BPN",
+          "S": "T_FWD",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BPP",
+        "role": "common_mode_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BPP",
+          "G": "CM_BP",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "R_BPP",
+        "role": "common_mode_sense",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "BPP",
+          "MINUS": "CM_BP"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_BPP",
+        "role": "integrator",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "BPP",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "M_BPN",
+        "role": "common_mode_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BPN",
+          "G": "CM_BP",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "R_BPN",
+        "role": "common_mode_sense",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "BPN",
+          "MINUS": "CM_BP"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_BPN",
+        "role": "integrator",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "BPN",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "M_LPP",
+        "role": "common_mode_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "LPP",
+          "G": "CM_LP",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "R_LPP",
+        "role": "common_mode_sense",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "LPP",
+          "MINUS": "CM_LP"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_LPP",
+        "role": "integrator",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "LPP",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "M_LPN",
+        "role": "common_mode_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "LPN",
+          "G": "CM_LP",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "R_LPN",
+        "role": "common_mode_sense",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "LPN",
+          "MINUS": "CM_LP"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_LPN",
+        "role": "integrator",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "LPN",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "match",
+        "members": [
+          "M_IN_P",
+          "M_IN_N"
+        ],
+        "id": "pair_in",
+        "ratios": {
+          "M_IN_P": "1",
+          "M_IN_N": "1"
+        }
+      },
+      {
+        "kind": "match",
+        "members": [
+          "M_FB_P",
+          "M_FB_N"
+        ],
+        "id": "pair_fb",
+        "ratios": {
+          "M_FB_P": "1",
+          "M_FB_N": "1"
+        }
+      },
+      {
+        "kind": "match",
+        "members": [
+          "M_DAMP_P",
+          "M_DAMP_N"
+        ],
+        "id": "pair_damp",
+        "ratios": {
+          "M_DAMP_P": "1",
+          "M_DAMP_N": "1"
+        }
+      },
+      {
+        "kind": "match",
+        "members": [
+          "M_FWD_P",
+          "M_FWD_N"
+        ],
+        "id": "pair_fwd",
+        "ratios": {
+          "M_FWD_P": "1",
+          "M_FWD_N": "1"
+        }
+      },
+      {
+        "kind": "mirror",
+        "members": [
+          "M_REF",
+          "M_T_IN",
+          "M_T_FB",
+          "M_T_DAMP",
+          "M_T_FWD"
+        ],
+        "id": "tail_bias",
+        "ratios": {
+          "M_REF": "1",
+          "M_T_IN": "1",
+          "M_T_FB": "1",
+          "M_T_DAMP": "7/5",
+          "M_T_FWD": "1"
+        }
+      },
+      {
+        "kind": "match",
+        "members": [
+          "M_BPP",
+          "M_BPN"
+        ],
+        "id": "loads_bp",
+        "ratios": {
+          "M_BPP": "1",
+          "M_BPN": "1"
+        }
+      },
+      {
+        "kind": "match",
+        "members": [
+          "M_LPP",
+          "M_LPN"
+        ],
+        "id": "loads_lp",
+        "ratios": {
+          "M_LPP": "1",
+          "M_LPN": "1"
+        }
+      },
+      {
+        "kind": "match",
+        "members": [
+          "C_BPP",
+          "C_BPN",
+          "C_LPP",
+          "C_LPN"
+        ],
+        "id": "state_capacitors",
+        "ratios": {
+          "C_BPP": "1",
+          "C_BPN": "1",
+          "C_LPP": "1",
+          "C_LPN": "1"
+        }
+      },
+      {
+        "kind": "match",
+        "members": [
+          "R_BPP",
+          "R_BPN",
+          "R_LPP",
+          "R_LPN"
+        ],
+        "id": "common_mode_resistors",
+        "ratios": {
+          "R_BPP": "1",
+          "R_BPN": "1",
+          "R_LPP": "1",
+          "R_LPN": "1"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "M_REF": {
+        "fingers": 1,
+        "l_over_min_l": 8.0,
+        "w_over_l": 4.166666666667,
+        "ratio_group": "tail_bias"
+      },
+      "M_T_IN": {
+        "fingers": 1,
+        "l_over_min_l": 8.0,
+        "w_over_l": 4.166666666667,
+        "ratio_group": "tail_bias"
+      },
+      "M_IN_P": {
+        "fingers": 1,
+        "l_over_min_l": 6.0,
+        "w_over_l": 5.555555555556,
+        "ratio_group": "pair_in"
+      },
+      "M_IN_N": {
+        "fingers": 1,
+        "l_over_min_l": 6.0,
+        "w_over_l": 5.555555555556,
+        "ratio_group": "pair_in"
+      },
+      "M_T_FB": {
+        "fingers": 1,
+        "l_over_min_l": 8.0,
+        "w_over_l": 4.166666666667,
+        "ratio_group": "tail_bias"
+      },
+      "M_FB_P": {
+        "fingers": 1,
+        "l_over_min_l": 6.0,
+        "w_over_l": 5.555555555556,
+        "ratio_group": "pair_fb"
+      },
+      "M_FB_N": {
+        "fingers": 1,
+        "l_over_min_l": 6.0,
+        "w_over_l": 5.555555555556,
+        "ratio_group": "pair_fb"
+      },
+      "M_T_DAMP": {
+        "fingers": 1,
+        "l_over_min_l": 8.0,
+        "w_over_l": 5.833333333333,
+        "ratio_group": "tail_bias"
+      },
+      "M_DAMP_P": {
+        "fingers": 1,
+        "l_over_min_l": 6.0,
+        "w_over_l": 7.777777777778,
+        "ratio_group": "pair_damp"
+      },
+      "M_DAMP_N": {
+        "fingers": 1,
+        "l_over_min_l": 6.0,
+        "w_over_l": 7.777777777778,
+        "ratio_group": "pair_damp"
+      },
+      "M_T_FWD": {
+        "fingers": 1,
+        "l_over_min_l": 8.0,
+        "w_over_l": 4.166666666667,
+        "ratio_group": "tail_bias"
+      },
+      "M_FWD_P": {
+        "fingers": 1,
+        "l_over_min_l": 6.0,
+        "w_over_l": 5.555555555556,
+        "ratio_group": "pair_fwd"
+      },
+      "M_FWD_N": {
+        "fingers": 1,
+        "l_over_min_l": 6.0,
+        "w_over_l": 5.555555555556,
+        "ratio_group": "pair_fwd"
+      },
+      "M_BPP": {
+        "fingers": 1,
+        "l_over_min_l": 6.666666666667,
+        "w_over_l": 25.5,
+        "ratio_group": "loads_bp"
+      },
+      "R_BPP": {
+        "fingers": 1,
+        "resistance_ohm": 750000.0,
+        "ratio_group": "common_mode_resistors"
+      },
+      "C_BPP": {
+        "fingers": 1,
+        "capacitance_f": 2e-12,
+        "ratio_group": "state_capacitors"
+      },
+      "M_BPN": {
+        "fingers": 1,
+        "l_over_min_l": 6.666666666667,
+        "w_over_l": 25.5,
+        "ratio_group": "loads_bp"
+      },
+      "R_BPN": {
+        "fingers": 1,
+        "resistance_ohm": 750000.0,
+        "ratio_group": "common_mode_resistors"
+      },
+      "C_BPN": {
+        "fingers": 1,
+        "capacitance_f": 2e-12,
+        "ratio_group": "state_capacitors"
+      },
+      "M_LPP": {
+        "fingers": 1,
+        "l_over_min_l": 6.666666666667,
+        "w_over_l": 7.5,
+        "ratio_group": "loads_lp"
+      },
+      "R_LPP": {
+        "fingers": 1,
+        "resistance_ohm": 750000.0,
+        "ratio_group": "common_mode_resistors"
+      },
+      "C_LPP": {
+        "fingers": 1,
+        "capacitance_f": 2e-12,
+        "ratio_group": "state_capacitors"
+      },
+      "M_LPN": {
+        "fingers": 1,
+        "l_over_min_l": 6.666666666667,
+        "w_over_l": 7.5,
+        "ratio_group": "loads_lp"
+      },
+      "R_LPN": {
+        "fingers": 1,
+        "resistance_ohm": 750000.0,
+        "ratio_group": "common_mode_resistors"
+      },
+      "C_LPN": {
+        "fingers": 1,
+        "capacitance_f": 2e-12,
+        "ratio_group": "state_capacitors"
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        },
+        "VCM": {
+          "vdd_fraction": 0.6
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "gmc_operating_point",
+          "analysis": "DC",
+          "tb_id": "gmc_operating_point",
+          "required": true,
+          "stimuli": {
+            "common_mode_fraction": 0.6,
+            "bias_a": 1e-05,
+            "dc_probe_v": 0.001
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "bp_offset_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0,
+                "upper": 0.003,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "bp_offset_v"
+            },
+            {
+              "id": "lp_offset_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0,
+                "upper": 0.003,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "lp_offset_v"
+            },
+            {
+              "id": "bp_common_mode_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.35,
+                "upper": 0.85,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "bp_common_mode_v"
+            },
+            {
+              "id": "lp_common_mode_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.35,
+                "upper": 0.85,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "lp_common_mode_v"
+            },
+            {
+              "id": "bias_voltage_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.22,
+                "upper": 0.75,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "bias_voltage_v"
+            }
+          ]
+        },
+        {
+          "id": "gmc_response",
+          "analysis": "AC",
+          "tb_id": "gmc_response",
+          "required": true,
+          "stimuli": {
+            "common_mode_fraction": 0.6,
+            "bias_a": 1e-05,
+            "start_hz": 1000.0,
+            "stop_hz": 1000000000.0,
+            "points_per_decade": 40
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "passband_gain_db",
+              "unit": "dB",
+              "limits": {
+                "lower": -2,
+                "upper": 2,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "passband_gain_db"
+            },
+            {
+              "id": "cutoff_hz",
+              "unit": "Hz",
+              "limits": {
+                "lower": 2000000.0,
+                "upper": 12000000.0,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "cutoff_hz"
+            },
+            {
+              "id": "stopband_at_10fc_db",
+              "unit": "dB",
+              "limits": {
+                "lower": 25,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "stopband_at_10fc_db"
+            },
+            {
+              "id": "bp_peak_gain_db",
+              "unit": "dB",
+              "limits": {
+                "lower": -8,
+                "upper": 3,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "bp_peak_gain_db"
+            },
+            {
+              "id": "bp_peak_over_dc_db",
+              "unit": "dB",
+              "limits": {
+                "lower": 12,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "bp_peak_over_dc_db"
+            },
+            {
+              "id": "bp_peak_over_10fc_db",
+              "unit": "dB",
+              "limits": {
+                "lower": 12,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "bp_peak_over_10fc_db"
+            },
+            {
+              "id": "bp_peak_to_fc",
+              "unit": "1",
+              "limits": {
+                "lower": 0.5,
+                "upper": 2.0,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "bp_peak_to_fc"
+            }
+          ]
+        },
+        {
+          "id": "gmc_step",
+          "analysis": "Tran",
+          "tb_id": "gmc_step",
+          "required": true,
+          "stimuli": {
+            "common_mode_fraction": 0.6,
+            "bias_a": 1e-05,
+            "step_v": 0.01,
+            "delay_s": 2.5e-07,
+            "edge_s": 1e-09,
+            "stop_s": 1.75e-06,
+            "max_step_s": 2e-09,
+            "settling_fraction": 0.02
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "settled_gain",
+              "unit": "V/V",
+              "limits": {
+                "lower": 0.8,
+                "upper": 1.2,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "settled_gain"
+            },
+            {
+              "id": "settling_s",
+              "unit": "s",
+              "limits": {
+                "lower": 0,
+                "upper": 1e-06,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "settling_s"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

@@ -1,0 +1,8 @@
+{
+  "description": "Bounded simulation/measurement/parameter-search loop. Supply netlist, measurements, specs and bounds in inputs.optimization; every candidate is a native run.",
+  "version": 1,
+  "steps": [
+    {"id": "admission", "tool": "eda_preflight", "arguments": {"scope": "smoke", "domain": "spectre"}},
+    {"id": "optimize", "tool": "analog_optimize", "arguments": "$input.optimization"}
+  ]
+}

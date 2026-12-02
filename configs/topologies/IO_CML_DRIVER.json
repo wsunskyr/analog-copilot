@@ -1,0 +1,450 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "89be4ff654fa966670ebfdeb2a42b22bf4495f084573b159a59a249fa2a907ed",
+    "name": "IO_CML_DRIVER",
+    "family": "mixed_io_cml",
+    "description": "High-speed differential CML buffer and line driver with poly resistor loads.",
+    "tags": [
+      "cml",
+      "differential",
+      "high_speed_io"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "INP",
+        "direction": "input",
+        "role": "differential_positive_input",
+        "net": "INP",
+        "binding": "connected"
+      },
+      {
+        "id": "INN",
+        "direction": "input",
+        "role": "differential_negative_input",
+        "net": "INN",
+        "binding": "connected"
+      },
+      {
+        "id": "BIAS",
+        "direction": "input",
+        "role": "tail_bias",
+        "net": "BIAS",
+        "binding": "connected"
+      },
+      {
+        "id": "OUTP",
+        "direction": "output",
+        "role": "differential_positive_output",
+        "net": "OUTP",
+        "binding": "connected"
+      },
+      {
+        "id": "OUTN",
+        "direction": "output",
+        "role": "differential_negative_output",
+        "net": "OUTN",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "VDD",
+      "VSS",
+      "INP",
+      "INN",
+      "BIAS",
+      "OUTP",
+      "OUTN",
+      "TAIL"
+    ],
+    "devices": [
+      {
+        "id": "M_TAIL",
+        "role": "tail_current_source",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "TAIL",
+          "G": "BIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_IP",
+        "role": "positive_input_pair",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OUTP",
+          "G": "INP",
+          "S": "TAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_IN",
+        "role": "negative_input_pair",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OUTN",
+          "G": "INN",
+          "S": "TAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BIAS",
+        "role": "bias_diode",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BIAS",
+          "G": "BIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOADP",
+        "role": "active_load_positive",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "OUTP",
+          "G": "BIAS",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOADN",
+        "role": "active_load_negative",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "OUTN",
+          "G": "BIAS",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "R_LP",
+        "role": "poly_load_positive",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "VDD",
+          "MINUS": "OUTP"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_LN",
+        "role": "poly_load_negative",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "VDD",
+          "MINUS": "OUTN"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_LOADP",
+        "role": "output_load_positive",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "OUTP",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "C_LOADN",
+        "role": "output_load_negative",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "OUTN",
+          "MINUS": "VSS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M_IP",
+          "M_IN"
+        ],
+        "id": "cml_input_pair"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "R_LP",
+          "R_LN"
+        ],
+        "id": "cml_load_pair",
+        "ratios": {
+          "R_LP": "1",
+          "R_LN": "1"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "M_TAIL": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M_IP": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1,
+        "ratio_group": "cml_input_pair"
+      },
+      "M_IN": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1,
+        "ratio_group": "cml_input_pair"
+      },
+      "M_BIAS": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M_LOADP": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M_LOADN": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "R_LP": {
+        "resistance_ohm": 120.0,
+        "fingers": 1,
+        "ratio_group": "cml_load_pair"
+      },
+      "R_LN": {
+        "resistance_ohm": 120.0,
+        "fingers": 1,
+        "ratio_group": "cml_load_pair"
+      },
+      "C_LOADP": {
+        "capacitance_f": 2e-13,
+        "fingers": 1
+      },
+      "C_LOADN": {
+        "capacitance_f": 2e-13,
+        "fingers": 1
+      },
+      "voltages": {
+        "vcm": {
+          "absolute_v": 0.5
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "cml_dc",
+          "analysis": "DC",
+          "required": true,
+          "tb_id": "cml_dc",
+          "stimuli": {
+            "vcm_v": {
+              "absolute_v": 0.5
+            },
+            "bias_v": {
+              "absolute_v": 0.65
+            }
+          },
+          "sweep": {
+            "axis": "VIN",
+            "values": [
+              0.9,
+              1.0,
+              1.1
+            ]
+          },
+          "checks": [
+            {
+              "id": "tail_current_a",
+              "selector": "tail_current_a",
+              "unit": "A",
+              "limits": {
+                "lower": 1e-05,
+                "upper": 0.005,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "common_mode_drop_v",
+              "selector": "common_mode_drop_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.0,
+                "upper": 0.35,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "cml_ac",
+          "analysis": "AC",
+          "required": true,
+          "tb_id": "cml_ac",
+          "stimuli": {
+            "vcm_v": {
+              "absolute_v": 0.5
+            }
+          },
+          "sweep": {
+            "axis": "FREQ",
+            "values": [
+              1000000.0,
+              100000000.0,
+              1000000000.0,
+              2000000000.0,
+              5000000000.0
+            ],
+            "start_hz": 1000000.0,
+            "stop_hz": 20000000000.0,
+            "points_per_decade": 20
+          },
+          "checks": [
+            {
+              "id": "diff_bw_hz",
+              "selector": "diff_bw_hz",
+              "unit": "Hz",
+              "limits": {
+                "lower": 2000000000.0,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "diff_gain_db",
+              "selector": "diff_gain_db",
+              "unit": "dB",
+              "limits": {
+                "lower": -100.0,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "cml_tran",
+          "analysis": "Tran",
+          "required": true,
+          "tb_id": "cml_tran",
+          "stimuli": {
+            "bit_rate_hz": 2000000000.0
+          },
+          "sweep": {
+            "axis": "BIT_RATE",
+            "values": [
+              2000000000.0
+            ],
+            "stop_s": 4e-09,
+            "max_step_s": 2e-12
+          },
+          "checks": [
+            {
+              "id": "swing_v",
+              "selector": "swing_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.02,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "rise_fall_symmetry",
+              "selector": "rise_fall_symmetry",
+              "unit": "ratio",
+              "limits": {
+                "lower": null,
+                "upper": 0.2,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

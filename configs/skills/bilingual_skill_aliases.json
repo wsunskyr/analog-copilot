@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "concepts": [
+    {
+      "aliases": ["原理图网格", "引脚对齐", "端子对齐", "吸附网格", "捕捉间距", "schSnapSpacing", "snap grid"],
+      "terms": "schematic snap grid spacing master pin alignment",
+      "skills": ["vse-grid-guidelines"]
+    },
+    {
+      "aliases": ["元件摆放", "摆放元件", "器件摆放", "对称原理图", "差分对摆放", "镜像摆放", "instance placement"],
+      "terms": "schematic place instances orientation differential pair mirror",
+      "skills": ["vse-place-instances"]
+    },
+    {
+      "aliases": ["电源轨直连", "电源主干", "供电主干", "原理图连线", "少碎标签", "碎标签", "信号直连", "电源轨", "supply trunk"],
+      "terms": "schematic wiring direct supply rail signal trunk wire labels",
+      "skills": ["vse-modify-schematic-wiring"]
+    },
+    {
+      "aliases": ["符号生成", "生成符号", "生成电路符号", "原理图符号", "symbol from schematic"],
+      "terms": "generate symbol from schematic cellview pin names directions",
+      "skills": ["vse-generate-symbol-from-cellview"]
+    },
+    {
+      "aliases": ["共质心", "共重心", "叉指匹配", "交指匹配", "交叉指", "交指", "common centroid", "common-centroid", "interdigitation"],
+      "terms": "common centroid interdigitation matching modgen array pattern finger ratio",
+      "skills": ["modgen-generation", "vfp-set-array-pattern"]
+    },
+    {
+      "aliases": ["源漏拼接", "扩散共享", "共享扩散", "扩散区拼接", "源漏共用", "diffusion sharing", "shared diffusion", "share diffusion", "lxChain"],
+      "terms": "abutment diffusion sharing lxChain selected layout instances",
+      "skills": ["vxl-abutment-chaining"]
+    },
+    {
+      "aliases": ["按原理图摆放", "按原理图放置", "照原理图摆放", "沿用原理图位置", "place like schematic"],
+      "terms": "place layout instances like reference schematic relative positions",
+      "skills": ["vxl-place-like-schematic"]
+    },
+    {
+      "aliases": ["从原理图生成版图", "原理图生成版图", "原理图转版图", "版图绑源", "lxGenFromSource"],
+      "terms": "generate layout from schematic connectivity source binding",
+      "skills": ["vxl-generate-layout-from-schematic"]
+    },
+    {
+      "aliases": ["版图连通性", "版图连接性", "版图开短路", "绑定检查", "lxGetConnRef", "layout connectivity"],
+      "terms": "check layout connectivity connectivity reference binding opens shorts",
+      "skills": ["vxl-check-layout-connectivity", "vxl-binder-status"]
+    },
+    {
+      "aliases": ["米勒电容阵列", "米勒补偿电容", "补偿电容阵列", "单位电容", "金属夹层电容", "金属绝缘金属电容", "物理电容", "电容拆分", "电容分片", "电容阵列", "MIM拆分", "MIM 拆分", "MIM电容", "MIM 电容", "MIM阵列", "MIM 阵列", "MIM array", "MIM capacitor", "MIM capacitors", "MIM cap", "MIM caps", "metal-insulator-metal capacitor", "mimcap", "Miller capacitor", "capacitor array", "unit capacitor", "aryX", "aryY"],
+      "terms": "mimcap capacitor array aryX aryY physical PCell CDF capacitor units",
+      "skills": ["analog-copilot", "vse-edit-properties"],
+      "exclude_skills": ["mim-spec", "mim-creating-initial-mimspec", "mim-writing-mimspec", "mim-pin-convention", "mim-debugging", "mim-simulating-mvs"]
+    },
+    {
+      "aliases": ["模块接口模型", "行为模型规范", "行为级接口模型", "MiM 行为模型", "MiM行为模型", "module interface model", "behavioral MiM", "MiM spec", "mim-spec", "mimspec", ".spec.mim", ".mim"],
+      "terms": "module interface model behavioral MiM spec validate simulate",
+      "skills": ["mim-spec", "mim-writing-mimspec"]
+    },
+    {
+      "aliases": ["模型与原理图对比", "模型对比原理图", "model versus schematic", "model vs schematic", "model-versus-schematic", "mvs", "dvs", "mim-simulating-mvs"],
+      "terms": "behavioral model schematic comparison MVS DVS av simulate",
+      "skills": ["mim-simulating-mvs"]
+    },
+    {
+      "aliases": ["MiM 引脚规范", "av convert", "mim-pin-convention"],
+      "terms": "behavioral MiM av convert pin naming convention",
+      "skills": ["mim-pin-convention"]
+    },
+    {
+      "aliases": ["MiM 编译报错", "MiM compiler", "mim-debugging"],
+      "terms": "debug MiMspec behavioral compiler errors Jacobian",
+      "skills": ["mim-debugging"]
+    },
+    {
+      "aliases": ["护环", "保护环", "衬底环", "guard ring", "guard-ring"],
+      "terms": "guard ring substrate well tie mature analog layout",
+      "skills": ["apr-mature-flow", "ci-modify-constraints"]
+    },
+    {
+      "aliases": ["不收敛", "收敛失败", "时间步过小", "时间步长过小", "瞬态步长", "timestep too small"],
+      "terms": "spectre transient convergence timestep homotopy diagnose",
+      "skills": ["spectre-tran-convergence-debug", "maestro-error-triage"]
+    },
+    {
+      "aliases": ["测量表达式", "测量公式", "测量指标", "输出表达式", "measurement expression"],
+      "terms": "maestro create measurement calculator output expression specification",
+      "skills": ["maestro-create-measurement"]
+    },
+    {
+      "aliases": ["仿真报错", "仿真错误", "仿真失败", "作业报错"],
+      "terms": "maestro error triage simulation job log failure",
+      "skills": ["maestro-error-triage"]
+    },
+    {
+      "aliases": ["后仿DSPF核查", "后仿寄生核查", "寄生网表核查", "寄生网表完整性", "抽取网表核对", "DSPF核查", "DSPF 检查", "DSPF integrity"],
+      "terms": "idspf DSPF integrity checker extracted parasitic netlist ports",
+      "skills": ["idspf-integrity-checker"]
+    },
+    {
+      "aliases": ["低压差稳压器", "低压差线性稳压", "低压差稳压", "LDO", "low dropout regulator"],
+      "terms": "LDO_REG low dropout regulator analog topology_search topology_resolve pass device feedback schematic simulation",
+      "skills": ["ci-circuit-prospector", "analog-copilot"]
+    },
+    {
+      "aliases": ["环振VCO", "环振 VCO", "环形压控振荡器", "环形振荡器", "环振", "ring VCO", "ring oscillator"],
+      "terms": "RING_VCO ring oscillator voltage controlled analog topology_search topology_resolve delay stages transient frequency",
+      "skills": ["ci-circuit-prospector", "analog-copilot"]
+    },
+    {
+      "aliases": ["带隙基准BGR", "带隙基准 BGR", "带隙基准", "带隙参考", "BGR", "bandgap reference"],
+      "terms": "BGR_REF bandgap reference analog topology_search topology_resolve PTAT CTAT bias temperature sweep",
+      "skills": ["ci-circuit-prospector", "analog-copilot"]
+    },
+    {
+      "aliases": ["波形数据库", "仿真波形", "波形分析"],
+      "terms": "waveform database WDB analyze simulation results",
+      "skills": ["wdb-analysis"]
+    },
+    {
+      "aliases": ["引脚方向", "端子朝向", "端子位置"],
+      "terms": "schematic pin location terminal orientation",
+      "skills": ["vse-pin-location"]
+    },
+    {
+      "aliases": ["原理图检查", "检查原理图", "schCheck"],
+      "terms": "check schematic connectivity markers errors warnings",
+      "skills": ["vse-check"]
+    }
+  ]
+}

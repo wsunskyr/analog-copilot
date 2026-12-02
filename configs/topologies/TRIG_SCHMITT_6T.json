@@ -1,0 +1,361 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "4351f5d2fca1ce97ec5fb5b7594abaaae7cdf4fd695f8503aa71f51f8f3c639d",
+    "name": "TRIG_SCHMITT_6T",
+    "family": "schmitt_trigger",
+    "description": "Inverting six-transistor CMOS Schmitt trigger. Output-controlled feedback biases the intermediate nodes in both complementary series stacks.",
+    "tags": [
+      "hysteresis",
+      "schmitt",
+      "trigger"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "IN",
+        "direction": "input",
+        "role": "signal_input",
+        "net": "IN",
+        "binding": "connected"
+      },
+      {
+        "id": "OUT",
+        "direction": "output",
+        "role": "logic_output",
+        "net": "OUT",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "IN",
+      "OUT",
+      "VDD",
+      "VSS",
+      "XN",
+      "XP"
+    ],
+    "devices": [
+      {
+        "id": "M_NTOP",
+        "role": "stack_n_output",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "IN",
+          "S": "XN",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_NBOT",
+        "role": "stack_n_rail",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "XN",
+          "G": "IN",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_NFB",
+        "role": "positive_feedback_n",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "VDD",
+          "G": "OUT",
+          "S": "XN",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PTOP",
+        "role": "stack_p_rail",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "XP",
+          "G": "IN",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PBOT",
+        "role": "stack_p_output",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "IN",
+          "S": "XP",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_PFB",
+        "role": "positive_feedback_p",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "VSS",
+          "G": "OUT",
+          "S": "XP",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "match",
+        "members": [
+          "M_NTOP",
+          "M_NBOT"
+        ],
+        "id": "n_stack",
+        "ratios": {
+          "M_NTOP": "1",
+          "M_NBOT": "1"
+        }
+      },
+      {
+        "kind": "match",
+        "members": [
+          "M_PTOP",
+          "M_PBOT"
+        ],
+        "id": "p_stack",
+        "ratios": {
+          "M_PTOP": "1",
+          "M_PBOT": "1"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "M_NTOP": {
+        "fingers": 1,
+        "l_over_min_l": 2.0,
+        "w_over_l": 6.666666666667,
+        "ratio_group": "n_stack"
+      },
+      "M_NBOT": {
+        "fingers": 1,
+        "l_over_min_l": 2.0,
+        "w_over_l": 6.666666666667,
+        "ratio_group": "n_stack"
+      },
+      "M_NFB": {
+        "fingers": 1,
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0
+      },
+      "M_PTOP": {
+        "fingers": 1,
+        "l_over_min_l": 2.0,
+        "w_over_l": 13.333333333333,
+        "ratio_group": "p_stack"
+      },
+      "M_PBOT": {
+        "fingers": 1,
+        "l_over_min_l": 2.0,
+        "w_over_l": 13.333333333333,
+        "ratio_group": "p_stack"
+      },
+      "M_PFB": {
+        "fingers": 1,
+        "l_over_min_l": 2.0,
+        "w_over_l": 20.0
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "schmitt_slow_ramp",
+          "analysis": "Tran",
+          "tb_id": "schmitt_slow_ramp",
+          "required": true,
+          "stimuli": {
+            "initial_s": 5e-07,
+            "ramp_s": 4e-06,
+            "plateau_s": 5e-07,
+            "max_step_s": 5e-09,
+            "load_f": 1e-14
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "vih_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.5,
+                "upper": 0.95,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "vih_v"
+            },
+            {
+              "id": "vil_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.05,
+                "upper": 0.5,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "vil_v"
+            },
+            {
+              "id": "hysteresis_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.15,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "hysteresis_v"
+            },
+            {
+              "id": "vol_v",
+              "unit": "V",
+              "limits": {
+                "lower": -0.02,
+                "upper": 0.05,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "vol_v"
+            },
+            {
+              "id": "voh_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.95,
+                "upper": 1.02,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "voh_v"
+            }
+          ]
+        },
+        {
+          "id": "schmitt_noisy_edge",
+          "analysis": "Tran",
+          "tb_id": "schmitt_noisy_edge",
+          "required": true,
+          "stimuli": {
+            "initial_s": 5e-07,
+            "ramp_s": 4e-06,
+            "plateau_s": 5e-07,
+            "max_step_s": 5e-09,
+            "load_f": 1e-14,
+            "noise_peak_v": 0.055,
+            "noise_cycles": 32
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "extra_transitions",
+              "unit": "1",
+              "limits": {
+                "lower": 0,
+                "upper": 0,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "extra_transitions"
+            },
+            {
+              "id": "input_reversals",
+              "unit": "1",
+              "limits": {
+                "lower": 60,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "input_reversals"
+            },
+            {
+              "id": "vol_v",
+              "unit": "V",
+              "limits": {
+                "lower": -0.02,
+                "upper": 0.05,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "vol_v"
+            },
+            {
+              "id": "voh_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.95,
+                "upper": 1.02,
+                "lower_closed": true,
+                "upper_closed": true
+              },
+              "selector": "voh_v"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

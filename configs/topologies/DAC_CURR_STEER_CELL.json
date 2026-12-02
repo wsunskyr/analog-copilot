@@ -1,0 +1,396 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "9434b441e145af26cfa239434bb0330fb164f152cfc5357c47c6648aa751f6bb",
+    "name": "DAC_CURR_STEER_CELL",
+    "family": "data_conversion",
+    "description": "Cascode differential current-steering DAC unit cell with swing-reduced switch driver.",
+    "tags": [
+      "analog",
+      "family6",
+      "precision"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "INP",
+        "direction": "input",
+        "role": "differential_input",
+        "net": "INP",
+        "binding": "connected"
+      },
+      {
+        "id": "INN",
+        "direction": "input",
+        "role": "differential_input",
+        "net": "INN",
+        "binding": "connected"
+      },
+      {
+        "id": "CLK",
+        "direction": "input",
+        "role": "clock",
+        "net": "CLK",
+        "binding": "connected"
+      },
+      {
+        "id": "IOUTP",
+        "direction": "output",
+        "role": "current_output",
+        "net": "IOUTP",
+        "binding": "connected"
+      },
+      {
+        "id": "IOUTN",
+        "direction": "output",
+        "role": "current_output",
+        "net": "IOUTN",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "VDD",
+      "VSS",
+      "INP",
+      "INN",
+      "CLK",
+      "IOUTP",
+      "IOUTN",
+      "TAIL",
+      "NP",
+      "NN",
+      "BIAS",
+      "BIASP",
+      "BIASN",
+      "CLKB"
+    ],
+    "devices": [
+      {
+        "id": "M_INP",
+        "role": "input_pair_p",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NP",
+          "G": "INP",
+          "S": "TAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_INN",
+        "role": "input_pair_n",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "NN",
+          "G": "INN",
+          "S": "TAIL",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_TAIL",
+        "role": "tail_source",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "TAIL",
+          "G": "BIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOADP",
+        "role": "cascode_load_p",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "IOUTP",
+          "G": "BIASP",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOADN",
+        "role": "cascode_load_n",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "IOUTN",
+          "G": "BIASN",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_SWP",
+        "role": "steering_switch_p",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "IOUTP",
+          "G": "CLK",
+          "S": "NP",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_SWN",
+        "role": "steering_switch_n",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "IOUTN",
+          "G": "CLK",
+          "S": "NN",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_DRV_N",
+        "role": "driver_n",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "CLK",
+          "G": "CLKB",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_DRV_P",
+        "role": "driver_p",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "CLKB",
+          "G": "CLK",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M_INP",
+          "M_INN"
+        ],
+        "id": "PAIR",
+        "ratios": {
+          "M_INP": "1",
+          "M_INN": "1"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_LOADP",
+          "M_LOADN"
+        ],
+        "id": "LOAD",
+        "ratios": {
+          "M_LOADP": "1",
+          "M_LOADN": "1"
+        }
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M_SWP",
+          "M_SWN"
+        ],
+        "id": "SW",
+        "ratios": {
+          "M_SWP": "1",
+          "M_SWN": "1"
+        }
+      }
+    ],
+    "normalized_sizes": {
+      "M_INP": {
+        "l_over_min_l": 3.0,
+        "w_over_l": 8.0,
+        "fingers": 1,
+        "ratio_group": "PAIR"
+      },
+      "M_INN": {
+        "l_over_min_l": 3.0,
+        "w_over_l": 8.0,
+        "fingers": 1,
+        "ratio_group": "PAIR"
+      },
+      "M_TAIL": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 4.0,
+        "fingers": 1
+      },
+      "M_LOADP": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 10.0,
+        "fingers": 1,
+        "ratio_group": "LOAD"
+      },
+      "M_LOADN": {
+        "l_over_min_l": 4.0,
+        "w_over_l": 10.0,
+        "fingers": 1,
+        "ratio_group": "LOAD"
+      },
+      "M_SWP": {
+        "l_over_min_l": 3.0,
+        "w_over_l": 6.0,
+        "fingers": 1,
+        "ratio_group": "SW"
+      },
+      "M_SWN": {
+        "l_over_min_l": 3.0,
+        "w_over_l": 6.0,
+        "fingers": 1,
+        "ratio_group": "SW"
+      },
+      "M_DRV_N": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 4.0,
+        "fingers": 1
+      },
+      "M_DRV_P": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 4.0,
+        "fingers": 1
+      },
+      "voltages": {
+        "VDD": {
+          "vdd_fraction": 1.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "current_switching",
+          "analysis": "Tran",
+          "required": true,
+          "tb_id": "current_switching",
+          "stimuli": {
+            "vdd_v": 1.0,
+            "common_mode_v": 0.5,
+            "input_diff_v": 0.1,
+            "output_common_mode_v": 0.5,
+            "period_s": 1e-06,
+            "clock_delay_s": 2e-07,
+            "high_time_s": 4.5e-07,
+            "edge_s": 1e-08,
+            "stop_s": 4e-06,
+            "max_step_s": 1e-08,
+            "settle_start_s": 3e-06,
+            "settle_window_s": 5e-07,
+            "switch_start_s": 2e-07,
+            "settling_fraction": 0.01,
+            "output_impedance_ohm": 50000
+          },
+          "sweep": {},
+          "checks": [
+            {
+              "id": "settling_s",
+              "selector": "settling_s",
+              "unit": "s",
+              "limits": {
+                "lower": null,
+                "upper": 2e-07,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "output_impedance_ohm",
+              "selector": "output_impedance_ohm",
+              "unit": "ohm",
+              "limits": {
+                "lower": 10000,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "glitch_energy_j",
+              "selector": "glitch_energy_j",
+              "unit": "J",
+              "limits": {
+                "lower": null,
+                "upper": 1e-12,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

@@ -1,0 +1,601 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "fb1c01742da504a7f66beee657befad0df17e5433622c6d4cf11af5d8622da0f",
+    "name": "AMP_LIMITING_3S",
+    "family": "mixed_signal_amplifier",
+    "description": "Three-stage wideband differential Cherry-Hooper limiting amplifier chain.",
+    "tags": [
+      "cherry_hooper",
+      "differential",
+      "limiting",
+      "wideband"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "INP",
+        "direction": "input",
+        "role": "differential_positive_input",
+        "net": "INP",
+        "binding": "connected"
+      },
+      {
+        "id": "INN",
+        "direction": "input",
+        "role": "differential_negative_input",
+        "net": "INN",
+        "binding": "connected"
+      },
+      {
+        "id": "OUTP",
+        "direction": "output",
+        "role": "differential_positive_output",
+        "net": "OUTP",
+        "binding": "connected"
+      },
+      {
+        "id": "OUTN",
+        "direction": "output",
+        "role": "differential_negative_output",
+        "net": "OUTN",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "VDD",
+      "VSS",
+      "INP",
+      "INN",
+      "OUTP",
+      "OUTN",
+      "S1P",
+      "S1N",
+      "S2P",
+      "S2N",
+      "TAIL1",
+      "TAIL2",
+      "TAIL3",
+      "BIAS"
+    ],
+    "devices": [
+      {
+        "id": "M1_P",
+        "role": "stage_1_positive_pair",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "S1P",
+          "G": "INP",
+          "S": "TAIL1",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M1_N",
+        "role": "stage_1_negative_pair",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "S1N",
+          "G": "INN",
+          "S": "TAIL1",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M1_TAIL",
+        "role": "stage_1_tail",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "TAIL1",
+          "G": "BIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M1_LP",
+        "role": "stage_1_positive_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "S1P",
+          "G": "BIAS",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M1_LN",
+        "role": "stage_1_negative_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "S1N",
+          "G": "BIAS",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M2_P",
+        "role": "stage_2_positive_pair",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "S2P",
+          "G": "S1P",
+          "S": "TAIL2",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M2_N",
+        "role": "stage_2_negative_pair",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "S2N",
+          "G": "S1N",
+          "S": "TAIL2",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M2_TAIL",
+        "role": "stage_2_tail",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "TAIL2",
+          "G": "BIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M2_LP",
+        "role": "stage_2_positive_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "S2P",
+          "G": "BIAS",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M2_LN",
+        "role": "stage_2_negative_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "S2N",
+          "G": "BIAS",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M3_P",
+        "role": "stage_3_positive_pair",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OUTP",
+          "G": "S2P",
+          "S": "TAIL3",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M3_N",
+        "role": "stage_3_negative_pair",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OUTN",
+          "G": "S2N",
+          "S": "TAIL3",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M3_TAIL",
+        "role": "stage_3_tail",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "TAIL3",
+          "G": "BIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M3_LP",
+        "role": "stage_3_positive_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "OUTP",
+          "G": "BIAS",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M3_LN",
+        "role": "stage_3_negative_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "OUTN",
+          "G": "BIAS",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BIAS_N",
+        "role": "bias_reference",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "BIAS",
+          "G": "BIAS",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BIAS_P",
+        "role": "bias_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BIAS",
+          "G": "BIAS",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "kind": "matching",
+        "members": [
+          "M1_P",
+          "M1_N"
+        ],
+        "id": "amp_pair_1"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M2_P",
+          "M2_N"
+        ],
+        "id": "amp_pair_2"
+      },
+      {
+        "kind": "matching",
+        "members": [
+          "M3_P",
+          "M3_N"
+        ],
+        "id": "amp_pair_3"
+      }
+    ],
+    "normalized_sizes": {
+      "M1_P": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1,
+        "ratio_group": "amp_pair_1"
+      },
+      "M1_N": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1,
+        "ratio_group": "amp_pair_1"
+      },
+      "M1_TAIL": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M1_LP": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M1_LN": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M2_P": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1,
+        "ratio_group": "amp_pair_2"
+      },
+      "M2_N": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1,
+        "ratio_group": "amp_pair_2"
+      },
+      "M2_TAIL": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M2_LP": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M2_LN": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M3_P": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1,
+        "ratio_group": "amp_pair_3"
+      },
+      "M3_N": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1,
+        "ratio_group": "amp_pair_3"
+      },
+      "M3_TAIL": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M3_LP": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M3_LN": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M_BIAS_N": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      },
+      "M_BIAS_P": {
+        "l_over_min_l": 2.0,
+        "w_over_l": 10.0,
+        "fingers": 1
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "amp_ac",
+          "analysis": "AC",
+          "required": true,
+          "tb_id": "amp_ac",
+          "stimuli": {
+            "common_mode_v": 0.5
+          },
+          "sweep": {
+            "axis": "FREQ",
+            "values": [
+              1000000.0,
+              100000000.0,
+              1000000000.0,
+              5000000000.0,
+              10000000000.0
+            ],
+            "start_hz": 1000000.0,
+            "stop_hz": 20000000000.0,
+            "points_per_decade": 20
+          },
+          "checks": [
+            {
+              "id": "gain_db",
+              "selector": "gain_db",
+              "unit": "dB",
+              "limits": {
+                "lower": 24.0,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "bw_hz",
+              "selector": "bw_hz",
+              "unit": "Hz",
+              "limits": {
+                "lower": 1000000000.0,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "amp_limiting",
+          "analysis": "Tran",
+          "required": true,
+          "tb_id": "amp_limiting",
+          "stimuli": {
+            "small_input_vpp": 0.01,
+            "large_input_vpp": 0.2
+          },
+          "sweep": {
+            "axis": "INPUT_VPP",
+            "values": [
+              0.01,
+              0.2
+            ],
+            "stop_s": 4e-09,
+            "max_step_s": 2e-12
+          },
+          "checks": [
+            {
+              "id": "small_swing_v",
+              "selector": "small_swing_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.005,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "large_swing_v",
+              "selector": "large_swing_v",
+              "unit": "V",
+              "limits": {
+                "lower": 0.2,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "limiting_ratio",
+              "selector": "limiting_ratio",
+              "unit": "ratio",
+              "limits": {
+                "lower": 5.0,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "rise_fall_symmetry",
+              "selector": "rise_fall_symmetry",
+              "unit": "ratio",
+              "limits": {
+                "lower": null,
+                "upper": 0.25,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

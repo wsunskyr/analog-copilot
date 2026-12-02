@@ -1,0 +1,302 @@
+{
+  "schema_version": 2,
+  "skeleton": {
+    "id": "7c96c80164927232789535eea82a86c873215e71b25a51d33c4e6b0d624135a2",
+    "name": "SENS_CSA_FRONT",
+    "family": "sensor_frontend",
+    "description": "Low-noise capacitive charge-sensitive amplifier front-end with reset and feedback resistor.",
+    "tags": [
+      "charge_sensitive",
+      "csa",
+      "low_noise",
+      "sensor"
+    ],
+    "pins": [
+      {
+        "id": "VDD",
+        "direction": "inout",
+        "role": "power",
+        "net": "VDD",
+        "binding": "connected"
+      },
+      {
+        "id": "VSS",
+        "direction": "inout",
+        "role": "ground",
+        "net": "VSS",
+        "binding": "connected"
+      },
+      {
+        "id": "IN",
+        "direction": "input",
+        "role": "charge_input",
+        "net": "IN",
+        "binding": "connected"
+      },
+      {
+        "id": "RESET",
+        "direction": "input",
+        "role": "reset_control",
+        "net": "RESET",
+        "binding": "connected"
+      },
+      {
+        "id": "OUT",
+        "direction": "output",
+        "role": "charge_output",
+        "net": "OUT",
+        "binding": "connected"
+      }
+    ],
+    "nets": [
+      "VDD",
+      "VSS",
+      "IN",
+      "RESET",
+      "OUT",
+      "FB",
+      "BIAS"
+    ],
+    "devices": [
+      {
+        "id": "M_IN",
+        "role": "charge_input_device",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "IN",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_LOAD",
+        "role": "cascode_load",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "OUT",
+          "G": "BIAS",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_BIAS",
+        "role": "bias_reference",
+        "device_kind": "pmos",
+        "terminals": {
+          "D": "BIAS",
+          "G": "BIAS",
+          "S": "VDD",
+          "B": "VDD"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "M_RESET",
+        "role": "feedback_reset_switch",
+        "device_kind": "nmos",
+        "terminals": {
+          "D": "FB",
+          "G": "RESET",
+          "S": "VSS",
+          "B": "VSS"
+        },
+        "terminal_order": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "id": "C_F",
+        "role": "feedback_capacitor",
+        "device_kind": "capacitor",
+        "terminals": {
+          "PLUS": "OUT",
+          "MINUS": "FB"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_FB",
+        "role": "baseline_restoration_resistor",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "FB",
+          "MINUS": "OUT"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      },
+      {
+        "id": "R_BIAS",
+        "role": "bias_resistor",
+        "device_kind": "resistor",
+        "terminals": {
+          "PLUS": "VDD",
+          "MINUS": "BIAS"
+        },
+        "terminal_order": [
+          "PLUS",
+          "MINUS"
+        ]
+      }
+    ],
+    "groups": [],
+    "normalized_sizes": {
+      "M_IN": {
+        "l_over_min_l": 3.0,
+        "w_over_l": 8.0,
+        "fingers": 1
+      },
+      "M_LOAD": {
+        "l_over_min_l": 3.0,
+        "w_over_l": 8.0,
+        "fingers": 1
+      },
+      "M_BIAS": {
+        "l_over_min_l": 3.0,
+        "w_over_l": 8.0,
+        "fingers": 1
+      },
+      "M_RESET": {
+        "l_over_min_l": 3.0,
+        "w_over_l": 8.0,
+        "fingers": 1
+      },
+      "C_F": {
+        "capacitance_f": 1e-12,
+        "fingers": 1
+      },
+      "R_FB": {
+        "resistance_ohm": 1000000000.0,
+        "fingers": 1
+      },
+      "R_BIAS": {
+        "resistance_ohm": 100000.0,
+        "fingers": 1
+      },
+      "voltages": {
+        "reset_high": {
+          "vdd_fraction": 1.0
+        }
+      }
+    },
+    "contract": {
+      "tests": [
+        {
+          "id": "csa_charge",
+          "analysis": "Tran",
+          "required": true,
+          "tb_id": "csa_charge",
+          "stimuli": {
+            "q_in_c": 1e-15,
+            "feedback_tau_s": 5e-07
+          },
+          "sweep": {
+            "axis": "Q_IN",
+            "values": [
+              1e-15,
+              2e-15,
+              5e-15
+            ],
+            "stop_s": 5e-06,
+            "max_step_s": 1e-09
+          },
+          "checks": [
+            {
+              "id": "conversion_gain_v_per_c",
+              "selector": "conversion_gain_v_per_c",
+              "unit": "V/C",
+              "limits": {
+                "lower": 500000000000.0,
+                "upper": null,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "peaking_time_s",
+              "selector": "peaking_time_s",
+              "unit": "s",
+              "limits": {
+                "lower": 0.0,
+                "upper": 5e-06,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            },
+            {
+              "id": "baseline_tau_s",
+              "selector": "baseline_tau_s",
+              "unit": "s",
+              "limits": {
+                "lower": 1e-07,
+                "upper": 0.005,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "csa_reset",
+          "analysis": "Tran",
+          "required": true,
+          "tb_id": "csa_reset",
+          "stimuli": {
+            "q_in_c": 1e-15,
+            "reset_asserted": 1
+          },
+          "sweep": {
+            "axis": "RESET",
+            "values": [
+              0,
+              1
+            ],
+            "stop_s": 2e-06,
+            "max_step_s": 1e-09
+          },
+          "checks": [
+            {
+              "id": "reset_residual_v",
+              "selector": "reset_residual_v",
+              "unit": "V",
+              "limits": {
+                "lower": null,
+                "upper": 0.01,
+                "lower_closed": true,
+                "upper_closed": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "snapshots": []
+}

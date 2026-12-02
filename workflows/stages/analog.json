@@ -1,0 +1,149 @@
+{
+  "description": "Compose one or more analog stages in canonical order. Each advance runs the current stage. A passing stage publishes its outputs and makes the next selected stage eligible for prepare or advance.",
+  "version": 1,
+  "managed_controls": {
+    "corner_policy": "workflow_stage uses TT by default. Set prompt_before_signoff or signoff=true to select corners before simulation. Standalone Post-Sim selects from frozen snapshots. Maestro run and sizing need a saved setup or frozen plan for the selected corners.",
+    "layout_refinement": "A selected layout, DRC, LVS, PEX, Post-Sim chain has two automatic layout-fix iterations by default. max_layout_fix_iterations overrides the cap from zero to three. A measured Post-Sim shortfall can pause for a signed tradeoff.",
+    "run_budget": "Set max_stage_dispatches or run_budget with max_stage_dispatches and/or max_wall_s. Limits apply before new managed child calls. A signed extension grants another tranche of the configured budget.",
+    "bundle": "Use workflow_stage with op=bundle and the original run_id and session_id to archive available checked evidence."
+  },
+  "inputs": {
+    "stages": "Ordered list of stage IDs. Required on the first call for a run_id.",
+    "interaction": "interactive (default) or autopilot.",
+    "operation": "prepare (entry check and card only) or advance (default). Reuse the same run_id.",
+    "card_ack": {"card_id": "ID from prepare or awaiting_card", "decision": "continue, modify, or stop"},
+    "external_artifacts": "Artifact references shared by stages. A file has path (inside data_dir/runs or data_dir/designs) and sha256. An OA reference has cellview with lib, cell, view and revision (SHA-256 of the primary saved OA file from the selected bridge). Inline intent has value and its canonical JSON sha256.",
+    "stage_inputs": "Map by stage ID. Each stage accepts arguments, artifacts, and specs (metric name to min/max/target contract). DRC violations, LVS ERC errors, and PEX errors are reserved zero-count checks. Pre-Sim also accepts expected_points and operating_regions; Layout accepts requires_visual_selection and completion_target (routed by default); Post-Sim accepts delta_specs."
+  },
+  "artifact_contracts": {
+    "schematic_intent": "Inline tool arguments for virtuoso_schematic_draw.",
+    "layout_intent": "Inline VXL arguments or a verified reference for workflow_stage. check_binding admits a saved layout. gen_from_source and promote_pulsic produce placement. Routed completion requires verified physical routing evidence for the saved layout revision.",
+    "gds_and_cdl": "Verified files at paths shared with the PV backend. Use saved OA revisions to let Virtuoso export instead.",
+    "lvs_receipt": "Inline or JSON file containing verification_status=passed and a sources map of GDS/layout and CDL/schematic role names to their SHA-256 identities.",
+    "pex_manifest": "Reference to the checked DSPF file. The extracting child must publish it at data.stage_outputs.pex_manifest.",
+    "tb_snapshot": "Saved schematic testbench cellview with an open Maestro setup whose active tests use that testbench and DUT. Use the Maestro run argument contract. For Post-Sim, a frozen Spectre deck with one relative dspf_include using port_order=sch and a single matching DUT instance.",
+    "pre_baseline": "Pre-Sim metrics for optional absolute Post-Sim delta bounds.",
+    "sizing_publication": "Verified CDF sizing publishes the reserved draft schematic and its fixed recheck baseline. Later stages must provide matching exports and testbench snapshots for the new revision.",
+    "maestro_revision": "A native Maestro run requires a saved schematic testbench and DUT in tb_snapshot, with maestro_setup_sha256 covering the active setup. Read back the setup and both OA revisions before and after the history.",
+    "vxl_readback": "Pass layout_rev and gds to check a previously exported layout. Bind the GDS reference and routing evidence to the saved layout revision."
+  },
+  "stages": [
+    {
+      "id": "schematic",
+      "label": "Schematic",
+      "required_artifacts": ["schematic_intent"],
+      "produced_artifacts": ["schematic_rev"],
+      "planned_tools": ["virtuoso_schematic_draw"],
+      "gate1_criteria": ["schCheck reports zero errors, saved connectivity matches, and any requested symbol is saved."],
+      "gate2_criteria": ["Check declared numeric bounds, or record that this schematic has no numeric requirements."]
+    },
+    {
+      "id": "pre_sim",
+      "label": "Pre-Sim",
+      "required_artifacts": ["schematic_rev", "tb_snapshot"],
+      "produced_artifacts": ["pre_baseline"],
+      "planned_tools": ["virtuoso_maestro"],
+      "gate1_criteria": ["The completed Maestro points match the verified DUT and testbench binding, and declared device operating regions match."],
+      "gate2_criteria": ["All configured Maestro specs and additional numeric bounds have passing measurements."]
+    },
+    {
+      "id": "layout",
+      "label": "Layout",
+      "required_artifacts": ["schematic_rev", "layout_intent"],
+      "produced_artifacts": ["layout_rev"],
+      "planned_tools": ["virtuoso_vxl"],
+      "gate1_criteria": ["The saved layout readback confirms source binding with no missing instances, pins, labels, or nets."],
+      "gate2_criteria": ["Verify revision-matched physical routing by default or report the explicitly requested placement scope. Report pending DRC, LVS and PEX separately."]
+    },
+    {
+      "id": "drc",
+      "label": "DRC",
+      "required_artifacts": [["gds", "layout_rev"]],
+      "produced_artifacts": ["drc_receipt"],
+      "planned_tools": ["virtuoso_pv"],
+      "gate1_criteria": ["The native DRC report is complete and confirms execution of a nonempty ruleset."],
+      "gate2_criteria": ["Zero DRC violations within the executed deck and block or full-chip scope."]
+    },
+    {
+      "id": "lvs",
+      "label": "LVS",
+      "required_artifacts": [["gds", "layout_rev"], ["cdl", "schematic_rev"]],
+      "produced_artifacts": ["lvs_receipt"],
+      "planned_tools": ["virtuoso_pv"],
+      "gate1_criteria": ["The completed LVS report confirms correct source and layout equivalence."],
+      "gate2_criteria": ["Native ERC count is zero and any additional bounds pass."]
+    },
+    {
+      "id": "pex",
+      "label": "PEX",
+      "required_artifacts": [["gds", "layout_rev"], ["cdl", "schematic_rev"], "lvs_receipt"],
+      "produced_artifacts": ["pex_manifest"],
+      "planned_tools": ["virtuoso_pv"],
+      "gate1_criteria": ["Extraction report completed and the backend returned a hash-verified DSPF artifact."],
+      "gate2_criteria": ["Extraction reports zero errors and declared parasitic bounds are measured and pass."]
+    },
+    {
+      "id": "post_sim",
+      "label": "Post-Sim",
+      "required_artifacts": ["pex_manifest", "tb_snapshot"],
+      "produced_artifacts": ["post_report"],
+      "planned_tools": ["analog_simulate"],
+      "gate1_criteria": ["Native Spectre completes the frozen testbench with the intended DSPF and no schematic fallback."],
+      "gate2_criteria": ["All configured post-layout specs and any paired baseline delta bounds pass."]
+    }
+  ],
+  "stage_specs": [
+    {
+      "id": "schematic",
+      "label": "Schematic",
+      "required_roles": ["schematic_intent"],
+      "emitted_roles": ["schematic_rev", "pin_contract", "cdl", "design_matching_contract"],
+      "actions": ["virtuoso_schematic_draw", "virtuoso_schematic_patch", "virtuoso_query:cell_summary", "virtuoso_export_stage_artifacts"]
+    },
+    {
+      "id": "pre_sim",
+      "label": "Pre-Sim",
+      "required_roles": ["schematic_rev", "pin_contract", "tb_snapshot", "test_plan"],
+      "optional_inputs": ["design_matching_contract"],
+      "emitted_roles": ["schematic_rev", "pin_contract", "cdl", "tb_snapshot", "pre_baseline", "design_matching_contract"],
+      "actions": ["virtuoso_symbol_generate", "virtuoso_schematic_draw", "virtuoso_maestro:run", "virtuoso_maestro:setup", "virtuoso_maestro:results", "virtuoso_pre_sim_size:start", "virtuoso_pre_sim_size:resume", "virtuoso_export_stage_artifacts"]
+    },
+    {
+      "id": "layout",
+      "label": "Layout",
+      "required_roles": ["schematic_rev", "pin_contract", "layout_intent"],
+      "optional_inputs": ["design_matching_contract"],
+      "emitted_roles": ["layout_rev", "gds"],
+      "completion_target": "routed",
+      "actions": ["virtuoso_vxl:check_binding", "virtuoso_vxl:gen_from_source", "virtuoso_vxl:promote_pulsic", "virtuoso_vxl:place_pins", "virtuoso_vxl:route", "virtuoso_vxl:export_gds", "virtuoso_export_stage_artifacts"]
+    },
+    {
+      "id": "drc",
+      "label": "DRC",
+      "required_roles": ["layout_rev", "gds", "drc_policy"],
+      "emitted_roles": ["drc_receipt"],
+      "actions": ["virtuoso_pv:drc"]
+    },
+    {
+      "id": "lvs",
+      "label": "LVS",
+      "required_roles": ["layout_rev", "gds", "schematic_rev", "cdl", "pin_contract", "lvs_policy"],
+      "emitted_roles": ["lvs_receipt"],
+      "actions": ["virtuoso_pv:lvs"]
+    },
+    {
+      "id": "pex",
+      "label": "PEX",
+      "required_roles": ["layout_rev", "gds", "schematic_rev", "cdl", "pin_contract", "lvs_receipt", "pex_policy"],
+      "emitted_roles": ["pex_manifest"],
+      "actions": ["eda_pex_dspf", "virtuoso_pv:pex"]
+    },
+    {
+      "id": "post_sim",
+      "label": "Post-Sim",
+      "required_roles": ["pex_manifest", "tb_snapshot", "test_plan", "post_policy"],
+      "emitted_roles": ["post_report"],
+      "actions": ["eda_post_simulate", "virtuoso_maestro:run", "virtuoso_maestro:results"]
+    }
+  ]
+}
